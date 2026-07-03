@@ -14,7 +14,7 @@ html {
 
 body {
     font-family: 'Segoe UI', sans-serif;
-    background-image: url("/BENEFICIOS/fondo.png");
+    background-image: url("../BENEFICIOS/fondo.png");
     background-size: cover;
     background-position: center;
     background-repeat: no-repeat;
@@ -235,7 +235,7 @@ body {
     /* imagen dentro del icono */
 
     .icono img {
-        width: 105px;
+        width: 105px; 
         height: 105px;
         object-fit: contain;
     }

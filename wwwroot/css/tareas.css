@@ -1,89 +1,1191 @@
+/*====================================================
+  GOOGLE FONT
+====================================================*/
+@import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800&display=swap');
+
+/*====================================================
+  RESET
+====================================================*/
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
 body {
-    background: linear-gradient( 135deg, #1f2937, #374151, #4b5563 );
+    font-family: 'Nunito',sans-serif;
+    background: #EEF7FF;
+    min-height: 100vh;
+    overflow-x: hidden;
+    color: #2C3E50;
 }
 
-.contenedor-tareas {
-    background: #ffffff;
-    border-radius: 20px;
-    padding: 30px;
-    box-shadow: 0 10px 30px rgba(0,0,0,.15);
+/*====================================================
+  VARIABLES
+====================================================*/
+
+:root {
+    --primary: #6C63FF;
+    --primary-light: #F0EEFF;
+    --blue: #4DA3FF;
+    --green: #42D392;
+    --yellow: #FDBA3B;
+    --pink: #FF77A8;
+    --red: #FF6B6B;
+    --white: #FFFFFF;
+    --text: #2F3A4C;
+    --text-light: #7A8699;
+    --border: #E8EDF6;
+    --shadow: 0 15px 35px rgba(76,94,150,.10);
+    --radius: 24px;
 }
 
-    .contenedor-tareas h1{
-    color:#23395d;
-    font-size:38px;
-    font-weight:700;
+/*====================================================
+  DASHBOARD
+====================================================*/
+
+.dashboard {
+    display: grid;
+    grid-template-columns: 260px 1fr;
+    min-height: 100vh;
 }
 
-.tabla-evidencias {
-    width: 100%;
-    border-collapse: collapse;
+/*====================================================
+  SIDEBAR
+====================================================*/
+
+.sidebar {
+    background: #FFFFFF;
+    padding: 25px 22px; /* ↓ Menos espacio arriba */
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    border-right: 1px solid var(--border);
+    box-shadow: var(--shadow);
+    z-index: 10;
 }
 
-    .tabla-evidencias th {
-        background: #406e8e;
-        color: white;
-        padding: 15px;
-        text-align: left;
+/*====================================================
+  LOGO
+====================================================*/
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 26px;
+    font-weight: 800;
+    color: var(--primary);
+    margin-bottom: 40px;
+}
+
+    .logo i {
+        width: 52px;
+        height: 52px;
+        border-radius: 18px;
+        background: var(--primary);
+        color: #FFF;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        font-size: 22px;
     }
 
-    .tabla-evidencias td {
-        padding: 15px;
-        border-bottom: 1px solid #d6dce3;
+/*====================================================
+  PERFIL
+====================================================*/
+
+.perfil {
+    text-align: center;
+    margin-bottom: 35px;
+}
+
+    .perfil img {
+        width: 110px;
+        height: 110px;
+        object-fit: cover;
+        border-radius: 50%;
+        border: 6px solid #F3F6FF;
+        box-shadow: 0 10px 25px rgba(0,0,0,.10);
     }
 
-    .tabla-evidencias tr:hover {
-        background: #f4f7fa;
+    .perfil h3 {
+        margin-top: 18px;
+        font-size: 22px;
+        color: var(--text);
     }
 
-.link-archivo {
-    color: #406e8e;
+    .perfil p {
+        margin-top: 6px;
+        color: #9099A6;
+        font-size: 15px;
+    }
+
+/*====================================================
+  MENU
+====================================================*/
+
+.menu {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-top: -40px;
+}
+
+    .menu a {
+        text-decoration: none;
+        display: flex;
+        align-items: center;
+        gap: 16px;
+        padding: 15px 18px;
+        border-radius: 18px;
+        color: #5B667A;
+        font-weight: 700;
+        transition: .30s;
+        position: relative;
+    }
+
+        .menu a i {
+            width: 42px;
+            height: 42px;
+            border-radius: 14px;
+            background: #F5F7FC;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 18px;
+            transition: .30s;
+        }
+
+        /* Hover */
+
+        .menu a:hover {
+            background: #F5F6FF;
+            color: var(--primary);
+            transform: translateX(5px);
+        }
+
+            .menu a:hover i {
+                background: var(--primary);
+                color: #FFF;
+            }
+
+    /* Activo */
+
+    .menu .activo {
+        background: var(--primary-light);
+        color: var(--primary);
+    }
+
+        .menu .activo i {
+            background: var(--primary);
+            color: #FFF;
+        }
+
+/*====================================================
+  BADGE
+====================================================*/
+
+.badge {
+    margin-left: auto;
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    background: #FF5D7A;
+    color: #FFF;
+    font-size: 12px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-weight: 800;
+}
+
+/*====================================================
+  BOTON CERRAR
+====================================================*/
+
+.cerrar {
+    margin-top: 40px;
     text-decoration: none;
-    font-weight: 600;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    background: #FFECEC;
+    color: #FF5F67;
+    padding: 15px;
+    border-radius: 18px;
+    font-weight: 800;
+    transition: .30s;
 }
+
+    .cerrar:hover {
+        background: #FF5F67;
+        color: #FFF;
+    }
+
+/*====================================================
+  CONTENIDO
+====================================================*/
+
+.contenido {
+    padding: 35px;
+    overflow: auto;
+    background: #EEF7FF;
+}
+/*====================================================
+  CABECERA
+====================================================*/
+
+.cabecera {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #FFFFFF;
+    border-radius: 30px;
+    padding: 35px 40px;
+    box-shadow: var(--shadow);
+    margin-bottom: 30px;
+    overflow: hidden;
+    position: relative;
+}
+
+    .cabecera::before {
+        content: "";
+        position: absolute;
+        width: 260px;
+        height: 260px;
+        background: rgba(108,99,255,.08);
+        border-radius: 50%;
+        right: -100px;
+        top: -90px;
+    }
+
+    .cabecera::after {
+        content: "";
+        position: absolute;
+        width: 170px;
+        height: 170px;
+        background: rgba(77,163,255,.08);
+        border-radius: 50%;
+        bottom: -70px;
+        right: 170px;
+    }
+
+.titulo {
+    position: relative;
+    z-index: 2;
+}
+
+    .titulo h1 {
+        font-size: 40px;
+        font-weight: 800;
+        color: var(--text);
+        margin-bottom: 12px;
+    }
+
+    .titulo p {
+        font-size: 18px;
+        color: var(--text-light);
+        line-height: 28px;
+        max-width: 520px;
+    }
+
+/*====================================================
+  DECORACIÓN
+====================================================*/
+
+.imagenes {
+    display: flex;
+    align-items: flex-end;
+    gap: 20px;
+    position: relative;
+    z-index: 2;
+}
+
+    .imagenes img {
+        height: 120px;
+        object-fit: contain;
+        transition: .35s;
+        filter: drop-shadow(0 12px 20px rgba(0,0,0,.15));
+    }
+
+        .imagenes img:nth-child(1) {
+            transform: rotate(-8deg);
+        }
+
+        .imagenes img:nth-child(2) {
+            height: 145px;
+        }
+
+        .imagenes img:nth-child(3) {
+            transform: rotate(8deg);
+        }
+
+        .imagenes img:hover {
+            transform: translateY(-8px) scale(1.06);
+        }
+
+/*====================================================
+  TARJETAS SUPERIORES
+====================================================*/
+
+.estadisticas {
+    display: grid;
+    grid-template-columns: repeat(4,1fr);
+    gap: 22px;
+    margin-bottom: 35px;
+}
+
+.card-estadistica {
+    background: #FFFFFF;
+    border-radius: 24px;
+    padding: 24px;
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    box-shadow: var(--shadow);
+    transition: .35s;
+    position: relative;
+    overflow: hidden;
+}
+
+    .card-estadistica::before {
+        content: "";
+        position: absolute;
+        width: 120px;
+        height: 120px;
+        border-radius: 50%;
+        right: -40px;
+        top: -40px;
+        background: rgba(255,255,255,.25);
+    }
+
+    .card-estadistica:hover {
+        transform: translateY(-8px);
+        box-shadow: 0 22px 45px rgba(0,0,0,.12);
+    }
+
+/*====================================================
+  ICONOS
+====================================================*/
+
+.icono {
+    width: 70px;
+    height: 70px;
+    border-radius: 22px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: #FFFFFF;
+    font-size: 28px;
+    flex-shrink: 0;
+}
+
+    .icono.morado {
+        background: linear-gradient(135deg,#7B6DFF,#5C50E6);
+    }
+
+    .icono.verde {
+        background: linear-gradient(135deg,#48D89B,#2FBF82);
+    }
+
+    .icono.amarillo {
+        background: linear-gradient(135deg,#FFC44D,#F6A500);
+    }
+
+    .icono.rosado {
+        background: linear-gradient(135deg,#FF8CB7,#FF5F98);
+    }
+
+/*====================================================
+  TEXTO TARJETAS
+====================================================*/
+
+.card-estadistica h2 {
+    font-size: 34px;
+    font-weight: 800;
+    color: var(--text);
+    margin-bottom: 5px;
+}
+
+.card-estadistica span {
+    display: block;
+    font-size: 15px;
+    color: var(--text-light);
+    margin-bottom: 14px;
+}
+
+/*====================================================
+  BARRAS
+====================================================*/
+
+.barra {
+    width: 130px;
+    height: 8px;
+    background: #EEF2F8;
+    border-radius: 50px;
+    overflow: hidden;
+}
+
+.valor {
+    height: 100%;
+    border-radius: 50px;
+}
+
+    .valor.morado {
+        width: 78%;
+        background: linear-gradient(90deg,#7B6DFF,#5C50E6);
+    }
+
+    .valor.verde {
+        width: 65%;
+        background: linear-gradient(90deg,#48D89B,#2FBF82);
+    }
+
+    .valor.amarillo {
+        width: 42%;
+        background: linear-gradient(90deg,#FFC44D,#F6A500);
+    }
+
+    .valor.rosado {
+        width: 58%;
+        background: linear-gradient(90deg,#FF8CB7,#FF5F98);
+    }
+
+/*====================================================
+  CONTENIDO PRINCIPAL
+====================================================*/
+
+.contenido-principal {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 28px;
+    align-items: start;
+}
+/*====================================================
+    LISTA DE TAREAS
+====================================================*/
+
+.lista {
+    background: #FFFFFF;
+    border-radius: 30px;
+    padding: 30px;
+    box-shadow: var(--shadow);
+}
+
+/*====================================================
+    ENCABEZADO LISTA
+====================================================*/
+
+.encabezado-lista {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+}
+
+    .encabezado-lista h2 {
+        font-size: 28px;
+        font-weight: 800;
+        color: var(--text);
+    }
+
+    .encabezado-lista select {
+        border: none;
+        outline: none;
+        padding: 14px 20px;
+        border-radius: 14px;
+        background: #F4F7FC;
+        color: var(--text);
+        font-size: 15px;
+        font-weight: 700;
+        cursor: pointer;
+        transition: .30s;
+    }
+
+        .encabezado-lista select:hover {
+            background: #ECEFFF;
+        }
+
+/*====================================================
+    TARJETA DE TAREA
+====================================================*/
+
+.tarea {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    padding: 22px;
+    border: 2px solid #EDF2F7;
+    border-radius: 22px;
+    margin-bottom: 18px;
+    transition: .35s;
+    background: #FFFFFF;
+}
+
+    .tarea:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 18px 35px rgba(0,0,0,.08);
+        border-color: #D9E2F5;
+    }
+
+/*====================================================
+    ICONO TAREA
+====================================================*/
+
+.icono-tarea {
+    width: 65px;
+    height: 65px;
+    border-radius: 18px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: #FFFFFF;
+    font-size: 24px;
+    flex-shrink: 0;
+}
+
+    .icono-tarea.morado {
+        background: linear-gradient(135deg,#7B6DFF,#5B50E5);
+    }
+
+    .icono-tarea.verde {
+        background: linear-gradient(135deg,#45D692,#2DBA7B);
+    }
+
+    .icono-tarea.azul {
+        background: linear-gradient(135deg,#57B6FF,#318DFF);
+    }
+
+    .icono-tarea.amarillo {
+        background: linear-gradient(135deg,#FFC74E,#F5A400);
+    }
+
+    .icono-tarea.rosado {
+        background: linear-gradient(135deg,#FF8AB5,#FF5A97);
+    }
+
+/*====================================================
+    INFORMACIÓN
+====================================================*/
+
+.info {
+    flex: 1;
+}
+
+    .info h3 {
+        font-size: 20px;
+        font-weight: 800;
+        color: var(--text);
+        margin-bottom: 6px;
+    }
+
+    .info p {
+        color: var(--text-light);
+        font-size: 15px;
+    }
+
+/*====================================================
+    ESTADOS
+====================================================*/
 
 .estado {
-    padding: 6px 14px;
-    border-radius: 20px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 18px;
+    border-radius: 30px;
     font-size: 14px;
+    font-weight: 800;
+    white-space: nowrap;
 }
 
-.calificado {
-    background: #d7efe1;
-    color: #2f6b4f;
-}
+    /* Para hoy */
 
-.pendiente {
-    background: #fff1c9;
-    color: #8a6a00;
-}
-
-.btn-calificar {
-    background: #5b8c85;
-    color: white;
-    text-decoration: none;
-    padding: 10px 16px;
-    border-radius: 10px;
-}
-
-    .btn-calificar:hover {
-        background: #406e8e;
+    .estado.hoy {
+        background: #FFF0F2;
+        color: #FF4D6D;
     }
-.mensaje-exito {
-    background: #d4edda;
-    color: #155724;
-    padding: 20px 30px;
-    border-radius: 10px;
-    font-weight: bold;
-    text-align: center;
-    /* 🔑 Centrado absoluto en pantalla */
-    position: fixed;
-    top: 50%;
-    left: 50%;
-    transform: translate(-50%, -50%);
-    /* Para que quede encima de todo */
-    z-index: 9999;
-    /* Opcional: sombra para que resalte */
-    box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+
+    /* Mañana */
+
+    .estado.manana {
+        background: #EDF8FF;
+        color: #2196F3;
+    }
+
+    /* En progreso */
+
+    .estado.progreso {
+        background: #FFF8E7;
+        color: #F39C12;
+    }
+
+    /* Completada */
+
+    .estado.completada {
+        background: #ECFFF4;
+        color: #27AE60;
+    }
+
+    /* Viernes */
+
+    .estado.viernes {
+        background: #F3F1FF;
+        color: #6C63FF;
+    }
+
+/*====================================================
+    CHECK
+====================================================*/
+
+.check {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    border: 3px solid #D9E2F5;
+    margin-left: 15px;
+    flex-shrink: 0;
 }
 
+    .check.activo {
+        background: #42D392;
+        border: none;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        color: #FFFFFF;
+        font-size: 16px;
+    }
+
+/*====================================================
+    PORCENTAJE
+====================================================*/
+
+.porcentaje {
+    min-width: 65px;
+    text-align: center;
+    padding: 10px;
+    border-radius: 14px;
+    background: #FFF4D6;
+    color: #D98A00;
+    font-weight: 800;
+    margin-left: 15px;
+}
+
+/*====================================================
+    BOTÓN VER MÁS
+====================================================*/
+
+.ver-mas {
+    display: flex;
+    justify-content: center;
+    margin-top: 25px;
+}
+
+    .ver-mas button {
+        border: none;
+        background: linear-gradient(135deg,#6C63FF,#5B50E5);
+        color: #FFFFFF;
+        padding: 16px 32px;
+        border-radius: 18px;
+        font-size: 16px;
+        font-weight: 800;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        transition: .35s;
+        box-shadow: 0 12px 30px rgba(108,99,255,.25);
+    }
+
+        .ver-mas button:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 18px 35px rgba(108,99,255,.35);
+        }
+
+        .ver-mas button i {
+            transition: .30s;
+        }
+
+        .ver-mas button:hover i {
+            transform: translateY(3px);
+        }
+/*====================================================
+    PANEL DERECHO
+====================================================*/
+
+.panel-derecho {
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+}
+
+/*====================================================
+    TARJETAS PANEL
+====================================================*/
+
+.card-recordatorio,
+.card-progreso {
+    background: #FFFFFF;
+    border-radius: 28px;
+    padding: 28px;
+    box-shadow: var(--shadow);
+    position: relative;
+    overflow: hidden;
+}
+
+/*====================================================
+    RECORDATORIO
+====================================================*/
+
+.card-recordatorio {
+    background: linear-gradient(135deg,#FFF6D8,#FFE7A8);
+    min-height: 280px;
+}
+
+    .card-recordatorio::before {
+        content: "";
+        position: absolute;
+        width: 180px;
+        height: 180px;
+        background: rgba(255,255,255,.25);
+        border-radius: 50%;
+        top: -60px;
+        right: -50px;
+    }
+
+    .card-recordatorio .texto {
+        position: relative;
+        z-index: 2;
+    }
+
+    .card-recordatorio h2 {
+        font-size: 28px;
+        font-weight: 800;
+        color: #444;
+        margin-bottom: 15px;
+    }
+
+    .card-recordatorio p {
+        color: #666;
+        line-height: 30px;
+        font-size: 16px;
+        margin-bottom: 25px;
+    }
+
+    .card-recordatorio img {
+        width: 180px;
+        display: block;
+        margin: 10px auto 0;
+        transition: .35s;
+        position: relative;
+        z-index: 2;
+        filter: drop-shadow(0 10px 20px rgba(0,0,0,.15));
+    }
+
+    .card-recordatorio:hover img {
+        transform: translateY(-8px) scale(1.05);
+    }
+
+/*====================================================
+    PROGRESO
+====================================================*/
+
+.card-progreso {
+    background: linear-gradient(135deg,#F2F5FF,#FFFFFF);
+}
+
+    .card-progreso h2 {
+        font-size: 27px;
+        font-weight: 800;
+        color: var(--text);
+        margin-bottom: 8px;
+    }
+
+    .card-progreso p {
+        color: var(--text-light);
+        margin-bottom: 25px;
+    }
+
+    .card-progreso img {
+        width: 120px;
+        display: block;
+        margin: 25px auto 0;
+        transition: .35s;
+    }
+
+    .card-progreso:hover img {
+        transform: rotate(-8deg) scale(1.08);
+    }
+
+/*====================================================
+    BARRA DE PROGRESO
+====================================================*/
+
+.barra-progreso {
+    width: 100%;
+    height: 14px;
+    background: #E8EDF8;
+    border-radius: 50px;
+    overflow: hidden;
+    margin-top: 15px;
+}
+
+.valor-progreso {
+    width: 80%;
+    height: 100%;
+    border-radius: 50px;
+    background: linear-gradient(90deg,#6C63FF,#45D392);
+    animation: progreso 2.5s ease;
+}
+
+.card-progreso span {
+    display: block;
+    margin-top: 15px;
+    font-size: 30px;
+    font-weight: 800;
+    color: var(--primary);
+    text-align: center;
+}
+
+/*====================================================
+    ANIMACIÓN BARRA
+====================================================*/
+
+@keyframes progreso {
+
+    from {
+        width: 0;
+    }
+
+    to {
+        width: 80%;
+    }
+}
+
+/*====================================================
+    EFECTOS GENERALES
+====================================================*/
+
+.card-recordatorio,
+.card-progreso {
+    transition: .35s;
+}
+
+    .card-recordatorio:hover,
+    .card-progreso:hover {
+        transform: translateY(-6px);
+        box-shadow: 0 22px 45px rgba(0,0,0,.12);
+    }
+/*====================================================
+    ANIMACIONES GENERALES
+====================================================*/
+
+@keyframes fadeUp {
+
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes fadeLeft {
+
+    from {
+        opacity: 0;
+        transform: translateX(-25px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+@keyframes fadeRight {
+
+    from {
+        opacity: 0;
+        transform: translateX(25px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+.sidebar {
+    animation: fadeLeft .8s ease;
+}
+
+.cabecera {
+    animation: fadeUp .8s ease;
+}
+
+.estadisticas {
+    animation: fadeUp 1s ease;
+}
+
+.lista {
+    animation: fadeUp 1.2s ease;
+}
+
+.panel-derecho {
+    animation: fadeRight 1.2s ease;
+}
+
+/*====================================================
+    SCROLL PERSONALIZADO
+====================================================*/
+
+::-webkit-scrollbar {
+    width: 10px;
+}
+
+::-webkit-scrollbar-track {
+    background: #EEF4FB;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #C7D4EA;
+    border-radius: 20px;
+}
+
+    ::-webkit-scrollbar-thumb:hover {
+        background: #9FB5D9;
+    }
+
+/*====================================================
+    FOCUS
+====================================================*/
+
+button:focus,
+select:focus,
+a:focus {
+    outline: none;
+}
+
+/*====================================================
+    IMÁGENES
+====================================================*/
+
+img {
+    max-width: 100%;
+    display: block;
+}
+
+/*====================================================
+    TABLET
+====================================================*/
+
+@media(max-width:1200px) {
+
+    .estadisticas {
+        grid-template-columns: repeat(2,1fr);
+    }
+
+    .contenido-principal {
+        grid-template-columns: 1fr;
+    }
+
+    .panel-derecho {
+        margin-top: 20px;
+    }
+}
+
+/*====================================================
+    TABLET PEQUEÑA
+====================================================*/
+
+@media(max-width:992px) {
+
+    .dashboard {
+        grid-template-columns: 90px 1fr;
+    }
+
+    .sidebar {
+        padding: 25px 12px;
+    }
+
+    .logo span,
+    .perfil h3,
+    .perfil p,
+    .menu span,
+    .cerrar span,
+    .badge {
+        display: none;
+    }
+
+    .perfil img {
+        width: 60px;
+        height: 60px;
+    }
+
+    .menu a {
+        justify-content: center;
+        padding: 14px;
+    }
+
+        .menu a i {
+            margin: 0;
+        }
+
+    .cerrar {
+        justify-content: center;
+    }
+
+    .cabecera {
+        flex-direction: column;
+        text-align: center;
+        gap: 25px;
+    }
+
+    .imagenes {
+        justify-content: center;
+        flex-wrap: wrap;
+    }
+}
+
+/*====================================================
+    MÓVIL
+====================================================*/
+
+@media(max-width:768px) {
+
+    .contenido {
+        padding: 20px;
+    }
+
+    .estadisticas {
+        grid-template-columns: 1fr;
+    }
+
+    .encabezado-lista {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 15px;
+    }
+
+    .tarea {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .estado,
+    .porcentaje,
+    .check {
+        margin-left: 0;
+        margin-top: 12px;
+    }
+
+    .card-recordatorio img {
+        width: 140px;
+    }
+
+    .card-progreso img {
+        width: 90px;
+    }
+}
+
+/*====================================================
+    MÓVILES PEQUEÑOS
+====================================================*/
+
+@media(max-width:576px) {
+
+    .dashboard {
+        grid-template-columns: 1fr;
+    }
+
+    .sidebar {
+        display: none;
+    }
+
+    .contenido {
+        padding: 15px;
+    }
+
+    .cabecera {
+        padding: 25px;
+    }
+
+    .titulo h1 {
+        font-size: 30px;
+    }
+
+    .titulo p {
+        font-size: 15px;
+    }
+
+    .imagenes img {
+        height: 75px;
+    }
+
+    .card-estadistica {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .barra {
+        width: 100%;
+    }
+
+    .lista {
+        padding: 20px;
+    }
+
+    .card-recordatorio,
+    .card-progreso {
+        padding: 22px;
+    }
+}
+
+/*====================================================
+    EFECTOS EXTRA
+====================================================*/
+
+.card-estadistica,
+.tarea,
+.card-recordatorio,
+.card-progreso,
+.menu a,
+.cerrar {
+    transition: all .35s ease;
+}
+
+.icono,
+.icono-tarea {
+    transition: transform .3s ease;
+}
+
+.card-estadistica:hover .icono,
+.tarea:hover .icono-tarea {
+    transform: scale(1.12) rotate(-5deg);
+}
+
+.menu a:hover i {
+    transform: scale(1.08);
+}
+
+.card-recordatorio:hover,
+.card-progreso:hover,
+.card-estadistica:hover,
+.tarea:hover {
+    cursor: pointer;
+}
+
+/*====================================================
+    FIN DEL CSS
+====================================================*/

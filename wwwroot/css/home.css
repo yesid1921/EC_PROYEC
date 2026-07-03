@@ -947,10 +947,10 @@ button:focus {
         order: 2;
     }
 
-        .hero-left p {
-            margin: auto;
-            margin-bottom: 30px;
-        }
+    .hero-left p {
+        margin: auto;
+        margin-bottom: 30px;
+    }
 
     .hero-stats {
         justify-content: center;
@@ -1183,7 +1183,7 @@ html {
     }
 
     .menu a:hover i {
-        transform: translateY(-2px);
+        transform: translateY(-2px); 
     }
 
 /* ==========================================================

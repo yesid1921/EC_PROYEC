@@ -1,0 +1,618 @@
+/*==================================================
+        ESTILOS ACTIVIDADES NUMEROS Y CONTEO
+==================================================*/
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --primary: #6C63FF;
+    --primary-dark: #4F46E5;
+    --secondary: #8B5CF6;
+    --success: #22C55E;
+    --danger: #EF4444;
+    --warning: #F59E0B;
+    --background: #F4F6FF;
+    --card: #FFFFFF;
+    --text: #2D3748;
+    --text-light: #6B7280;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background-image: url('/ACTI_MATEMATICAS/fondoESTU.png');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+    min-height: 100vh;
+    margin: 0;
+    padding: 20px;
+    color: #222;
+}
+
+/*==================================================
+        CONTENEDOR PRINCIPAL
+==================================================*/
+
+.game-container {
+    max-width: 900px;
+    width: 100%;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+/*==================================================
+        HEADER DE LA ACTIVIDAD
+==================================================*/
+
+.game-header {
+    background: #fff;
+    border-radius: 24px;
+    padding: 24px 32px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 10px 30px rgba(0,0,0,.08);
+    margin-bottom: 30px;
+    animation: aparecer .6s ease;
+}
+
+.game-title {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.game-title .icon {
+    width: 56px;
+    height: 56px;
+    border-radius: 16px;
+    background: linear-gradient(135deg, #6C63FF, #8B5CF6);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 28px;
+}
+
+.game-title h1 {
+    font-size: 26px;
+    color: #3A2E8F;
+    font-weight: 700;
+}
+
+.game-title p {
+    font-size: 14px;
+    color: #888;
+    margin-top: 2px;
+}
+
+/*==================================================
+        BARRA DE PROGRESO
+==================================================*/
+
+.progress-bar {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.progress-track {
+    width: 180px;
+    height: 14px;
+    background: #E9E6FF;
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+.progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #6C63FF, #8B5CF6);
+    border-radius: 20px;
+    transition: width .5s ease;
+    width: 0%;
+}
+
+.progress-text {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--primary);
+}
+
+/*==================================================
+        TARJETA DEL JUEGO
+==================================================*/
+
+.game-card {
+    background: #fff;
+    border-radius: 28px;
+    padding: 40px;
+    box-shadow: 0 15px 40px rgba(0,0,0,.08);
+    text-align: center;
+    animation: aparecer .7s ease;
+}
+
+.game-question {
+    font-size: 24px;
+    color: #3A2E8F;
+    font-weight: 600;
+    margin-bottom: 30px;
+    line-height: 1.5;
+}
+
+/*==================================================
+        AREA DE OBJETOS PARA CONTAR
+==================================================*/
+
+.objects-grid {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 16px;
+    margin-bottom: 35px;
+    padding: 20px;
+    background: #F8F7FF;
+    border-radius: 20px;
+    min-height: 120px;
+}
+
+.object-item {
+    width: 64px;
+    height: 64px;
+    border-radius: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 36px;
+    background: #fff;
+    border: 3px solid #E9E6FF;
+    cursor: pointer;
+    transition: all .2s ease;
+    user-select: none;
+}
+
+.object-item:hover {
+    transform: scale(1.1);
+    border-color: var(--primary);
+}
+
+.object-item.selected {
+    border-color: var(--primary);
+    background: #E9E6FF;
+    transform: scale(1.05);
+}
+
+.object-item.counted {
+    border-color: var(--success);
+    background: #DCFCE7;
+}
+
+.object-item.counted::after {
+    content: "?";
+    position: absolute;
+    font-size: 14px;
+    color: var(--success);
+    font-weight: bold;
+}
+
+/*==================================================
+        OPCIONES DE RESPUESTA
+==================================================*/
+
+.options-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+    margin-bottom: 30px;
+}
+
+.option-btn {
+    padding: 18px;
+    border: 3px solid #E9E6FF;
+    border-radius: 18px;
+    background: #fff;
+    font-size: 28px;
+    font-weight: 700;
+    color: #3A2E8F;
+    cursor: pointer;
+    transition: all .2s ease;
+}
+
+.option-btn:hover {
+    border-color: var(--primary);
+    background: #F5F3FF;
+    transform: translateY(-3px);
+}
+
+.option-btn.selected {
+    border-color: var(--primary);
+    background: #E9E6FF;
+}
+
+.option-btn.correct {
+    border-color: var(--success);
+    background: #DCFCE7;
+    color: var(--success);
+    animation: pulse .4s ease;
+}
+
+.option-btn.incorrect {
+    border-color: var(--danger);
+    background: #FEF2F2;
+    color: var(--danger);
+    animation: shake .4s ease;
+}
+
+/*==================================================
+        ENTRADA DE RESPUESTA
+==================================================*/
+
+.answer-input {
+    width: 120px;
+    height: 70px;
+    border: 4px solid #E9E6FF;
+    border-radius: 20px;
+    font-size: 36px;
+    font-weight: 700;
+    text-align: center;
+    color: #3A2E8F;
+    outline: none;
+    transition: all .3s ease;
+    margin-bottom: 25px;
+}
+
+.answer-input:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 4px rgba(108,99,255,.15);
+}
+
+/*==================================================
+        BOTONES DE ACCION
+==================================================*/
+
+.btn {
+    padding: 14px 36px;
+    border: none;
+    border-radius: 16px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all .25s ease;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.btn-primary {
+    background: linear-gradient(135deg, #6C63FF, #8B5CF6);
+    color: #fff;
+    box-shadow: 0 8px 25px rgba(108,99,255,.3);
+}
+
+.btn-primary:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 35px rgba(108,99,255,.4);
+}
+
+.btn-secondary {
+    background: #F3F0FF;
+    color: var(--primary);
+}
+
+.btn-secondary:hover {
+    background: #E9E6FF;
+}
+
+.btn-success {
+    background: linear-gradient(135deg, #22C55E, #16A34A);
+    color: #fff;
+    box-shadow: 0 8px 25px rgba(34,197,94,.3);
+}
+
+.btn-success:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 35px rgba(34,197,94,.4);
+}
+
+.btn-back {
+    background: #F3F0FF;
+    color: var(--primary);
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.btn-back:hover {
+    background: #E9E6FF;
+}
+
+.actions-row {
+    display: flex;
+    justify-content: center;
+    gap: 16px;
+    flex-wrap: wrap;
+}
+
+/*==================================================
+        FEEDBACK
+==================================================*/
+
+.feedback {
+    padding: 20px;
+    border-radius: 18px;
+    margin-top: 20px;
+    font-size: 18px;
+    font-weight: 600;
+    display: none;
+    animation: aparecer .4s ease;
+}
+
+.feedback.correct {
+    background: #DCFCE7;
+    color: #16A34A;
+    border: 2px solid #BBF7D0;
+}
+
+.feedback.incorrect {
+    background: #FEF2F2;
+    color: #DC2626;
+    border: 2px solid #FECACA;
+}
+
+.feedback.show {
+    display: block;
+}
+
+/*==================================================
+        CONTADOR DE PUNTOS
+==================================================*/
+
+.score-display {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: #FFF8DD;
+    padding: 12px 20px;
+    border-radius: 14px;
+    font-weight: 600;
+    color: #B45309;
+}
+
+.score-display i {
+    font-size: 24px;
+    color: #F7B500;
+}
+
+/*==================================================
+        CUADRICULA DE NUMEROS (Reconocer)
+==================================================*/
+
+.number-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 12px;
+    margin-bottom: 30px;
+}
+
+.number-cell {
+    padding: 18px;
+    border: 3px solid #E9E6FF;
+    border-radius: 14px;
+    background: #fff;
+    font-size: 24px;
+    font-weight: 700;
+    color: #3A2E8F;
+    cursor: pointer;
+    transition: all .2s ease;
+}
+
+.number-cell:hover {
+    border-color: var(--primary);
+    transform: scale(1.05);
+}
+
+.number-cell.correct {
+    border-color: var(--success);
+    background: #DCFCE7;
+    color: var(--success);
+}
+
+.number-cell.incorrect {
+    border-color: var(--danger);
+    background: #FEF2F2;
+    color: var(--danger);
+}
+
+/*==================================================
+        DISPLAY DEL NUMERO OBJETIVO
+==================================================*/
+
+.target-number {
+    width: 140px;
+    height: 140px;
+    border-radius: 30px;
+    background: linear-gradient(135deg, #6C63FF, #8B5CF6);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 64px;
+    font-weight: 800;
+    color: #fff;
+    margin: 0 auto 30px;
+    box-shadow: 0 15px 40px rgba(108,99,255,.3);
+    animation: flotar 3s ease-in-out infinite;
+}
+
+/*==================================================
+        ANIMACIONES
+==================================================*/
+
+@keyframes aparecer {
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes flotar {
+    0%, 100% {
+        transform: translateY(0px);
+    }
+    50% {
+        transform: translateY(-10px);
+    }
+}
+
+@keyframes pulse {
+    0%, 100% {
+        transform: scale(1);
+    }
+    50% {
+        transform: scale(1.1);
+    }
+}
+
+@keyframes shake {
+    0%, 100% {
+        transform: translateX(0);
+    }
+    25% {
+        transform: translateX(-8px);
+    }
+    75% {
+        transform: translateX(8px);
+    }
+}
+
+@keyframes confetti {
+    0% {
+        transform: translateY(0) rotate(0deg);
+        opacity: 1;
+    }
+    100% {
+        transform: translateY(-200px) rotate(720deg);
+        opacity: 0;
+    }
+}
+
+/*==================================================
+        CONFETTI
+==================================================*/
+
+.confetti-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 9999;
+    overflow: hidden;
+}
+
+.confetti {
+    position: absolute;
+    width: 12px;
+    height: 12px;
+    border-radius: 3px;
+    animation: confetti-fall 3s ease-out forwards;
+}
+
+@keyframes confetti-fall {
+    0% {
+        transform: translateY(-10px) rotate(0deg);
+        opacity: 1;
+    }
+    100% {
+        transform: translateY(100vh) rotate(720deg);
+        opacity: 0;
+    }
+}
+
+/*==================================================
+        SCROLL PERSONALIZADO
+==================================================*/
+
+::-webkit-scrollbar {
+    width: 10px;
+}
+
+::-webkit-scrollbar-track {
+    background: #ECE8FF;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #7B6CFF;
+    border-radius: 20px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #5C4CF4;
+}
+
+/*==================================================
+        RESPONSIVE
+==================================================*/
+
+@media(max-width:768px) {
+    .game-header {
+        flex-direction: column;
+        gap: 20px;
+        text-align: center;
+    }
+
+    .options-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .number-grid {
+        grid-template-columns: repeat(4, 1fr);
+    }
+
+    .game-card {
+        padding: 25px;
+    }
+
+    .game-question {
+        font-size: 20px;
+    }
+
+    .target-number {
+        width: 110px;
+        height: 110px;
+        font-size: 48px;
+    }
+}
+
+@media(max-width:480px) {
+    .options-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 10px;
+    }
+
+    .number-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+
+    .object-item {
+        width: 50px;
+        height: 50px;
+        font-size: 28px;
+    }
+}
+
+/*==================================================
+        FIN DEL CSS
+==================================================*/

@@ -18,7 +18,7 @@ html {
 
 body {
     font-family: 'Segoe UI',sans-serif;
-    background-image: url("/CONTACTO/fondoB.png");
+    background-image: url("../CONTACTO/fondoB.png");
     background-size: cover;
     background-position: center;
     background-repeat: no-repeat;
@@ -640,3 +640,4 @@ body {
         text-align: center;
     }
 }
+

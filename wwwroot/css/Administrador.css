@@ -1,0 +1,938 @@
+﻿/* ============================================
+   RESET GENERAL
+============================================ */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background: #f5f3fc;
+    min-height: 100vh;
+    color: #1d1d1d;
+}
+
+/* ============================================
+   CONTENEDOR PRINCIPAL
+============================================ */
+
+.dashboard {
+    display: flex;
+    min-height: 100vh;
+}
+
+/* ============================================
+   SIDEBAR IZQUIERDO
+============================================ */
+
+.sidebar {
+    width: 280px;
+    background: linear-gradient(180deg,#381c87,#24115e);
+    padding: 30px 25px;
+    position: fixed;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    display: flex;
+    flex-direction: column;
+    border-radius: 0 35px 35px 0;
+    box-shadow: 8px 0 30px rgba(0,0,0,.08);
+}
+
+/* LOGO */
+
+.logo {
+    color: white;
+    font-size: 42px;
+    font-weight: 700;
+    margin-bottom: 60px;
+    letter-spacing: -1px;
+}
+
+/* MENÚ */
+
+.sidebar-menu {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+    .sidebar-menu a {
+        text-decoration: none;
+        color: white;
+        font-size: 20px;
+        padding: 18px 20px;
+        border-radius: 18px;
+        transition: .3s ease;
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        font-weight: 500;
+    }
+
+        /* HOVER */
+
+        .sidebar-menu a:hover {
+            background: rgba(255,255,255,.12);
+            transform: translateX(5px);
+        }
+
+    /* BOTÓN ACTIVO */
+
+    .sidebar-menu .active {
+        background: linear-gradient(90deg,#7d42ff,#9858ff);
+        box-shadow: 0 10px 20px rgba(130,70,255,.30);
+    }
+
+/* SEPARADOR */
+
+.separator {
+    height: 1px;
+    background: rgba(255,255,255,.15);
+    margin: 30px 0;
+}
+
+/* IMAGEN ABAJO */
+
+.sidebar-image {
+    margin-top: auto;
+}
+
+    .sidebar-image img {
+        width: 100%;
+        object-fit: contain;
+    }
+/* ============================================
+   CONTENIDO PRINCIPAL
+============================================ */
+
+.main-content {
+    margin-left: 300px;
+    padding: 20px;
+    width: calc(100% - 300px);
+    min-height: 100vh;
+}
+
+/* ============================================
+   TOPBAR SUPERIOR
+============================================ */
+
+.topbar {
+    height: 90px;
+    background: white;
+    border-radius: 22px;
+    padding: 0 30px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 4px 20px rgba(0,0,0,.04);
+    margin-bottom: 25px;
+}
+
+/* ============================================
+   BOTÓN MENÚ
+============================================ */
+
+.menu-button {
+    width: 52px;
+    height: 52px;
+    border-radius: 50%;
+    background: #f8f8f8;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+    transition: .3s ease;
+    box-shadow: 0 3px 10px rgba(0,0,0,.05);
+}
+
+    .menu-button:hover {
+        transform: scale(1.05);
+        background: #f1f1f1;
+    }
+
+    .menu-button i {
+        font-size: 24px;
+        color: #4b3e92;
+    }
+
+/* ============================================
+   LADO DERECHO TOPBAR
+============================================ */
+
+.topbar-right {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+}
+
+/* ============================================
+   PERFIL ADMINISTRADOR
+============================================ */
+
+.profile {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    cursor: pointer;
+}
+
+    .profile img {
+        width: 58px;
+        height: 58px;
+        border-radius: 50%;
+        object-fit: cover;
+    }
+
+/* texto */
+
+.profile-info {
+    display: flex;
+    flex-direction: column;
+}
+
+    .profile-info h3 {
+        font-size: 22px;
+        color: #25235c;
+        font-weight: 600;
+    }
+
+    .profile-info p {
+        font-size: 14px;
+        color: #7b7b9a;
+        margin-top: 2px;
+    }
+
+/* flecha */
+
+.profile-arrow {
+    margin-left: 8px;
+    font-size: 18px;
+    color: #7c74a3;
+}
+
+/* ============================================
+   ICONO NOTIFICACIONES
+============================================ */
+
+.notification {
+    position: relative;
+    cursor: pointer;
+    padding: 8px;
+}
+
+    .notification i {
+        font-size: 28px;
+        color: #716d99;
+        transition: .3s ease;
+    }
+
+    .notification:hover i {
+        color: #7d42ff;
+    }
+
+    /* punto */
+
+    .notification::after {
+        content: '';
+        position: absolute;
+        top: 6px;
+        right: 6px;
+        width: 10px;
+        height: 10px;
+        background: #8a4dff;
+        border-radius: 50%;
+    }
+
+/* ============================================
+   WRAPPER GENERAL
+============================================ */
+
+.content-wrapper {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+}
+/* ============================================
+   HERO / BANNER PRINCIPAL
+============================================ */
+
+.hero {
+    width: 100%;
+    height: 220px; /* antes min-height:320px */
+    background: linear-gradient(145deg,#f8f7fd,#efedf8);
+    border-radius: 35px;
+    padding: 25px 40px; /* antes 45px 55px */
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 5px 20px rgba(0,0,0,.03);
+}
+
+    /* decoración suave fondo */
+
+    .hero::before {
+        content: '';
+        position: absolute;
+        right: -120px;
+        bottom: -100px;
+        width: 420px;
+        height: 420px;
+        background: rgba(142,97,255,.05);
+        border-radius: 50%;
+    }
+
+    .hero::after {
+        content: '';
+        position: absolute;
+        right: 180px;
+        top: 30px;
+        width: 160px;
+        height: 160px;
+        background: rgba(142,97,255,.04);
+        border-radius: 50%;
+    }
+
+/* ============================================
+   LADO IZQUIERDO
+============================================ */
+
+.hero-left {
+    width: 52%;
+    z-index: 2;
+}
+
+    /* título */
+
+    .hero-left h1 {
+        font-size: 58px;
+        font-weight: 700;
+        color: #18154e;
+        line-height: 1.2;
+        margin-bottom: 20px;
+    }
+
+/* línea decorativa */
+
+.hero-line {
+    width: 75px;
+    height: 6px;
+    background: #8b4fff;
+    border-radius: 20px;
+    margin-bottom: 28px;
+}
+
+/* párrafo */
+
+.hero-left p {
+    font-size: 23px;
+    color: #66668b;
+    line-height: 1.8;
+    max-width: 700px;
+}
+
+/* ============================================
+   LADO DERECHO
+============================================ */
+
+.hero-right {
+    width: 42%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    z-index: 2;
+}
+
+    /* imagen administrador */
+
+    .hero-right img {
+        width: 430px;
+        object-fit: contain;
+        transition: .4s ease;
+    }
+
+        /* efecto hover */
+
+        .hero-right img:hover {
+            transform: translateY(-6px);
+        }
+
+/* ============================================
+   ICONOS DECORATIVOS FLOTANTES
+============================================ */
+
+.float-box {
+    position: absolute;
+    width: 70px;
+    height: 70px;
+    background: white;
+    border-radius: 20px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    box-shadow: 0 8px 20px rgba(0,0,0,.06);
+}
+
+/* icono arriba */
+
+.float-1 {
+    top: 40px;
+    right: 340px;
+}
+
+/* icono derecha */
+
+.float-2 {
+    right: 30px;
+    top: 140px;
+}
+
+/* estilo iconos */
+
+.float-box i {
+    font-size: 30px;
+    color: #8d52ff;
+}
+
+/* ============================================
+   EFECTO GENERAL
+============================================ */
+
+.hero * {
+    position: relative;
+}
+
+/* emoji saludo */
+
+.wave {
+    display: inline-block;
+    animation: wave-animation 2s infinite;
+}
+
+@keyframes wave-animation {
+
+    0% {
+        transform: rotate(0deg);
+    }
+
+    20% {
+        transform: rotate(20deg);
+    }
+
+    40% {
+        transform: rotate(-10deg);
+    }
+
+    60% {
+        transform: rotate(20deg);
+    }
+
+    100% {
+        transform: rotate(0deg);
+    }
+}
+/* ============================================
+   GRID DE TARJETAS
+============================================ */
+
+.cards {
+    margin-top: 30px;
+    display: grid;
+    grid-template-columns: repeat(3,1fr);
+    gap: 25px;
+    width: 100%;
+}
+
+/* ============================================
+   TARJETA GENERAL
+============================================ */
+
+.card {
+    background: white;
+    border-radius: 28px;
+    padding: 28px;
+    min-height: 230px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: relative;
+    overflow: hidden;
+    transition: .35s ease;
+    box-shadow: 0 5px 18px rgba(0,0,0,.04);
+}
+
+    /* efecto hover */
+
+    .card:hover {
+        transform: translateY(-8px);
+        box-shadow: 0 15px 35px rgba(0,0,0,.08);
+    }
+
+    /* círculo decorativo */
+
+    .card::before {
+        content: '';
+        position: absolute;
+        top: -35px;
+        right: -35px;
+        width: 110px;
+        height: 110px;
+        border-radius: 50%;
+        background: rgba(150,120,255,.04);
+    }
+
+/* ============================================
+   COLORES INFERIORES
+============================================ */
+
+.card-purple {
+    border-bottom: 4px solid #8e54ff;
+}
+
+.card-green {
+    border-bottom: 4px solid #22d68a;
+}
+
+.card-orange {
+    border-bottom: 4px solid #ffb11b;
+}
+
+.card-blue {
+    border-bottom: 4px solid #3690ff;
+}
+
+.card-pink {
+    border-bottom: 4px solid #ff5cb6;
+}
+
+/* ============================================
+   ICONO / IMAGEN IZQUIERDA
+============================================ */
+
+.card-icon {
+    width: 105px;
+    height: 105px;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-shrink: 0;
+}
+
+/* fondos suaves */
+
+.bg-purple {
+    background: #f3ecff;
+}
+
+.bg-green {
+    background: #edfdf5;
+}
+
+.bg-orange {
+    background: #fff8e8;
+}
+
+.bg-blue {
+    background: #eef6ff;
+}
+
+.bg-pink {
+    background: #fff0f8;
+}
+
+/* imagen */
+
+.card-icon img {
+    width: 75px;
+    object-fit: contain;
+}
+
+/* ============================================
+   CONTENIDO
+============================================ */
+
+.card-content {
+    width: 58%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+    /* título */
+
+    .card-content h3 {
+        font-size: 22px;
+        color: #221d63;
+        margin-bottom: 14px;
+        font-weight: 600;
+        line-height: 1.4;
+    }
+
+    /* descripción */
+
+    .card-content p {
+        font-size: 17px;
+        color: #6b6b88;
+        line-height: 1.7;
+    }
+
+/* ============================================
+   BOTÓN FLECHA
+============================================ */
+
+.card-arrow {
+    position: absolute;
+    bottom: 20px;
+    right: 20px;
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+    transition: .3s ease;
+}
+
+/* colores flecha */
+
+.card-purple .card-arrow {
+    background: #f1e8ff;
+    color: #8f53ff;
+}
+
+.card-green .card-arrow {
+    background: #ebfff5;
+    color: #1ec37b;
+}
+
+.card-orange .card-arrow {
+    background: #fff7e5;
+    color: #ffb019;
+}
+
+.card-blue .card-arrow {
+    background: #edf5ff;
+    color: #2f88ff;
+}
+
+.card-pink .card-arrow {
+    background: #ffeef7;
+    color: #ff4aa9;
+}
+
+/* hover */
+
+.card-arrow:hover {
+    transform: scale(1.12);
+}
+
+/* icono */
+
+.card-arrow i {
+    font-size: 22px;
+}
+
+/* ============================================
+   DISTRIBUCIÓN 2DA FILA
+============================================ */
+
+.cards-bottom {
+    margin-top: 25px;
+    display: grid;
+    grid-template-columns: repeat(2,1fr);
+    gap: 25px;
+}
+/* ============================================
+   ANIMACIÓN ENTRADA GENERAL
+============================================ */
+
+.hero,
+.card,
+.topbar {
+    animation: fadeUp .7s ease;
+}
+
+@keyframes fadeUp {
+
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ============================================
+   TRANSICIONES GLOBALES
+============================================ */
+
+a,
+button,
+.card,
+img,
+i {
+    transition: all .3s ease;
+}
+
+/* ============================================
+   SCROLL PERSONALIZADO
+============================================ */
+
+::-webkit-scrollbar {
+    width: 10px;
+}
+
+/* fondo scrollbar */
+
+::-webkit-scrollbar-track {
+    background: #f4f2fa;
+}
+
+/* barra */
+
+::-webkit-scrollbar-thumb {
+    background: #8d55ff;
+    border-radius: 20px;
+}
+
+    /* hover */
+
+    ::-webkit-scrollbar-thumb:hover {
+        background: #7440e9;
+    }
+
+/* ============================================
+   SOMBRAS PREMIUM
+============================================ */
+
+.card,
+.hero,
+.topbar {
+    backdrop-filter: blur(10px);
+}
+
+    /* glow cards */
+
+    .card:hover {
+        box-shadow: 0 15px 40px rgba(122,84,255,.08);
+    }
+
+/* ============================================
+   EFECTOS IMÁGENES
+============================================ */
+
+.card-icon img:hover {
+    transform: scale(1.08);
+}
+
+.profile img:hover {
+    transform: scale(1.06);
+}
+
+.sidebar-image img:hover {
+    transform: translateY(-5px);
+}
+
+/* ============================================
+   TEXTO SELECCIONADO
+============================================ */
+
+::selection {
+    background: #8a52ff;
+    color: white;
+}
+
+/* ============================================
+   RESPONSIVE TABLET
+============================================ */
+
+@media(max-width:1400px) {
+    gtrg4555
+    .cards {
+        grid-template-columns: repeat(2,1fr);
+    }
+
+    .cards-bottom {
+        grid-template-columns: 1fr;
+    }
+
+    .hero {
+        flex-direction: column;
+        text-align: center;
+        gap: 30px;
+    }
+
+    .hero-left {
+        width: 100%;
+    }
+
+    .hero-right {
+        width: 100%;
+    }
+
+        .hero-right img {
+            width: 340px;
+        }
+
+    .hero-left h1 {
+        font-size: 38px;
+        font-weight: 700;
+        color: #18154e;
+        line-height: 1.2;
+        margin-bottom: 12px;
+    }
+}
+
+/* ============================================
+   RESPONSIVE MÓVIL
+============================================ */
+
+@media(max-width:950px) {
+
+    /* sidebar pequeño */
+
+    .sidebar {
+        width: 95px;
+        padding: 20px 10px;
+    }
+
+    .logo {
+        font-size: 24px;
+        text-align: center;
+    }
+
+    /* ocultar texto menú */
+
+    .sidebar-menu a {
+        justify-content: center;
+        font-size: 0;
+        padding: 18px 10px;
+    }
+
+    /* contenido */
+
+    .main-content {
+        margin-left: 110px;
+        width: calc(100% - 110px);
+    }
+
+    /* topbar */
+
+    .topbar {
+        padding: 0 20px;
+    }
+
+    .profile-info {
+        display: none;
+    }
+
+    /* cards */
+
+    .cards {
+        grid-template-columns: 1fr;
+    }
+
+    /* banner */
+
+    .hero {
+        padding: 30px;
+        min-height: auto;
+    }
+
+    .hero-left h1 {
+        font-size: 34px;
+    }
+
+    .hero-left p {
+        font-size: 16px;
+        color: #66668b;
+        line-height: 1.6;
+        max-width: 500px;
+    }
+
+    .hero-right img {
+        width: 240px;
+        object-fit: contain;
+    }
+}
+
+/* ============================================
+   PANTALLAS PEQUEÑAS
+============================================ */
+
+@media(max-width:650px) {
+
+    .sidebar {
+        display: none;
+    }
+
+    .main-content {
+        margin-left: 0;
+        width: 100%;
+        padding: 15px;
+    }
+
+    .topbar {
+        border-radius: 18px;
+    }
+
+    .hero {
+        border-radius: 22px;
+    }
+
+    .card {
+        min-height: 200px;
+        padding: 22px;
+    }
+
+    .card-content h3 {
+        font-size: 19px;
+    }
+
+    .card-content p {
+        font-size: 15px;
+    }
+
+    .card-icon {
+        width: 85px;
+        height: 85px;
+    }
+
+        .card-icon img {
+            width: 60px;
+        }
+}
+
+/* ============================================
+   EFECTO FLOTANTE SUAVE
+============================================ */
+
+.card {
+    animation: floatCard 5s ease infinite;
+}
+
+@keyframes floatCard {
+
+    0% {
+        transform: translateY(0px);
+    }
+
+    50% {
+        transform: translateY(-2px);
+    }
+
+    100% {
+        transform: translateY(0px);
+    }
+}
