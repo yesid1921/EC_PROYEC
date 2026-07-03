@@ -10,15 +10,21 @@
 
     <h1>Evidencias Subidas por Estudiantes</h1>
 
-    @if (TempData["Mensaje"] != null)
+    @if (TempData["Success"] != null)
     {
         <div class="mensaje-exito">
-            @TempData["Mensaje"]
+            @TempData["Success"]
+        </div>
+    }
+
+    @if (TempData["Error"] != null)
+    {
+        <div class="mensaje-error">
+            @TempData["Error"]
         </div>
     }
 
     <table class="tabla-evidencias">
-
         <thead>
             <tr>
                 <th>Estudiante</th>
@@ -32,12 +38,12 @@
         </thead>
 
         <tbody>
-
             @foreach (var item in Model)
             {
                 <tr>
+                    <!-- Nombre del estudiante desde la relación -->
+                    <td>@item.Estudiantes?.Nombre ?? item.NombreEstudiante</td>
 
-                    <td>@item.NombreEstudiante</td>
 
                     <td>
                         <a class="link-archivo"
@@ -47,9 +53,7 @@
                         </a>
                     </td>
 
-                    <td>
-                        @item.FechaEntrega.ToString("dd/MM/yyyy")
-                    </td>
+                    <td>@item.FechaEntrega.ToString("dd/MM/yyyy")</td>
 
                     <td>
                         <span class="estado @(item.Estado == "Calificado" ? "calificado" : "pendiente")">
@@ -59,10 +63,9 @@
 
                     <td colspan="3">
                         <form asp-action="GuardarCalificacion"
-                        method="post" style="display:flex; gap:10px; align-items:center;">
-                            <input type="hidden"
-                                   name="id"
-                                   value="@item.Id" />
+                              method="post"
+                              style="display:flex; gap:10px; align-items:center;">
+                            <input type="hidden" name="id" value="@item.Id" />
 
                             <input type="text"
                                    name="nota"
@@ -74,20 +77,13 @@
                                       rows="2"
                                       style="width:250px; resize:none;">@item.Observacion</textarea>
 
-                            <button type="submit"
-                                    class="btn-calificar">
+                            <button type="submit" class="btn-calificar">
                                 Guardar
                             </button>
-
                         </form>
-
                     </td>
-
                 </tr>
             }
-
         </tbody>
-
     </table>
-
 </div>

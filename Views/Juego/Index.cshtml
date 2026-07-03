@@ -1,0 +1,174 @@
+﻿@{
+    ViewData["Title"] = "Juego";
+}
+
+<link rel="stylesheet" href="~/css/juego.css" />
+
+<!-- NIVEL 1 -->
+<div class="contenedor" id="nivel1">
+    <div class="marcador">⭐ Puntaje: <span id="puntaje">0</span></div>
+
+    <h1>🎈 Explota el globo correcto</h1>
+    <h2>Selecciona el número <strong>TRES</strong></h2>
+
+    <div class="caparazon"></div>
+
+    <div class="globos">
+        <div class="globo rojo" onclick="respuesta(event,1)">1</div>
+        <div class="globo azul" onclick="respuesta(event,3)">3</div>
+        <div class="globo verde" onclick="respuesta(event,5)">5</div>
+        <div class="globo amarillo" onclick="respuesta(event,8)">8</div>
+    </div>
+
+    <h2 id="mensaje"></h2>
+</div>
+
+<!-- NIVEL 2 -->
+<div class="contenedor" id="nivel2" style="display:none;">
+    <div class="marcador">⭐ Puntaje: <span id="puntaje2">0</span></div>
+
+    <h1>🎈 Nivel 2</h1>
+    <h2>Selecciona el número <strong>dieciocho</strong></h2>
+
+    <div class="caparazon"></div>
+
+    <div class="globos">
+        <div class="globo rojo" onclick="respuesta(event,12)">12</div>
+        <div class="globo azul" onclick="respuesta(event,25)">25</div>
+        <div class="globo verde" onclick="respuesta(event,18)">18</div>
+        <div class="globo amarillo" onclick="respuesta(event,22)">22</div>
+    </div>
+
+    <h2 id="mensaje2"></h2>
+</div>
+
+<audio id="aplauso">
+    <source src="/sonidos/aplausos.wav" type="audio/wav">
+</audio>
+
+<audio id="pop">
+    <source src="/sonidos/pop.wav" type="audio/wav">
+</audio>
+
+<!-- Música de fondo -->
+<audio id="musicaJuego" loop>
+    <source src="/sonidos/infantil.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+    let puntos = 0;
+    let intentos = 0;
+    let nivel = 1;
+
+    function respuesta(event, numero) {
+
+        const globo = event.target;
+
+        // Animación
+        globo.classList.add("explotar");
+
+        // Sonido globo
+        const pop = document.getElementById("pop");
+        pop.currentTime = 0;
+        pop.play();
+
+        // Música de fondo
+        const musica = document.getElementById("musicaJuego");
+        if (musica.paused) {
+            musica.play().catch(() => { });
+        }
+
+        intentos++;
+
+        let correcto = (nivel === 1) ? 3 : 18;
+
+        if (numero === correcto) {
+
+            let puntosGanados = 0;
+
+            if (intentos === 1)
+                puntosGanados = 10;
+            else if (intentos === 2)
+                puntosGanados = 7;
+            else if (intentos === 3)
+                puntosGanados = 5;
+            else
+                puntosGanados = 3;
+
+            puntos += puntosGanados;
+
+            document.getElementById("puntaje").textContent = puntos;
+            document.getElementById("puntaje2").textContent = puntos;
+
+            // Aplausos
+            const aplauso = document.getElementById("aplauso");
+            aplauso.currentTime = 0;
+            aplauso.play();
+
+            if (nivel === 1) {
+
+                document.getElementById("mensaje").innerHTML =
+                    "🎉 ¡Muy bien! Pasas al Nivel 2";
+
+                setTimeout(function () {
+
+                    document.getElementById("nivel1").style.display = "none";
+                    document.getElementById("nivel2").style.display = "block";
+
+                    nivel = 2;
+                    intentos = 0;
+
+                }, 1500);
+
+            } else {
+
+                document.getElementById("mensaje2").innerHTML =
+                    "🏆 ¡Felicitaciones! Terminaste el juego.";
+
+                lanzarConfeti();
+
+            }
+
+        } else {
+
+            if (nivel === 1)
+                document.getElementById("mensaje").innerHTML =
+                    "❌ Inténtalo de nuevo";
+            else
+                document.getElementById("mensaje2").innerHTML =
+                    "❌ Inténtalo de nuevo";
+
+        }
+
+        setTimeout(function () {
+            globo.classList.remove("explotar");
+        }, 800);
+
+    }
+
+    function lanzarConfeti() {
+
+        for (let i = 0; i < 80; i++) {
+
+            let confeti = document.createElement("div");
+
+            confeti.className = "confeti";
+
+            confeti.style.left = Math.random() * 100 + "vw";
+
+            confeti.style.backgroundColor =
+                `hsl(${Math.random() * 360},100%,50%)`;
+
+            confeti.style.animationDuration =
+                (Math.random() * 2 + 2) + "s";
+
+            document.body.appendChild(confeti);
+
+            setTimeout(function () {
+                confeti.remove();
+            }, 5000);
+
+        }
+
+    }
+</script>

@@ -42,7 +42,7 @@ namespace EC.Data
 
         public static List<Acudiente> Acudientes() => new()
         {
-            new Acudiente { Id=1,  Nombres="Rosa",    Apellidos="García",   Direccion="Calle 10 #5-20",   Telefono="3101111111", NombreEstudiante="Ana García",       Estado="Activo"   },
+            new Acudiente { Id=1,  Nombres="Rosa",    Apellidos="García",   Direccion="Calle 10 #5-20",   Telefono="3101111111",  NombreEstudiante="Ana García",       Estado="Activo"   },
             new Acudiente { Id=2,  Nombres="Marco",   Apellidos="Martínez", Direccion="Carrera 8 #12-34", Telefono="3202222222", NombreEstudiante="Luis Martínez",    Estado="Activo"   },
             new Acudiente { Id=3,  Nombres="Elena",   Apellidos="López",    Direccion="Av. 15 #22-10",    Telefono="3153333333", NombreEstudiante="María López",      Estado="Inactivo" },
             new Acudiente { Id=4,  Nombres="Ernesto", Apellidos="Ramírez",  Direccion="Calle 45 #8-90",   Telefono="3004444444", NombreEstudiante="Pedro Ramírez",    Estado="Activo"   },

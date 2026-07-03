@@ -1,151 +1,282 @@
-﻿<!DOCTYPE html>
-<html lang="es">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Juegos Educativos</title>
+﻿@{
+    ViewData["Title"] = "Juegos";
+}
 
-    <link rel="stylesheet" href="~/css/Juegos.css">
+<link rel="stylesheet" href="~/css/Juegos.css" />
+<link rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
 
-    <!-- Font Awesome -->
-    <link rel="stylesheet"
-          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-</head>
-<body>
+<div class="juegos-container">
 
-    <div class="container">
+    <!--==========================
+        CABECERA
+    ===========================-->
 
-        <!-- TOPBAR -->
-        <header class="topbar">
+    <header class="header-juegos">
 
-            <div class="welcome-box">
-                <h1>¡Hola, Sofía! 👋</h1>
-                <p>Hoy es un gran día para aprender jugando 🎮</p>
-            </div>
+        <div class="logo">
 
-            <div class="top-icons">
-
-                <!-- PUNTOS -->
-                <div class="points-card">
-                    <img src=~/JUEGOS/Puntos.png alt="Puntos">
-
-                    <div>
-                        <h3>1200</h3>
-                        <span>Puntos</span>
-                    </div>
-                </div>
-
-                <!-- CAMPANA -->
-                <div class="notification">
-                    <i class="fa-regular fa-bell"></i>
-                    <span class="badge">3</span>
-                </div>
-
-                <!-- PERFIL -->
-                <div class="profile-box">
-                    <img src="~/JUEGOS/icono avatar.png" alt="Avatar">
-
-                    <div>
-                        <h4>Sofía</h4>
-                        <span>Estudiante</span>
-                    </div>
-                </div>
-
-            </div>
-
-        </header>
-
-        <!-- HEADER -->
-        <section class="games-header">
+            <img src="~/JUEGOS/Logo.png" alt="EduClick">
 
             <div>
-                <h2>🎮 Juegos Divertidos para Aprender</h2>
-                <p>Aprende mientras juegas y te diviertes.</p>
+
+                <h1>EduClick</h1>
+
+                <p>Aprender es una aventura</p>
+
             </div>
 
-            <button class="filter-btn">
-                Todos los juegos
-                <i class="fa-solid fa-chevron-down"></i>
-            </button>
+        </div>
 
-        </section>
+        <div class="usuario">
 
-        <!-- TARJETAS -->
-        <section class="games-grid">
+            <div class="puntos">
 
-            <div class="card">
-                <img src="JUEGOS/aventura.png">
-                <h3>Aventura de Palabras</h3>
-                <p>Aprende vocabulario y lectura.</p>
-                <button>Jugar</button>
+                <i class="fa-solid fa-star"></i>
+
+                <div>
+
+                    <h3>1200</h3>
+
+                    <span>Puntos</span>
+
+                </div>
+
             </div>
 
-            <div class="card">
-                <img src="JUEGOS/mision.png">
+            <div class="perfil">
+
+                <img src="~/JUEGOS/avatar - copia (5).png" alt="Avatar">
+
+                <div>
+
+                    <h3>Sofía</h3>
+
+                    <span>Estudiante</span>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </header>
+
+    <!--==========================
+        BANNER
+    ===========================-->
+
+    <section class="banner">
+
+        <div class="banner-texto">
+
+            <div class="icono">
+
+                <i class="fa-solid fa-gamepad"></i>
+
+            </div>
+
+            <div>
+
+                <h2>Juegos Divertidos<br>para Aprender</h2>
+
+                <p>
+                    Descubre nuevos retos mientras aprendes jugando.
+                </p>
+
+            </div>
+
+        </div>
+
+        <div class="banner-imagen">
+
+            <img src="~/BENEFICIOS/tigre.png" alt="Mascota">
+
+        </div>
+
+    </section>
+
+    <!--==========================
+        JUEGOS
+    ===========================-->
+
+    <section class="juegos-grid">
+
+        <!-- Juego 1 -->
+
+        <div class="card-juego">
+
+            <img src="~/JUEGOS/aventura.png" alt="Números">
+
+            <div class="contenido">
+
+                <h3>Aventura de Números</h3>
+
+                <p>
+                    Acertar el número correcto
+                </p>
+
+                <div class="footer-card">
+
+                    <span class="edad">
+                        6+ años
+                    </span>
+                    <a asp-controller="Juegos" asp-action="Aventura" class="btn-jugar">
+                        <i class="fa-solid fa-play"></i>
+                        Jugar
+                    </a>
+
+
+
+                </div>
+    
+            </div>
+            >
+
+        </div>
+
+        <!-- Juego 2 -->
+
+        <div class="card-juego">
+
+            <img src="~/JUEGOS/mision.png" alt="Matemagia">
+
+            <div class="contenido">
+
                 <h3>Misión Matemagia</h3>
-                <p>Resuelve retos matemáticos.</p>
-                <button>Jugar</button>
+
+                <p>
+                    Conteo de objetos
+                </p>
+
+                <div class="footer-card">
+
+                    <span class="edad">
+                        6+ años
+                    </span>
+
+                    <a asp-controller="Juegos" asp-action="futbol" class="btn-jugar">
+                        <i class="fa-solid fa-play"></i>
+                        Jugar
+                    </a>
+
+
+                </div>
+
             </div>
 
-            <div class="card">
-                <img src="JUEGOS/exploradores.png">
-                <h3>Exploradores del Saber</h3>
-                <p>Descubre secretos educativos.</p>
-                <button>Jugar</button>
+        </div>
+
+     
+            
+
+        </div>
+    </section>
+
+    <!--==========================
+        BENEFICIOS
+    ===========================-->
+
+    <section class="beneficios">
+
+        <div class="beneficio">
+
+            <div class="icono-beneficio azul">
+
+                <i class="fa-solid fa-gamepad"></i>
+
             </div>
 
-            <div class="card">
-                <img src="JUEGOS/laboratorio.png">
-                <h3>Laboratorio Curioso</h3>
-                <p>Experimentos divertidos.</p>
-                <button>Jugar</button>
+            <div>
+
+                <h3>Aprendes jugando</h3>
+
+                <p>
+                    Juegos diseñados para desarrollar habilidades
+                    mientras te diviertes.
+                </p>
+
             </div>
 
-            <div class="card">
-                <img src="JUEGOS/carrera.png">
-                <h3>Carrera del Conocimiento</h3>
-                <p>Aprende compitiendo.</p>
-                <button>Jugar</button>
+        </div>
+
+        <div class="beneficio">
+
+            <div class="icono-beneficio amarillo">
+
+                <i class="fa-solid fa-star"></i>
+
             </div>
 
-            <div class="card">
-                <img src="JUEGOS/rompecabezas.png">
-                <h3>Rompecabezas de Ideas</h3>
-                <p>Desarrolla lógica y creatividad.</p>
-                <button>Jugar</button>
+            <div>
+
+                <h3>Gana puntos</h3>
+
+                <p>
+                    Completa cada reto para obtener estrellas
+                    y desbloquear nuevas aventuras.
+                </p>
+
             </div>
 
-            <div class="card">
-                <img src="JUEGOS/detective.png">
-                <h3>Detectives de Historias</h3>
-                <p>Resuelve misterios educativos.</p>
-                <button>Jugar</button>
+        </div>
+
+        <div class="beneficio">
+
+            <div class="icono-beneficio verde">
+
+                <i class="fa-solid fa-trophy"></i>
+
             </div>
 
-            <div class="card">
-                <img src="JUEGOS/mundo geologico.png">
-                <h3>Mundo Geográfico</h3>
-                <p>Aprende sobre el planeta.</p>
-                <button>Jugar</button>
+            <div>
+
+                <h3>Supera retos</h3>
+
+                <p>
+                    Cada desafío fortalece tu memoria,
+                    lógica y creatividad.
+                </p>
+
             </div>
 
-            <div class="card">
-                <img src="JUEGOS/retos.png">
-                <h3>Retos Brainy</h3>
-                <p>Ejercita tu mente.</p>
-                <button>Jugar</button>
+        </div>
+
+        <div class="beneficio">
+
+            <div class="icono-beneficio morado">
+
+                <i class="fa-solid fa-chart-column"></i>
+
             </div>
 
-            <div class="card">
-                <img src="JUEGOS/crea tu mundo .png">
-                <h3>Crea tu Mundo</h3>
-                <p>Diseña y crea escenarios.</p>
-                <button>Jugar</button>
+            <div>
+
+                <h3>Ve tu progreso</h3>
+
+                <p>
+                    Consulta tu avance y celebra
+                    cada logro alcanzado.
+                </p>
+
             </div>
 
-        </section>
+        </div>
 
-    </div>
+    </section>
 
-</body>
-</html>
+    <!--==========================
+        FOOTER
+    ===========================-->
+
+    <footer class="footer-juegos">
+
+        <p>
+
+            © @DateTime.Now.Year EduClick · Aprender nunca fue tan divertido.
+
+        </p>
+
+    </footer>
+
+</div>

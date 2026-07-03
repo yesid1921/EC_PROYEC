@@ -1,0 +1,267 @@
+﻿@{
+    ViewData["Title"] = "Números y Conteo";
+    Layout = null;
+}
+
+<link rel="stylesheet" href="~/css/Conteo.css" asp-append-version="true" />
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+<link rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+<div class="contenedor">
+
+    <!--====================================
+                MENU SUPERIOR
+    =====================================-->
+
+    <header class="topbar">
+
+        <div class="logo">
+
+            <img src="~/BENEFICIOS/Logo.png"
+                 asp-append-version="true" />
+
+            <div>
+
+                <h2>EduClick</h2>
+
+                <p>Aprender es una aventura ⭐</p>
+
+            </div>
+
+        </div>
+
+
+        <div class="saludo">
+
+            <h3>¡Hola, Sofía! 👋</h3>
+
+            <p>
+                Hoy es un gran día para aprender cosas nuevas. 🌿
+            </p>
+
+        </div>
+
+
+        <div class="acciones">
+
+            <div class="puntos">
+
+                <i class="fa-solid fa-star"></i>
+
+                <div>
+
+                    <h3>1200</h3>
+
+                    <span>Puntos</span>
+
+                </div>
+
+            </div>
+
+
+            <div class="notificacion">
+
+                <i class="fa-solid fa-bell"></i>
+
+                <span>3</span>
+
+            </div>
+
+
+            <div class="perfil">
+
+                <img src="~/NUMEROSYCONTEO/avatar - copia.png"
+                     asp-append-version="true" />
+
+                <div>
+
+                    <h4>Sofía</h4>
+
+                    <span>Estudiante</span>
+
+                </div>
+
+                <i class="fa-solid fa-chevron-down"></i>
+
+            </div>
+
+        </div>
+
+    </header>
+
+
+    <!--====================================
+                BANNER
+    =====================================-->
+
+    <section class="banner">
+
+        <div class="banner-left">
+
+            <div class="icono-principal">
+
+                <img src="~/NUMEROSYCONTEO/icononu.png"
+                     asp-append-version="true" />
+
+            </div>
+
+
+            <div>
+
+                <h1>Números y Conteo</h1>
+
+                <span class="grado">
+                    ⭐ Grado Primero
+                </span>
+
+                <p>
+
+                    ¡Aprende, practica y diviértete contando!
+
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <div class="banner-right">
+
+            <img src="~/NUMEROSYCONTEO/koala.png"
+                 asp-append-version="true" />
+
+        </div>
+
+    </section>
+
+
+
+    <!--====================================
+              ACTIVIDADES
+    =====================================-->
+
+    <section class="grid">
+
+
+        <!--================================-->
+
+        <a asp-controller="NumerosConteo"
+           asp-action="Contar1al10"
+           class="card">
+
+            <div class="numero">
+
+                1
+
+            </div>
+
+            <img src="~/NUMEROSYCONTEO/contar1.png"
+                 asp-append-version="true" />
+
+            <h3>
+
+                Contar del 1 al 10
+
+            </h3>
+
+            <p>
+
+                Cuenta los objetos del 1 al 10.
+
+            </p>
+
+        </a>
+
+
+        <!--================================-->
+
+        <a asp-controller="NumerosConteo"
+           asp-action="Contar1al20"
+           class="card">
+
+            <div class="numero">
+
+                2
+
+            </div>
+
+            <img src="~/NUMEROSYCONTEO/contar20.png"
+                 asp-append-version="true" />
+
+            <h3>
+
+                Contar del 1 al 20
+
+            </h3>
+
+            <p>
+
+                Cuenta en orden del 1 al 20.
+
+            </p>
+
+        </a>
+
+        <!--================================-->
+
+        <a asp-controller="NumerosConteo"
+           asp-action="ReconocerNumeros"
+           class="card">
+
+            <div class="numero">
+
+                3
+
+            </div>
+
+            <img src="~/NUMEROSYCONTEO/reconocer.png"
+                 asp-append-version="true" />
+
+            <h3>
+
+                Reconocer los números
+
+            </h3>
+
+            <p>
+
+                Aprende a identificar los números correctamente.
+
+            </p>
+
+        </a>
+
+        <a asp-controller="NumerosConteo"
+           asp-action="ContarElegir"
+           class="card">
+
+            <div class="numero">
+
+                4
+
+            </div>
+
+            <img src="~/NUMEROSYCONTEO/correcta.png"
+                 asp-append-version="true" />
+
+            <h3>
+
+                Contar y elegir la respuesta correcta
+
+            </h3>
+
+            <p>
+
+                Cuenta los objetos y selecciona el número correcto.
+
+            </p>
+
+        </a>
+
+    </section>
+
+</div>

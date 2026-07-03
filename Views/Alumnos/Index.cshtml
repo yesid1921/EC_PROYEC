@@ -1,323 +1,840 @@
 ﻿@{
-    ViewData["Title"] = "Dashboard Estudiante";
-    Layout = null;
+    ViewData["Title"] = "Dashboard";
+    Layout = "";
 }
 
-<link rel="stylesheet" href="~/css/estudiante-dashboard.css" />
+<link rel="stylesheet"
+      href="~/css/estudiante-dashboard.css"
+      asp-append-version="true" />
 
-<div class="dashboard-container">
+<link rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
 
-    <!-- SIDEBAR -->
-    <aside class="sidebar">
+<div class="dashboard">
 
-        <!-- LOGO -->
-        <div class="logo-box">
+    <!--=========================================
+                SIDEBAR
+    ==========================================-->
 
-            <img src="~/ImageNinos/Logo.png" alt="Logo">
+    <aside class="sidebar-menu">
 
-            <div>
-                <h2>EduClick</h2>
-                <p>Aprender es la aventura más emocionante</p>
-            </div>
+        <div class="menu-top">
 
+            <a asp-controller="home" asp-action="Index" class="menu-item active">
+                <i class="fa-solid fa-house"></i>
+                <span>Inicio</span>
+            </a>
+
+            <a asp-controller="Tareas" asp-action="Index" class="menu-item">
+                <i class="fa-solid fa-file-pen"></i>
+                <span>Tareas</span>
+                <small class="badge">4</small>
+            </a>
+
+            <a asp-controller="Juegos" asp-action="Index" class="menu-item">
+                <i class="fa-solid fa-gamepad"></i>
+                <span>Juegos</span>
+            </a>
+
+            <a asp-controller="Videos" asp-action="Index" class="menu-item">
+                <i class="fa-solid fa-circle-play"></i>
+                <span>Videos</span>
+            </a>
+
+            <a asp-controller="Evidencias" asp-action="Index" class="menu-item">
+    <i class="fa-solid fa-file-circle-check"></i>
+    <span>Evidencias</span>
+</a>
+
+
+            <a asp-controller="Chat" asp-action="Index" class="menu-item">
+                <i class="fa-solid fa-robot"></i>
+                <span>Chat IA</span>
+            </a>
         </div>
 
+        <div class="menu-bottom">
 
-        <!-- MENU -->
-        <nav class="menu">
+            <img src="~/VISTA_ESTUDIANTE/tigredos.png"
+                 asp-append-version="true" />
 
-            <a href="#" class="active">
-                <span>🏠 Inicio</span>
-            </a>
-
-            <a href="#">
-                <span>📋 Mis Materias</span>
-            </a>
-
-            <a href="#">
-                <span>📑 Actividades</span>
-            </a>
-
-            <a href="#">
-                <span>🎮 Juegos</span>
-            </a>
-
-            <a href="#">
-                <span>▶️ Videos</span>
-            </a>
-
-            <a href="#">
-                <span>🤖 Chat IA</span>
-            </a>
-
-            <a href="#">
-                <span>🏆 Retos</span>
-            </a>
-
-            <a href="#">
-                <span>🏅 Logros</span>
-            </a>
-
-            <a href="#">
-                <span>👤 Mi Perfil</span>
-            </a>
-
-        </nav>
-
-        <!-- TIGRE -->
-        <div class="tigre-box">
-            <img src="~/ImageNinos/tigre_leyendo.png" class="tigre" />
         </div>
+        <a asp-controller="Account" asp-action="Logout" class="logout-button">
+            <i class="fa-solid fa-right-from-bracket"></i>
+            <span>Cerrar sesión</span>
+        </a>
 
     </aside>
 
-    <!-- MAIN -->
-    <main class="main-content">
+    <!--=========================================
+                CONTENIDO PRINCIPAL
+    ==========================================-->
 
-        <!-- TOPBAR -->
+    <div class="main-container">
+
+        <!-- HEADER -->
+
         <header class="topbar">
+
+            <div class="logo-area">
+
+                <img src="~/BENEFICIOS/logo.jpeg"
+                     class="logo"
+                     asp-append-version="true" />
+
+                <div>
+                    <h2>Edu<span>Click</span></h2>
+                    <p>Explora, aprende y crece</p>
+                </div>
+
+            </div>
+
 
             <div class="welcome">
 
-                <h1>¡Hola, Sofía! 👋</h1>
-
+                <h1>¡Hola, @Context.Session.GetString("Nombre")! 👋</h1>
                 <p>
-                    Qué bueno verte de nuevo.
-                    ¡Sigue aprendiendo y alcanzando tus metas!
+                    Cada día es una nueva oportunidad para aprender
+                    algo <span>increíble.</span> ✨
                 </p>
 
             </div>
 
-            <div class="top-actions">
 
-                <!-- PUNTOS -->
-                <div class="points">
+            <div class="header-right">
 
-                    <img src="~/ImageNinos/puntos.png" alt="">
-                    <span>1200</span>
-
-                </div>
-
-                <!-- NOTIFICACION -->
                 <div class="notification">
 
-                    🔔
+                    <i class="fa-solid fa-bell"></i>
+
                     <span>3</span>
 
                 </div>
 
-                <!-- PERFIL -->
+
                 <div class="profile">
 
-                    <img src="~/ImageNinos/iconoavatar.png" alt="">
+                    <img src="~/ACTI_MATEMATICAS/avatar.jpg"
+                         asp-append-version="true" />
 
-                    <div>
-
-                        <h4>Sofía</h4>
-                        <p>Estudiante</p>
-
-                    </div>
+                    <h3>@Context.Session.GetString("Nombre") @Context.Session.GetString("Apellido")</h3>
+                    <p>@Context.Session.GetString("Rol")</p>
 
                 </div>
 
             </div>
 
         </header>
+        <!--=========================================
+                        HERO
+        ==========================================-->
 
-        <!-- HERO -->
-        <section class="hero-section">
-
-            <!-- BANNER -->
-            <div class="hero-left">
-
-                <div class="hero-text">
-
-                    <h2>
-                        Cada día es una nueva oportunidad para
-                        <span>aprender</span>
-                    </h2>
-
-                    <p>
-                        Explora, juega, descubre y aprende
-                        cosas increíbles.
-                    </p>
-
-                    <button>
-                        ¡Explorar ahora! →
-                    </button>
-
-                </div>
-
-            </div>
-
-            <!-- PROGRESO -->
-            <div class="progress-card">
-
-                <h3>Mi progreso</h3>
-
-                <div class="circle">
-                    <span>65%</span>
-                </div>
-
-                <p>¡Vas por buen camino!</p>
-
-                <div class="stats">
-
-                    <div>
-                        ⭐
-                        <span>1200</span>
-                        <small>Puntos</small>
-                    </div>
-
-                    <div>
-                        🔥
-                        <span>15</span>
-                        <small>Días</small>
-                    </div>
-
-                    <div>
-                        🏅
-                        <span>7</span>
-                        <small>Nivel</small>
-                    </div>
-
-                </div>
-
-            </div>
-
+        <section class="hero-grid">
         </section>
 
-        <!-- MATERIAS -->
-        <section class="subjects-section">
 
-            <div class="section-header">
+        <!--==============================
+                    BANNER
+        ==============================-->
 
-                <h2>🍃 Mis materias</h2>
+        <div class="banner">
 
-                <a href="#">Ver todas →</a>
+            <img src="~/VISTA_ESTUDIANTE/banner.jpg"
+                 class="banner-img"
+                 asp-append-version="true" />
+
+            <div class="banner-content">
+
+                <h1>
+
+                    Aprender es tu
+
+                    <span>mejor aventura</span>
+
+                </h1>
+
+                <div class="linea"></div>
+
+                <p>
+
+                    Explora, juega y descubre todo lo que puedes lograr.
+                    Aprende mientras te diviertes con actividades,
+                    retos y juegos educativos.
+
+                </p>
+
+                <a href="#" class="btn-banner">
+
+                    Comenzar ahora 🚀
+
+                </a>
 
             </div>
 
-            <div class="subjects-grid">
+        </div>
+        <!--=========================================
+                    EXPLORA POR TEMA
+        ==========================================-->
 
-                <!-- MATEMATICAS -->
-                <div class="subject-card math">
+        <section class="subjects">
 
-                    <img src="~/ImageNinos/icono matematicas.png" alt="">
+            <div class="section-title">
+
+                <h2>
+
+                    <i class="fa-solid fa-book-open"></i>
+
+                    Explora por tema
+
+                </h2>
+
+
+                <a href="#">
+
+                    Ver todas
+
+                    <i class="fa-solid fa-arrow-right"></i>
+
+                </a>
+
+            </div>
+        </section>
+
+        <div class="subjects-grid">
+
+
+            <!-- MATEMÁTICAS -->
+
+            <a asp-controller="ActividadMatematicas"
+               asp-action="Index"
+               class="subject-link">
+
+                <div class="subject-card blue">
+
+                    <img src="~/VISTA_ESTUDIANTE/MATE.jpg"
+                         asp-append-version="true" />
 
                     <h3>Matemáticas</h3>
 
                     <p>
-                        Números y operaciones.
+                        Números, lógica y problemas divertidos.
                     </p>
 
-                    <div class="bar">
-                        <div style="width:75%"></div>
-                    </div>
+                    <strong>75%</strong>
 
-                    <span>75%</span>
+                    <div class="progress">
+                        <div style="width:75%;"></div>
+                    </div>
 
                 </div>
 
-                <!-- LECTURA -->
-                <div class="subject-card reading">
+            </a>
 
-                    <img src="~/ImageNinos/icono lectura.png" alt="">
 
-                    <h3>Lectura</h3>
+            <!-- CIENCIAS -->
 
-                    <p>
-                        Mejora tu comprensión.
-                    </p>
+            <a asp-controller="Materias"
+               asp-action="Ciencias"
+               class="subject-link">
 
-                    <div class="bar">
-                        <div style="width:60%"></div>
-                    </div>
+                <div class="subject-card green">
 
-                    <span>60%</span>
-
-                </div>
-
-                <!-- CIENCIAS -->
-                <div class="subject-card science">
-
-                    <img src="~/ImageNinos/icono ciencias.png" alt="">
+                    <img src="~/VISTA_ESTUDIANTE/ciencias.jpg"
+                         asp-append-version="true" />
 
                     <h3>Ciencias</h3>
 
                     <p>
-                        Descubre el mundo.
+                        Descubre el mundo y realiza experimentos.
                     </p>
 
-                    <div class="bar">
-                        <div style="width:80%"></div>
-                    </div>
+                    <strong>80%</strong>
 
-                    <span>80%</span>
+                    <div class="progress">
+                        <div style="width:80%;"></div>
+                    </div>
 
                 </div>
 
-                <!-- SOCIALES -->
-                <div class="subject-card social">
+            </a>
 
-                    <img src="~/ImageNinos/icono sociales.png" alt="">
 
-                    <h3>Sociales</h3>
+            <!-- LENGUA -->
+
+            <a asp-controller="Materias"
+               asp-action="Lengua"
+               class="subject-link">
+
+                <div class="subject-card yellow">
+
+                    <img src="~/VISTA_ESTUDIANTE/lengua.jpg"
+                         asp-append-version="true" />
+
+                    <h3>Lengua</h3>
 
                     <p>
-                        Aprende historia.
+                        Lee, escribe y mejora tu comprensión.
                     </p>
 
-                    <div class="bar">
-                        <div style="width:70%"></div>
-                    </div>
+                    <strong>65%</strong>
 
-                    <span>70%</span>
+                    <div class="progress">
+                        <div style="width:65%;"></div>
+                    </div>
 
                 </div>
 
-                <!-- INGLES -->
-                <div class="subject-card english">
+            </a>
 
-                    <img src="~/ImageNinos/icono ingles.png" alt="">
+
+            <!-- INGLÉS -->
+
+            <a asp-controller="Materias"
+               asp-action="Ingles"
+               class="subject-link">
+
+                <div class="subject-card pink">
+
+                    <img src="~/VISTA_ESTUDIANTE/ingles.jpg"
+                         asp-append-version="true" />
 
                     <h3>Inglés</h3>
 
                     <p>
-                        Aprende jugando.
+                        Aprende nuevas palabras jugando.
                     </p>
 
-                    <div class="bar">
-                        <div style="width:65%"></div>
-                    </div>
+                    <strong>70%</strong>
 
-                    <span>65%</span>
+                    <div class="progress">
+                        <div style="width:70%;"></div>
+                    </div>
 
                 </div>
 
-                <!-- TECNOLOGIA -->
-                <div class="subject-card tech">
+            </a>
 
-                    <img src="~/ImageNinos/icono tecnologia.png" alt="">
+
+            <!-- SOCIALES -->
+
+            <a asp-controller="Materias"
+               asp-action="Sociales"
+               class="subject-link">
+
+                <div class="subject-card purple">
+
+                    <img src="~/VISTA_ESTUDIANTE/sociales.jpg"
+                         asp-append-version="true" />
+
+                    <h3>Sociales</h3>
+
+                    <p>
+                        Descubre la historia y culturas del mundo.
+                    </p>
+
+                    <strong>60%</strong>
+
+                    <div class="progress">
+                        <div style="width:60%;"></div>
+                    </div>
+
+                </div>
+
+            </a>
+
+
+            <!-- TECNOLOGÍA -->
+
+            <a asp-controller="Materias"
+               asp-action="Tecnologia"
+               class="subject-link">
+
+                <div class="subject-card cyan">
+
+                    <img src="~/VISTA_ESTUDIANTE/tecnologia.jpg"
+                         asp-append-version="true" />
 
                     <h3>Tecnología</h3>
 
                     <p>
-                        Explora creatividad.
+                        Crea, explora y aprende innovación.
                     </p>
 
-                    <div class="bar">
-                        <div style="width:85%"></div>
-                    </div>
+                    <strong>85%</strong>
 
-                    <span>85%</span>
+                    <div class="progress">
+                        <div style="width:85%;"></div>
+                    </div>
 
                 </div>
 
-            </div>
+            </a>
 
-        </section>
 
-    </main>
+            <!--=========================================
+                        CONTENIDO INFERIOR
+            ==========================================-->
+
+            <section class="bottom-grid">
+
+            </section>
+
+        </div>
+
+
+
+                <!--=====================================
+                        ACTIVIDAD RECIENTE
+                ======================================-->
+
+                <div class="activity card">
+
+                    <div class="section-title">
+
+                        <h2>
+
+                            <i class="fa-solid fa-clock-rotate-left"></i>
+
+                            Actividad reciente
+
+                        </h2>
+
+                        <a href="#">
+
+                            Ver todas
+
+                        </a>
+
+                    </div>
+
+
+                    <ul>
+
+                        <li>
+
+                            <i class="fa-solid fa-square-check"></i>
+
+                            <div>
+
+                                <strong>
+
+                                    Completaste quiz de fracciones
+
+                                </strong>
+
+                                <span>
+
+                                    Matemáticas
+
+                                </span>
+
+                            </div>
+
+                            <div class="points-add">
+
+                                <small>
+
+                                    Hace 30 min
+
+                                </small>
+
+                                <span>
+
+                                    +20 pts
+
+                                </span>
+
+                            </div>
+
+                        </li>
+
+
+                        <li>
+
+                            <i class="fa-solid fa-circle-play"></i>
+
+                            <div>
+
+                                <strong>
+
+                                    Viste video del ciclo del agua
+
+                                </strong>
+
+                                <span>
+
+                                    Ciencias
+
+                                </span>
+
+                            </div>
+
+                            <div class="points-add">
+
+                                <small>
+
+                                    Hace 2 horas
+
+                                </small>
+
+                                <span>
+
+                                    +15 pts
+
+                                </span>
+
+                            </div>
+
+                        </li>
+
+
+                        <li>
+
+                            <i class="fa-solid fa-comments"></i>
+
+                            <div>
+
+                                <strong>
+
+                                    Participaste en foro ambiental
+
+                                </strong>
+
+                                <span>
+
+                                    Ciencias Naturales
+
+                                </span>
+
+                            </div>
+
+                            <div class="points-add">
+
+                                <small>
+
+                                    Ayer
+
+                                </small>
+
+                                <span>
+
+                                    +10 pts
+
+                                </span>
+
+                            </div>
+
+                        </li>
+
+
+                        <li>
+
+                            <i class="fa-solid fa-gamepad"></i>
+
+                            <div>
+
+                                <strong>
+
+                                    Ganaste aventura histórica
+
+                                </strong>
+
+                                <span>
+
+                                    Sociales
+
+                                </span>
+
+                            </div>
+
+                            <div class="points-add">
+
+                                <small>
+
+                                    Ayer
+
+                                </small>
+
+                                <span>
+
+                                    +25 pts
+
+                                </span>
+
+                            </div>
+
+                        </li>
+
+                    </ul>
+
+                </div>
+
+
+
+                <!--=====================================
+                            SUGERENCIAS
+                ======================================-->
+
+                <div class="suggestions card">
+
+                    <div class="section-title">
+
+                        <h2>
+
+                            💡 Sugerencias para ti
+
+                        </h2>
+
+                    </div>
+
+
+                    <ul>
+
+                        <li>
+
+                            <img src="~/VISTA_ESTUDIANTE/sumas.jpg"
+                                 asp-append-version="true" />
+
+                            <div>
+
+                                <strong>
+
+                                    Practica sumas y restas
+
+                                </strong>
+
+                                <span>
+
+                                    Refuerza habilidades matemáticas
+
+                                </span>
+
+                            </div>
+
+                            <i class="fa-solid fa-angle-right"></i>
+
+                        </li>
+
+
+                        <li>
+
+                            <img src="~/VISTA_ESTUDIANTE/lee.jpg"
+                                 asp-append-version="true" />
+
+                            <div>
+
+                                <strong>
+
+                                    Lee El Principito
+
+                                </strong>
+
+                                <span>
+
+                                    Mejora lectura e imaginación
+
+                                </span>
+
+                            </div>
+
+                            <i class="fa-solid fa-angle-right"></i>
+
+                        </li>
+
+
+                        <li>
+
+                            <img src="~/VISTA_ESTUDIANTE/explora.jpg"
+                                 asp-append-version="true" />
+
+                            <div>
+
+                                <strong>
+
+                                    Explora el Sistema Solar
+
+                                </strong>
+
+                                <span>
+
+                                    Aprende sobre planetas
+
+                                </span>
+
+                            </div>
+
+                            <i class="fa-solid fa-angle-right"></i>
+
+                        </li>
+
+                    </ul>
+
+                </div>
+                <!--=====================================
+                        COLUMNA DERECHA
+                ======================================-->
+
+                <div class="right-column">
+
+                    <!--==============================
+                            PROXIMAS TAREAS
+                    ==============================-->
+
+                    <div class="tasks card">
+
+                        <div class="section-title">
+
+                            <h2>
+
+                                <i class="fa-solid fa-calendar-days"></i>
+
+                                Próximas tareas
+
+                            </h2>
+
+                            <a href="#">
+
+                                Ver todas
+
+                            </a>
+
+                        </div>
+
+
+                        <ul>
+
+                            <li>
+
+                                <img src="~/VISTA_ESTUDIANTE/ecosistema.jpg"
+                                     asp-append-version="true" />
+
+                                <div>
+
+                                    <strong>
+
+                                        Mapa conceptual Ecosistemas
+
+                                    </strong>
+
+                                    <span>
+
+                                        Ciencias Naturales
+
+                                    </span>
+
+                                </div>
+
+                                <span class="badge green">
+
+                                    Mañana
+
+                                </span>
+
+                            </li>
+
+
+
+                            <li>
+
+                                <img src="~/VISTA_ESTUDIANTE/fracciones.jpg"
+                                     asp-append-version="true" />
+
+                                <div>
+
+                                    <strong>
+
+                                        Ejercicios de fracciones
+
+                                    </strong>
+
+                                    <span>
+
+                                        Matemáticas
+
+                                    </span>
+
+                                </div>
+
+                                <span class="badge blue">
+
+                                    2 días
+
+                                </span>
+
+                            </li>
+
+
+
+                            <li>
+
+                                <img src="~/VISTA_ESTUDIANTE/re"
+                                     asp-append-version="true" />
+
+                                <div>
+
+                                    <strong>
+
+                                        Revolución Francesa
+
+                                    </strong>
+
+                                    <span>
+
+                                        Sociales
+
+                                    </span>
+
+                                </div>
+
+                                <span class="badge red">
+
+                                    3 días
+
+                                </span>
+
+                            </li>
+
+
+
+                            <li>
+
+                                <img src="~/VISTA_ESTUDIANTE/energia.png"
+                                     asp-append-version="true" />
+
+                                <div>
+
+                                    <strong>
+
+                                        Energías Renovables
+
+                                    </strong>
+
+                                    <span>
+
+                                        Tecnología
+
+                                    </span>
+
+                                </div>
+
+                                <span class="badge orange">
+
+                                    5 días
+
+                                </span>
+
+                            </li>
+
+                        </ul>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+        </div>
+
+    </div>
 
 </div>

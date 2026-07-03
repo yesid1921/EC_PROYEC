@@ -11,10 +11,10 @@ namespace EC.Models
         public int IdUsuario{ get; set; }
         public int Edad { get; set; }
         public string? Nombre { get; set; }
-        public string Correo { get; set; }
-        public string Curso { get; set; }
+        public string? Correo { get; set; }
+        public string? Curso { get; set; }
 
         // Relación con Evidencias y Logros
-        public ICollection<Evidencia> Evidencias { get; set; }
+        public ICollection<Evidencia> Evidencias { get; set; } = new List<Evidencia>();
     }
 }

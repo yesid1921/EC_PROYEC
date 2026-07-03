@@ -17,7 +17,7 @@ namespace EC.Migrations
         {
 #pragma warning disable 612, 618
             modelBuilder
-                .HasAnnotation("ProductVersion", "8.0.11")
+                .HasAnnotation("ProductVersion", "8.0.26")
                 .HasAnnotation("Relational:MaxIdentifierLength", 128);
 
             SqlServerModelBuilderExtensions.UseIdentityColumns(modelBuilder);
@@ -79,19 +79,15 @@ namespace EC.Migrations
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
-                    b.Property<int>("EstudianteId")
-                        .HasColumnType("int");
-
                     b.Property<DateTime>("Fecha")
                         .HasColumnType("datetime2");
 
-                    b.Property<string>("NombreEstudiante")
-                        .IsRequired()
-                        .HasColumnType("nvarchar(max)");
+                    b.Property<int>("IdEstudiante")
+                        .HasColumnType("int");
 
                     b.HasKey("Id");
 
-                    b.HasIndex("EstudianteId");
+                    b.HasIndex("IdEstudiante");
 
                     b.ToTable("Asistencias");
                 });
@@ -157,41 +153,6 @@ namespace EC.Migrations
                     b.ToTable("Docentes");
                 });
 
-            modelBuilder.Entity("EC.Models.Estudiante", b =>
-                {
-                    b.Property<int>("Id")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("int");
-
-                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
-
-                    b.Property<string>("Apellidos")
-                        .IsRequired()
-                        .HasColumnType("nvarchar(max)");
-
-                    b.Property<string>("Codigo")
-                        .IsRequired()
-                        .HasColumnType("nvarchar(max)");
-
-                    b.Property<string>("Estado")
-                        .IsRequired()
-                        .HasColumnType("nvarchar(max)");
-
-                    b.Property<int>("Grado")
-                        .HasColumnType("int");
-
-                    b.Property<int>("IdUsuario")
-                        .HasColumnType("int");
-
-                    b.Property<string>("Nombres")
-                        .IsRequired()
-                        .HasColumnType("nvarchar(max)");
-
-                    b.HasKey("Id");
-
-                    b.ToTable("Estudiante");
-                });
-
             modelBuilder.Entity("EC.Models.Estudiantes", b =>
                 {
                     b.Property<int>("IdEstudiante")
@@ -234,6 +195,9 @@ namespace EC.Migrations
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
+                    b.Property<int?>("EstudiantesIdEstudiante")
+                        .HasColumnType("int");
+
                     b.Property<DateTime>("FechaEntrega")
                         .HasColumnType("datetime2");
 
@@ -247,18 +211,16 @@ namespace EC.Migrations
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
-                    b.Property<string>("NombreEstudiante")
-                        .IsRequired()
-                        .HasColumnType("nvarchar(max)");
-
                     b.Property<decimal?>("Nota")
-                        .HasPrecision(3, 1)
-                        .HasColumnType("decimal(3,1)");
+                        .HasPrecision(18, 2)
+                        .HasColumnType("decimal(18,2)");
 
                     b.Property<string>("Observacion")
                         .HasColumnType("nvarchar(max)");
 
                     b.HasKey("Id");
+
+                    b.HasIndex("EstudiantesIdEstudiante");
 
                     b.HasIndex("IdEstudiante");
 
@@ -301,6 +263,41 @@ namespace EC.Migrations
                     b.ToTable("Logros");
                 });
 
+            modelBuilder.Entity("EC.Models.Mensaje", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("Asunto")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("Contenido")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("Correo")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<DateTime>("FechaEnvio")
+                        .HasColumnType("datetime2");
+
+                    b.Property<bool>("Leido")
+                        .HasColumnType("bit");
+
+                    b.Property<string>("NombreCompleto")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("Mensajes");
+                });
+
             modelBuilder.Entity("EC.Models.Observacion", b =>
                 {
                     b.Property<int>("Id")
@@ -325,6 +322,28 @@ namespace EC.Migrations
                     b.HasIndex("EstudianteId");
 
                     b.ToTable("Observaciones");
+                });
+
+            modelBuilder.Entity("EC.Models.PasswordReset", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("Email")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<DateTime>("Expira")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("Token")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("PasswordResets");
                 });
 
             modelBuilder.Entity("EC.Models.Profesor", b =>
@@ -373,6 +392,23 @@ namespace EC.Migrations
                     b.ToTable("Rectores");
                 });
 
+            modelBuilder.Entity("EC.Models.Rol", b =>
+                {
+                    b.Property<int>("IdRol")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("IdRol"));
+
+                    b.Property<string>("NombreRol")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.HasKey("IdRol");
+
+                    b.ToTable("Roles");
+                });
+
             modelBuilder.Entity("EC.Models.Usuarios", b =>
                 {
                     b.Property<int>("IdUsuario")
@@ -394,46 +430,54 @@ namespace EC.Migrations
                         .HasColumnType("nvarchar(max)");
 
                     b.Property<string>("Estado")
+                        .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
                     b.Property<DateTime>("FechaRegistro")
                         .HasColumnType("datetime2");
-
-                    b.Property<int>("IdRol")
-                        .HasColumnType("int");
 
                     b.Property<string>("Nombres")
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
                     b.Property<string>("Rol")
+                        .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
+                    b.Property<int?>("RolIdRol")
+                        .HasColumnType("int");
+
                     b.HasKey("IdUsuario");
+
+                    b.HasIndex("RolIdRol");
 
                     b.ToTable("Usuarios");
                 });
 
             modelBuilder.Entity("EC.Models.Asistencia", b =>
                 {
-                    b.HasOne("EC.Models.Estudiantes", "Estudiante")
+                    b.HasOne("EC.Models.Estudiantes", "Estudiantes")
                         .WithMany()
-                        .HasForeignKey("EstudianteId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
-
-                    b.Navigation("Estudiante");
-                });
-
-            modelBuilder.Entity("EC.Models.Evidencia", b =>
-                {
-                    b.HasOne("EC.Models.Estudiantes", "Estudiante")
-                        .WithMany("Evidencias")
                         .HasForeignKey("IdEstudiante")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
-                    b.Navigation("Estudiante");
+                    b.Navigation("Estudiantes");
+                });
+
+            modelBuilder.Entity("EC.Models.Evidencia", b =>
+                {
+                    b.HasOne("EC.Models.Estudiantes", null)
+                        .WithMany("Evidencias")
+                        .HasForeignKey("EstudiantesIdEstudiante");
+
+                    b.HasOne("EC.Models.Estudiantes", "Estudiantes")
+                        .WithMany()
+                        .HasForeignKey("IdEstudiante")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Estudiantes");
                 });
 
             modelBuilder.Entity("EC.Models.Logro", b =>
@@ -469,9 +513,21 @@ namespace EC.Migrations
                     b.Navigation("Usuario");
                 });
 
+            modelBuilder.Entity("EC.Models.Usuarios", b =>
+                {
+                    b.HasOne("EC.Models.Rol", null)
+                        .WithMany("Usuarios")
+                        .HasForeignKey("RolIdRol");
+                });
+
             modelBuilder.Entity("EC.Models.Estudiantes", b =>
                 {
                     b.Navigation("Evidencias");
+                });
+
+            modelBuilder.Entity("EC.Models.Rol", b =>
+                {
+                    b.Navigation("Usuarios");
                 });
 #pragma warning restore 612, 618
         }

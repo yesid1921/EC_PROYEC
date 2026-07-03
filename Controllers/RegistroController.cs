@@ -28,33 +28,38 @@ namespace WebApplication1.Controllers
         [HttpPost]
         public IActionResult Registrar(string Nombres, string Apellidos, string Correo, string Contrasena, string ConfirmarContrasena, int IdRol)
         {
-            // 1. Validar campos
             if (string.IsNullOrWhiteSpace(Correo) || string.IsNullOrWhiteSpace(Contrasena))
             {
                 ViewBag.Error = "Debes llenar todos los campos";
                 return View("Index");
             }
 
-            // 2. Confirmar contraseña
             if (Contrasena != ConfirmarContrasena)
             {
                 ViewBag.Error = "Las contraseñas no coinciden";
                 return View("Index");
             }
 
-         
+            // Traducción dinámica del rol
+            string rolTexto = IdRol switch
+            {
+                1 => "Estudiante",
+                2 => "Acudiente",
+                3 => "Docente",
+                4 => "Rector",
+                5 => "Administrador",
+                _ => "Desconocido"
 
-            // 4. Hash de contraseña
-            string hash = HashearContrasena(Contrasena);
+            };
 
-            // 5. Crear usuario
             var usuario = new Usuarios
             {
                 Nombres = Nombres,
                 Apellidos = Apellidos,
                 Correo = Correo,
-                Contrasena = hash,
+                Contrasena = Contrasena, // texto plano si quieres verla en SQL
                 IdRol = IdRol,
+                Rol = rolTexto,          // aquí llenas la columna Rol
                 FechaRegistro = DateTime.Now
             };
 
@@ -64,6 +69,7 @@ namespace WebApplication1.Controllers
             TempData["Mensaje"] = "Registro exitoso";
             return RedirectToAction("Login", "Usuario");
         }
+
         [HttpPost]
         public IActionResult EditarInline(int IdUsuario, string Nombres, string Apellidos, string Correo, int IdRol)
         {
@@ -146,15 +152,5 @@ namespace WebApplication1.Controllers
             }
         }
 
-        // HASH CONSISTENTE
-        private static string HashearContrasena(string contrasena)
-        {
-            using (var sha256 = SHA256.Create())
-            {
-                byte[] bytes = Encoding.UTF8.GetBytes(contrasena);
-                byte[] hash = sha256.ComputeHash(bytes);
-                return Convert.ToBase64String(hash);
-            }
-        }
     }
 }

@@ -2,95 +2,179 @@
 
 @{
     ViewBag.Title = "Evidencias";
-    Layout = "~/Views/Shared/_Layout.cshtml";
+    Layout = null;
 }
 
-<div class="alert alert-info text-center">
-    📢 Recuerda: solo sube evidencias relacionadas con tus actividades académicas.
-</div>
+<link rel="stylesheet" href="~/css/evidencias.css" asp-append-version="true" />
 
-<div class="evidencias-container">
-    <main class="content-grid">
-        <section class="main-card">
+<div class="evidencias-page">
 
-            @if (ViewBag.Mensaje != null)
+    <!-- BANNER SUPERIOR -->
+    <section class="hero-banner">
+        <div class="hero-content">
+            <div class="hero-text">
+                <div class="hero-badge">🌟 Plataforma EduClick</div>
+                <h1>
+                    Sigue aprendiendo,<br />
+                    <span>sube tus evidencias</span>
+                </h1>
+                <p>
+                    Recuerda subir únicamente archivos relacionados
+                    con tus actividades académicas.
+                </p>
+            </div>
+            <div class="hero-image">
+                <img src="~/EVIDENCIAS/banner.jpeg" alt="Estudiante" />
+            </div>
+        </div>
+    </section>
+
+    <!-- MENSAJE INFORMATIVO -->
+    <div class="info-alert">
+        <div class="info-icon">📢</div>
+        <div class="info-text">
+            Recuerda: solo sube evidencias relacionadas con tus actividades académicas
+        </div>
+    </div>
+
+    <div class="dashboard-grid">
+
+        <!-- PANEL SUBIR ARCHIVO -->
+        <section class="upload-card">
+            <div class="card-title">☁️ Subir evidencia</div>
+
+            @if (TempData["Error"] != null)
             {
-                <div class="alerta-exito">@ViewBag.Mensaje</div>
+                <div class="error-message">@TempData["Error"]</div>
             }
+
+            @if (TempData["Success"] != null)
+            {
+                <div class="success-message">@TempData["Success"]</div>
+            }
+
             @using (Html.BeginForm("SubirArchivo", "Evidencias", FormMethod.Post, new { enctype = "multipart/form-data" }))
             {
-                <label class="upload-area" for="archivo">
-                    <i class="fa-solid fa-cloud-arrow-up upload-icon"></i>
-                    <h2>Arrastra y suelta tu evidencia aquí</h2>
-                    <p>o haz clic para seleccionar un archivo</p>
-                    <div class="upload-btn">
-                        <i class="fa-solid fa-file-circle-plus"></i> Seleccionar archivo
+                <label class="upload-zone" for="archivo">
+                    <div class="upload-illustration">
+                        <img src="~/EVIDENCIAS/Subir.jpeg" alt="Subir archivo" />
                     </div>
+                    <h2>Arrastra tu evidencia aquí</h2>
+                    <p>o selecciona un archivo</p>
+                    <div class="select-file-btn">📂 Seleccionar archivo</div>
                 </label>
 
-                <!-- Input de archivo -->
-                <input type="file" id="archivo" name="archivo" hidden accept=".jpg,.jpeg,.png,.pdf" required />
-                <span id="file-name" style="display:block; margin-top:10px; font-size: 0.9em; color:#555;"></span>
+                <input type="file"
+                       id="archivo"
+                       name="archivo"
+                       hidden
+                       accept=".jpg,.jpeg,.png,.pdf"
+                       required />
 
-                <script>
-                    document.getElementById('archivo').addEventListener('change', function() {
-                        if (this.files.length > 0) {
-                            document.getElementById('file-name').textContent = "📄 " + this.files[0].name;
-                        }
-                    });
-                </script>
+                <div class="selected-file">
+                    <span id="file-name">Ningún archivo seleccionado</span>
+                </div>
 
-                <!-- Botón de subir -->
-                <button type="submit" class="btn btn-success">Subir Evidencia</button>
+                <button type="submit" class="upload-button">⬆ Subir Evidencia</button>
             }
-            <h2>Mis evidencias</h2>
-            @if (Model != null && Model.Any())
+
+            <div class="security-note">
+                <div class="security-icon">🛡️</div>
+                <p>Solo archivos escolares permitidos</p>
+            </div>
+        </section>
+
+        <!-- PANEL EVIDENCIAS -->
+        <section class="evidencias-card">
+            <div class="section-title">
+                <img src="~/EVIDENCIAS/Carpeta.png" class="title-icon" />
+                <span>Mis evidencias</span>
+            </div>
+
+            @foreach (var evidencia in Model)
             {
-                foreach (var evidencia in Model)
-                {
-                    <div class="evidencia-card">
-                        <div class="evidencia-header">
-                            <i class="fa-solid fa-folder"></i>
-                            <span>@evidencia.NombreArchivo</span>
-                        </div>
-                        <div class="evidencia-info">
-                            <p>👤 Estudiante: @evidencia.NombreEstudiante</p>
-                            <p>📅 Fecha: @evidencia.FechaEntrega.ToString("dd/MM/yyyy")</p>
-                            <p class="estado @(evidencia.Estado.ToLower())">Estado: @evidencia.Estado</p>
+                <div class="evidence-item">
+                    <div class="evidence-icon">
+                        @if (evidencia.NombreArchivo.Contains("ciencia"))
+                        {
+                            <img src="~/EVIDENCIAS/Experimento.png" />
+                        }
+                        else if (evidencia.NombreArchivo.Contains("lectura"))
+                        {
+                            <img src="~/EVIDENCIAS/Lectura.jpeg" />
+                        }
+                        else if (evidencia.NombreArchivo.Contains("proyecto"))
+                        {
+                            <img src="~/EVIDENCIAS/Proyecto.png" />
+                        }
+                        else
+                        {
+                            <img src="~/EVIDENCIAS/Tarea.jpeg" />
+                        }
+                    </div>
 
-                            @if (evidencia.Nota != null)
-                            {
+                    <div class="evidence-data">
+                        <h3>@evidencia.NombreArchivo</h3>
+                        <p>👤 Estudiante: @evidencia.Estudiantes?.Nombre</p>
+                        <p>📅 Fecha: @evidencia.FechaEntrega.ToString("dd/MM/yyyy")</p>
+                    </div>
+
+                    <div class="evidence-actions">
+                        @if (evidencia.Estado == "Entregada")
+                        {
+                            <div class="estado entregada">✔ Entregada</div>
+                        }
+                        else if (evidencia.Estado == "Pendiente")
+                        {
+                            <div class="estado revision">⏳ En revisión</div>
+                        }
+                        else if (evidencia.Estado == "Calificado")
+                        {
+                            <div class="estado calificada">⭐ Calificada</div>
+                        }
+
+                        @if (evidencia.Nota != null)
+                        {
+                            <div class="nota-box">
                                 <p>⭐ Nota: @evidencia.Nota</p>
-                                <p>📝 Observación: @evidencia.Observacion</p>
-                            }
+                                <p>💬 @evidencia.Observacion</p>
+                            </div>
+                        }
 
-                            <a href="~/uploads/@evidencia.NombreArchivo" target="_blank" class="btn btn-primary btn-sm">
-                                Ver trabajo
-                            </a>
-                        </div>
+                        <a href="~/uploads/@evidencia.NombreArchivo"
+                           target="_blank"
+                           class="view-button">👁 Ver trabajo</a>
 
                         @if (!string.IsNullOrEmpty(evidencia.MensajeConfirmacion))
                         {
-                            <div class="mensaje-ok">✅ @evidencia.MensajeConfirmacion</div>
+                            <div class="confirmacion">✔ @evidencia.MensajeConfirmacion</div>
                         }
                     </div>
-                }
+                </div>
             }
-            else
-            {
-                <p>No tienes evidencias registradas aún 📭</p>
-            }
-
-            <div class="bottom-info">
-                <i class="fa-solid fa-shield-heart"></i>
-                Recuerda: Sube solo evidencias relacionadas con tus actividades de aprendizaje
-            </div>
         </section>
-    </main>
+
+        <!-- FOOTER MOTIVACIONAL -->
+        <div class="motivation-card">
+            <div class="motivation-left">
+                <img src="~/EVIDENCIAS/Lectura.jpeg" />
+            </div>
+            <div class="motivation-text">
+                <h3>¡Cada evidencia cuenta!</h3>
+                <p>Sigue trabajando. Cada actividad te acerca más a tus metas académicas.</p>
+            </div>
+            <div class="motivation-right">
+                <img src="~/EVIDENCIAS/Lectura.jpeg" />
+            </div>
+        </div>
+    </div>
 </div>
 
 <script>
-    document.getElementById('archivo').addEventListener('change', function() {
-        document.getElementById('file-name').textContent = this.files[0].name;
-    });
+    document.getElementById("archivo")
+        .addEventListener("change", function () {
+            if (this.files.length > 0) {
+                document.getElementById("file-name").textContent = "📄 " + this.files[0].name;
+            }
+        });
 </script>

@@ -1,130 +1,1733 @@
-﻿body {
+﻿/*=========================================================
+                    FUENTE
+=========================================================*/
+
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap');
+
+
+/*=========================================================
+                    VARIABLES
+=========================================================*/
+
+:root {
+    --primary: #6D4CFF;
+    --primary-dark: #5534E5;
+    --primary-light: #8F75FF;
+    --secondary: #F5F2FF;
+    --white: #FFFFFF;
+    --text: #25234D;
+    --text-light: #6F7194;
+    --border: #ECE9FF;
+    --success: #35C87A;
+    --warning: #F6B73C;
+    --danger: #F15A5A;
+    --shadow: 0 20px 50px rgba(73,54,176,.15);
+    --radius: 32px;
+}
+
+
+/*=========================================================
+                    RESET
+=========================================================*/
+
+* {
     margin: 0;
-    font-family: 'Poppins', sans-serif;
-    height: 100vh;
-    overflow: hidden;
-    background: url('/imagenes/fondo_roles.jpg') center;
+    padding: 0;
+    box-sizing: border-box;
 }
 
-/* Fondo desenfocado */
-.video-sesion {
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Poppins',sans-serif;
+    background: #F7F4FF;
+    color: var(--text);
+    overflow-x: hidden;
+    min-height: 100vh;
+    position: relative;
+}
+
+
+    /*=========================================================
+                    FONDO
+=========================================================*/
+
+    body::before {
+        content: "";
+        position: fixed;
+        width: 700px;
+        height: 700px;
+        border-radius: 50%;
+        background: rgba(109,76,255,.12);
+        top: -220px;
+        left: -180px;
+        filter: blur(10px);
+        z-index: -3;
+    }
+
+    body::after {
+        content: "";
+        position: fixed;
+        width: 900px;
+        height: 900px;
+        border-radius: 50%;
+        background: rgba(143,117,255,.10);
+        right: -250px;
+        bottom: -300px;
+        filter: blur(10px);
+        z-index: -3;
+    }
+
+
+/*=========================================================
+                    FORMAS
+=========================================================*/
+
+.background-shape {
     position: fixed;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    z-index: -1;
-    filter: blur(6px) brightness(0.8); /* desenfoque y oscurecimiento suave */
+    border-radius: 50%;
+    z-index: -2;
 }
 
-/* Centrado del formulario */
-.login-container {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    height: 100vh;
+.shape-1 {
+    width: 260px;
+    height: 260px;
+    background: linear-gradient( 135deg, rgba(109,76,255,.20), rgba(143,117,255,.10));
+    top: 120px;
+    left: 120px;
 }
 
-/* Caja del formulario */
-.login-box {
-    background: rgba(255, 255, 255, 0.25); /* transparencia */
-    backdrop-filter: blur(12px);
-    border-radius: 20px;
-    padding: 45px;
+.shape-2 {
     width: 420px;
-    box-shadow: 0 8px 25px rgba(0,0,0,0.3);
-    text-align: center;
+    height: 420px;
+    background: linear-gradient( 135deg, rgba(109,76,255,.10), rgba(255,255,255,.40));
+    bottom: -100px;
+    right: -100px;
 }
 
-/* Título y texto */
-h2 {
-    color: #FFFF00;
-    -webkit-text-stroke: 1px #000000; /* contorno negro */
-    font-weight: 700;
-    font-size: 28px;
-    margin-bottom: 10px;
-    text-shadow: 1px 1px 3px rgba(0,0,0,0.3);
-    font-family:cursive;
+.shape-3 {
+    width: 180px;
+    height: 180px;
+    background: rgba(109,76,255,.10);
+    right: 18%;
+    top: 12%;
 }
 
-p {
-    color:white;
-    font-size: 16px;
-    margin-bottom: 25px;
-}
 
-/* Campos del formulario */
-input {
-    width: 100%;
-    padding: 14px;
-    margin-bottom: 18px;
-    border: none;
-    border-radius: 10px;
-    font-size: 15px;
-    background: linear-gradient(90deg, #fff8e1, #ffe082);
-    box-shadow: 0 0 8px rgba(255, 193, 7, 0.4);
-    transition: all 0.3s ease;
-}
-
-input:focus {
-    outline: none;
-    box-shadow: 0 0 12px rgba(255, 193, 7, 0.8);
-}
-
-/* Botones */
-.btn-login, .btn-volver {
-    display: inline-block;
-    padding: 14px 24px;
-    border: none;
-    border-radius: 30px;
-    font-size: 16px;
-    font-weight: 600;
-    cursor: pointer;
-    transition: all 0.3s ease;
-    margin: 10px;
-    text-decoration: none;
-    color: #000;
-}
-
-.btn-login {
-    background: linear-gradient(135deg, #FFD600, #FF9100);
-    box-shadow: 0 4px 15px rgba(255, 152, 0, 0.5);
-}
+/*=========================================================
+                    BOTÓN VOLVER
+=========================================================*/
 
 .btn-volver {
-    background: linear-gradient(135deg, #FF9100, #FFD600);
-    box-shadow: 0 4px 15px rgba(255, 152, 0, 0.5);
+    position: absolute;
+    top: 35px;
+    left: 50px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background: white;
+    color: var(--primary);
+    padding: 16px 28px;
+    border-radius: 50px;
+    text-decoration: none;
+    font-weight: 600;
+    box-shadow: 0 10px 25px rgba(109,76,255,.12);
+    transition: .35s;
+    z-index: 10;
 }
 
-.btn-login:hover, .btn-volver:hover {
-    transform: translateY(-3px);
-    box-shadow: 0 6px 20px rgba(255, 152, 0, 0.7);
-}
-
-/* Responsivo */
-@media (max-width: 768px) {
-    .login-box {
-        width: 90%;
-        padding: 35px;
+    .btn-volver i {
+        font-size: 20px;
     }
+
+    .btn-volver:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 20px 40px rgba(109,76,255,.20);
+    }
+
+
+/*=========================================================
+                    CONTENEDOR
+=========================================================*/
+
+.login-page {
+    max-width: 1450px;
+    margin: auto;
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 42% 58%;
+    align-items: center;
+    gap: 60px;
+    padding: 70px 60px 30px;
 }
 
-.btn-google {
+
+/*=========================================================
+                    PANEL IZQUIERDO
+=========================================================*/
+
+.left-panel {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+.logo-area {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.logo {
+    width: 110px;
+    margin-bottom: 15px;
+}
+
+.logo-area h1 {
+    font-size: 65px;
+    color: var(--primary);
+    font-weight: 800;
+    letter-spacing: -2px;
+}
+
+.logo-area p {
+    color: var(--text-light);
+    margin-top: 8px;
+    font-size: 20px;
+    font-weight: 500;
+}
+/*=========================================================
+                ICONOS FLOTANTES
+=========================================================*/
+
+.floating-icons {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+}
+
+.icon-card {
+    position: absolute;
+    width: 72px;
+    height: 72px;
+    background: #FFFFFF;
+    border-radius: 24px;
     display: flex;
     align-items: center;
     justify-content: center;
-    gap: 10px;
-    padding: 12px;
-    background: #fff;
-    color: #333;
-    border-radius: 10px;
-    text-decoration: none;
+    box-shadow: 0 18px 35px rgba(109,76,255,.15);
+    color: var(--primary);
+    font-size: 28px;
+    animation: floatIcon 5s ease-in-out infinite;
+}
+
+    .icon-card:nth-child(1) {
+        top: 8%;
+        left: 3%;
+    }
+
+    .icon-card:nth-child(2) {
+        top: 28%;
+        right: 6%;
+        animation-delay: 1s;
+    }
+
+    .icon-card:nth-child(3) {
+        bottom: 22%;
+        left: 8%;
+        animation-delay: 2s;
+    }
+
+    .icon-card.star {
+        width: 60px;
+        height: 60px;
+        border-radius: 50%;
+        font-size: 28px;
+        top: 14%;
+        right: 20%;
+        animation-delay: 1.5s;
+    }
+
+
+/*=========================================================
+                PERSONAJES
+=========================================================*/
+
+.kids-image {
+    position: relative;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-top: 20px;
+}
+
+    .kids-image img {
+        width: 100%;
+        max-width: 540px;
+        object-fit: contain;
+        user-select: none;
+        animation: floatKids 6s ease-in-out infinite;
+        filter: drop-shadow(0 30px 40px rgba(90,74,200,.18));
+    }
+
+
+    /*=========================================================
+                CÍRCULOS DECORATIVOS
+=========================================================*/
+
+    .kids-image::before {
+        content: "";
+        position: absolute;
+        width: 420px;
+        height: 420px;
+        border-radius: 50%;
+        background: linear-gradient( 135deg, rgba(109,76,255,.18), rgba(255,255,255,.05));
+        z-index: -1;
+    }
+
+    .kids-image::after {
+        content: "";
+        position: absolute;
+        width: 320px;
+        height: 320px;
+        border-radius: 50%;
+        border: 3px dashed rgba(109,76,255,.15);
+        z-index: -2;
+        animation: rotateCircle 35s linear infinite;
+    }
+
+
+/*=========================================================
+                BURBUJAS
+=========================================================*/
+
+.left-panel::before {
+    content: "";
+    position: absolute;
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    background: #FFD24D;
+    top: 18%;
+    left: 12%;
+    box-shadow: 90px 140px #6D4CFF, 250px 40px #FF8A65, 300px 220px #7ED957, 120px 320px #4FC3F7, 350px 330px #FFC857;
+}
+
+.left-panel::after {
+    content: "";
+    position: absolute;
+    width: 140px;
+    height: 140px;
+    border-radius: 50%;
+    background: rgba(109,76,255,.08);
+    bottom: 40px;
+    left: 40px;
+    filter: blur(5px);
+}
+
+
+/*=========================================================
+                TARJETAS DECORATIVAS
+=========================================================*/
+
+.floating-card {
+    position: absolute;
+    background: #FFFFFF;
+    border-radius: 22px;
+    padding: 16px 20px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    box-shadow: 0 18px 40px rgba(0,0,0,.08);
+}
+
+    .floating-card i {
+        color: var(--primary);
+        font-size: 22px;
+    }
+
+    .floating-card h5 {
+        font-size: 15px;
+        color: var(--text);
+    }
+
+    .floating-card p {
+        font-size: 12px;
+        color: var(--text-light);
+    }
+
+
+    /*=========================================================
+                TARJETA SUPERIOR
+=========================================================*/
+
+    .floating-card.top {
+        top: 20px;
+        right: -15px;
+    }
+
+
+    /*=========================================================
+                TARJETA INFERIOR
+=========================================================*/
+
+    .floating-card.bottom {
+        left: -10px;
+        bottom: 60px;
+    }
+
+
+/*=========================================================
+                TEXTO DECORATIVO
+=========================================================*/
+
+.logo-area span {
+    display: inline-flex;
+    margin-top: 18px;
+    padding: 10px 22px;
+    background: #FFFFFF;
+    border-radius: 30px;
+    color: var(--primary);
+    font-size: 14px;
     font-weight: 600;
-    margin-top: 10px;
+    box-shadow: 0 10px 25px rgba(109,76,255,.12);
+}
+
+
+/*=========================================================
+                EFECTO BRILLO
+=========================================================*/
+
+.left-panel .shine {
+    position: absolute;
+    width: 140px;
+    height: 140px;
+    background: rgba(255,255,255,.45);
+    border-radius: 50%;
+    filter: blur(30px);
+    top: 130px;
+    right: 100px;
+}
+
+
+/*=========================================================
+                AVIÓN DE PAPEL
+=========================================================*/
+
+.paper-plane {
+    position: absolute;
+    top: 100px;
+    right: 50px;
+    font-size: 42px;
+    color: #7A5AF8;
+    animation: planeFly 8s linear infinite;
+}
+
+
+/*=========================================================
+                ESTRELLAS
+=========================================================*/
+
+.star-small {
+    position: absolute;
+    color: #FFD54F;
+    font-size: 18px;
+    animation: twinkle 3s infinite;
+}
+
+.star-1 {
+    top: 70px;
+    left: 90px;
+}
+
+.star-2 {
+    top: 260px;
+    right: 70px;
+    animation-delay: 1s;
+}
+
+.star-3 {
+    bottom: 180px;
+    left: 150px;
+    animation-delay: 2s;
+}
+/*=========================================================
+                    TARJETA LOGIN
+=========================================================*/
+
+.login-card {
+    position: relative;
+    background: #FFFFFF;
+    border-radius: 40px;
+    padding: 55px 50px;
+    box-shadow: 0 30px 70px rgba(88,63,201,.15);
+    overflow: hidden;
+    border: 1px solid rgba(109,76,255,.08);
+}
+
+    .login-card::before {
+        content: "";
+        position: absolute;
+        width: 280px;
+        height: 280px;
+        border-radius: 50%;
+        background: rgba(109,76,255,.05);
+        right: -120px;
+        top: -120px;
+    }
+
+    .login-card::after {
+        content: "";
+        position: absolute;
+        width: 170px;
+        height: 170px;
+        border-radius: 50%;
+        background: rgba(143,117,255,.05);
+        left: -70px;
+        bottom: -70px;
+    }
+
+
+/*=========================================================
+                    ENCABEZADO
+=========================================================*/
+
+.title-area {
+    position: relative;
+    z-index: 2;
+    margin-bottom: 35px;
+}
+
+    .title-area h2 {
+        font-size: 42px;
+        font-weight: 700;
+        color: var(--text);
+        margin-bottom: 10px;
+    }
+
+    .title-area p {
+        color: var(--text-light);
+        font-size: 16px;
+        line-height: 28px;
+    }
+
+
+/*=========================================================
+                    ROL
+=========================================================*/
+
+.role-box {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    background: #F7F5FF;
+    border: 1px solid #EAE5FF;
+    border-radius: 20px;
+    padding: 18px 22px;
+    margin-bottom: 30px;
+}
+
+.role-icon {
+    width: 60px;
+    height: 60px;
+    border-radius: 18px;
+    background: linear-gradient( 135deg, var(--primary), var(--primary-light));
+    color: white;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 22px;
+}
+
+.role-box span {
+    display: block;
+    color: var(--text-light);
+    font-size: 14px;
+}
+
+.role-box strong {
+    font-size: 19px;
+    color: var(--primary);
+    font-weight: 700;
+}
+
+
+/*=========================================================
+                    ERROR
+=========================================================*/
+
+.alert-error {
+    background: #FFF3F3;
+    color: #D83D3D;
+    padding: 15px;
+    border-radius: 16px;
+    border-left: 5px solid #F44336;
+    margin-bottom: 22px;
+    font-size: 15px;
+}
+
+
+/*=========================================================
+                    FORMULARIO
+=========================================================*/
+
+.login-card form {
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+}
+
+
+/*=========================================================
+                    INPUTS
+=========================================================*/
+
+.input-group {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+    .input-group i:first-child {
+        position: absolute;
+        left: 22px;
+        color: #7A72B5;
+        font-size: 18px;
+    }
+
+    .input-group input {
+        width: 100%;
+        height: 66px;
+        border-radius: 20px;
+        border: 2px solid #ECE8FF;
+        background: #FCFBFF;
+        padding-left: 60px;
+        padding-right: 60px;
+        font-size: 16px;
+        color: var(--text);
+        outline: none;
+        transition: .35s;
+    }
+
+        .input-group input::placeholder {
+            color: #A6A2C7;
+        }
+
+        .input-group input:focus {
+            border-color: var(--primary);
+            background: #FFFFFF;
+            box-shadow: 0 0 0 5px rgba(109,76,255,.10);
+        }
+
+
+/*=========================================================
+                    OJO PASSWORD
+=========================================================*/
+
+.show-password {
+    position: absolute;
+    right: 18px;
+    width: 42px;
+    height: 42px;
+    border: none;
+    background: #F2EEFF;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: .30s;
+}
+
+    .show-password i {
+        color: var(--primary);
+        font-size: 17px;
+    }
+
+    .show-password:hover {
+        background: var(--primary);
+        transform: scale(1.05);
+    }
+
+        .show-password:hover i {
+            color: white;
+        }
+
+
+/*=========================================================
+                    RECORDAR
+=========================================================*/
+
+.options-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: -5px;
+    margin-bottom: 5px;
+}
+
+.remember {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    cursor: pointer;
+    font-size: 15px;
+    color: var(--text-light);
+}
+
+    .remember input {
+        width: 18px;
+        height: 18px;
+        accent-color: var(--primary);
+    }
+
+.options-row a {
+    text-decoration: none;
+    color: var(--primary);
+    font-size: 14px;
+    font-weight: 600;
+    transition: .30s;
+}
+
+    .options-row a:hover {
+        color: var(--primary-dark);
+    }
+
+
+/*=========================================================
+                    BOTÓN LOGIN
+=========================================================*/
+
+.btn-login {
+    width: 100%;
+    height: 65px;
+    border: none;
+    border-radius: 20px;
+    background: linear-gradient( 135deg, var(--primary), var(--primary-light));
+    color: white;
+    font-size: 18px;
+    font-weight: 700;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    transition: .35s;
+    box-shadow: 0 18px 35px rgba(109,76,255,.25);
+}
+
+    .btn-login:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 25px 45px rgba(109,76,255,.35);
+    }
+
+    .btn-login:active {
+        transform: scale(.98);
+    }
+
+
+/*=========================================================
+                    DIVISOR
+=========================================================*/
+
+.divider {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin: 10px 0;
+}
+
+    .divider::before,
+    .divider::after {
+        content: "";
+        flex: 1;
+        height: 1px;
+        background: #E8E5F8;
+    }
+
+    .divider span {
+        color: #8C89A9;
+        font-size: 14px;
+        white-space: nowrap;
+    }
+
+
+/*=========================================================
+                    GOOGLE
+=========================================================*/
+
+.btn-google {
+    width: 100%;
+    height: 62px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 15px;
+    text-decoration: none;
+    background: #FFFFFF;
+    border: 2px solid #ECE8FF;
+    border-radius: 20px;
+    color: var(--text);
+    font-weight: 600;
+    transition: .35s;
 }
 
     .btn-google img {
-        width: 20px;
-        height: 20px;
+        width: 26px;
     }
+
+    .btn-google:hover {
+        transform: translateY(-3px);
+        border-color: var(--primary);
+        box-shadow: 0 15px 30px rgba(109,76,255,.12);
+    }
+
+
+/*=========================================================
+                    REGISTRO
+=========================================================*/
+
+.register {
+    margin-top: 18px;
+    text-align: center;
+    color: var(--text-light);
+    font-size: 15px;
+}
+
+    .register a {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        margin-left: 8px;
+        text-decoration: none;
+        color: var(--primary);
+        font-weight: 700;
+        transition: .30s;
+    }
+
+        .register a:hover {
+            color: var(--primary-dark);
+        }
+/*=========================================================
+                    BENEFICIOS
+=========================================================*/
+
+.benefits {
+    max-width: 1450px;
+    margin: 0 auto 60px;
+    display: grid;
+    grid-template-columns: repeat(4,1fr);
+    gap: 25px;
+    padding: 0 60px;
+}
+
+
+/*=========================================================
+                TARJETA BENEFICIO
+=========================================================*/
+
+.benefit {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    padding: 25px;
+    background: #FFFFFF;
+    border-radius: 28px;
+    border: 1px solid rgba(109,76,255,.08);
+    box-shadow: 0 18px 40px rgba(88,63,201,.08);
+    overflow: hidden;
+    transition: transform .35s, box-shadow .35s;
+}
+
+    .benefit::before {
+        content: "";
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 6px;
+        height: 100%;
+        background: linear-gradient( 180deg, var(--primary), var(--primary-light));
+        transform: scaleY(0);
+        transform-origin: top;
+        transition: .35s;
+    }
+
+    .benefit:hover {
+        transform: translateY(-10px);
+        box-shadow: 0 28px 55px rgba(88,63,201,.15);
+    }
+
+        .benefit:hover::before {
+            transform: scaleY(1);
+        }
+
+
+/*=========================================================
+                ICONO BENEFICIO
+=========================================================*/
+
+.benefit-icon {
+    flex-shrink: 0;
+    width: 70px;
+    height: 70px;
+    border-radius: 22px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 28px;
+    color: #FFFFFF;
+    transition: .35s;
+}
+
+.benefit:hover .benefit-icon {
+    transform: rotate(-8deg) scale(1.08);
+}
+
+
+/*=========================================================
+                    COLORES
+=========================================================*/
+
+.purple {
+    background: linear-gradient( 135deg, #6D4CFF, #9C7CFF);
+}
+
+.green {
+    background: linear-gradient( 135deg, #29C779, #5EE3A2);
+}
+
+.yellow {
+    background: linear-gradient( 135deg, #F7B733, #FFD95C);
+}
+
+.blue {
+    background: linear-gradient( 135deg, #3BA9FF, #73CBFF);
+}
+
+
+/*=========================================================
+                TEXTO BENEFICIO
+=========================================================*/
+
+.benefit h4 {
+    color: var(--text);
+    font-size: 18px;
+    font-weight: 700;
+    margin-bottom: 6px;
+}
+
+.benefit p {
+    color: var(--text-light);
+    font-size: 14px;
+    line-height: 22px;
+}
+
+
+/*=========================================================
+            EFECTO BRILLO TARJETAS
+=========================================================*/
+
+.benefit::after {
+    content: "";
+    position: absolute;
+    width: 120px;
+    height: 220px;
+    background: rgba(255,255,255,.35);
+    transform: rotate(25deg);
+    top: -120px;
+    left: -160px;
+    transition: .8s;
+}
+
+.benefit:hover::after {
+    left: 130%;
+}
+
+
+/*=========================================================
+                HOVER ICONOS
+=========================================================*/
+
+.benefit:hover i {
+    animation: iconBounce .7s;
+}
+
+
+/*=========================================================
+                LOGIN CARD HOVER
+=========================================================*/
+
+.login-card:hover {
+    transform: translateY(-4px);
+    transition: .35s;
+}
+
+
+/*=========================================================
+                INPUT HOVER
+=========================================================*/
+
+.input-group:hover input {
+    border-color: #CFC5FF;
+}
+
+
+/*=========================================================
+                BOTÓN GOOGLE
+=========================================================*/
+
+.btn-google:active {
+    transform: scale(.98);
+}
+
+
+/*=========================================================
+                BOTÓN LOGIN
+=========================================================*/
+
+.btn-login i {
+    transition: .35s;
+}
+
+.btn-login:hover i {
+    transform: translateX(4px);
+}
+
+
+/*=========================================================
+                LINKS
+=========================================================*/
+
+.register a i {
+    transition: .30s;
+}
+
+.register a:hover i {
+    transform: translateX(4px);
+}
+
+.options-row a {
+    position: relative;
+}
+
+    .options-row a::after {
+        content: "";
+        position: absolute;
+        left: 0;
+        bottom: -3px;
+        width: 0;
+        height: 2px;
+        background: var(--primary);
+        transition: .35s;
+    }
+
+    .options-row a:hover::after {
+        width: 100%;
+    }
+
+
+/*=========================================================
+                TRANSICIONES
+=========================================================*/
+
+button,
+a,
+input,
+.icon-card,
+.benefit,
+.benefit-icon {
+    transition: all .35s ease;
+}
+/*=========================================================
+                    ANIMACIÓN PERSONAJES
+=========================================================*/
+
+@keyframes floatKids {
+
+    0% {
+        transform: translateY(0px);
+    }
+
+    25% {
+        transform: translateY(-10px);
+    }
+
+    50% {
+        transform: translateY(-20px);
+    }
+
+    75% {
+        transform: translateY(-10px);
+    }
+
+    100% {
+        transform: translateY(0px);
+    }
+}
+
+
+/*=========================================================
+                    ICONOS FLOTANTES
+=========================================================*/
+
+@keyframes floatIcon {
+
+    0% {
+        transform: translateY(0px) rotate(0deg);
+    }
+
+    25% {
+        transform: translateY(-8px) rotate(-4deg);
+    }
+
+    50% {
+        transform: translateY(-16px) rotate(4deg);
+    }
+
+    75% {
+        transform: translateY(-8px) rotate(-3deg);
+    }
+
+    100% {
+        transform: translateY(0px) rotate(0deg);
+    }
+}
+
+
+/*=========================================================
+                    ROTACIÓN CÍRCULO
+=========================================================*/
+
+@keyframes rotateCircle {
+
+    from {
+        transform: rotate(0deg);
+    }
+
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+
+/*=========================================================
+                    PARPADEO ESTRELLAS
+=========================================================*/
+
+@keyframes twinkle {
+
+    0% {
+        opacity: .3;
+        transform: scale(.8);
+    }
+
+    25% {
+        opacity: 1;
+        transform: scale(1);
+    }
+
+    50% {
+        opacity: .5;
+        transform: scale(.9);
+    }
+
+    75% {
+        opacity: 1;
+        transform: scale(1.15);
+    }
+
+    100% {
+        opacity: .3;
+        transform: scale(.8);
+    }
+}
+
+
+/*=========================================================
+                    AVIÓN DE PAPEL
+=========================================================*/
+
+@keyframes planeFly {
+
+    0% {
+        transform: translate(-20px,15px) rotate(-15deg);
+        opacity: 0;
+    }
+
+    15% {
+        opacity: 1;
+    }
+
+    40% {
+        transform: translate(60px,-10px) rotate(8deg);
+    }
+
+    70% {
+        transform: translate(130px,-60px) rotate(-8deg);
+    }
+
+    100% {
+        transform: translate(240px,-130px) rotate(12deg);
+        opacity: 0;
+    }
+}
+
+
+/*=========================================================
+                    REBOTE ICONOS
+=========================================================*/
+
+@keyframes iconBounce {
+
+    0% {
+        transform: scale(1);
+    }
+
+    35% {
+        transform: scale(1.22);
+    }
+
+    60% {
+        transform: scale(.92);
+    }
+
+    100% {
+        transform: scale(1);
+    }
+}
+
+
+/*=========================================================
+                    APARICIÓN LOGIN
+=========================================================*/
+
+@keyframes fadeLogin {
+
+    from {
+        opacity: 0;
+        transform: translateX(60px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+.login-card {
+    animation: fadeLogin .9s ease;
+}
+
+
+/*=========================================================
+                    APARICIÓN PANEL
+=========================================================*/
+
+@keyframes fadeLeft {
+
+    from {
+        opacity: 0;
+        transform: translateX(-60px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+.left-panel {
+    animation: fadeLeft .9s ease;
+}
+
+
+/*=========================================================
+                    BENEFICIOS
+=========================================================*/
+
+@keyframes benefitUp {
+
+    from {
+        opacity: 0;
+        transform: translateY(40px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.benefit:nth-child(1) {
+    animation: benefitUp .8s .2s both;
+}
+
+.benefit:nth-child(2) {
+    animation: benefitUp .8s .35s both;
+}
+
+.benefit:nth-child(3) {
+    animation: benefitUp .8s .5s both;
+}
+
+.benefit:nth-child(4) {
+    animation: benefitUp .8s .65s both;
+}
+
+
+/*=========================================================
+                    BOTÓN LOGIN
+=========================================================*/
+
+.btn-login:hover {
+    animation: pulseButton .8s;
+}
+
+@keyframes pulseButton {
+
+    0% {
+        transform: scale(1);
+    }
+
+    50% {
+        transform: scale(1.03);
+    }
+
+    100% {
+        transform: scale(1);
+    }
+}
+
+
+/*=========================================================
+                    GOOGLE
+=========================================================*/
+
+.btn-google:hover img {
+    animation: googleSpin .7s ease;
+}
+
+@keyframes googleSpin {
+
+    from {
+        transform: rotate(0deg);
+    }
+
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+
+/*=========================================================
+                    EFECTO EN INPUTS
+=========================================================*/
+
+.input-group:focus-within {
+    transform: translateY(-2px);
+}
+
+
+/*=========================================================
+                    LOGO
+=========================================================*/
+
+.logo {
+    animation: logoFloat 5s ease-in-out infinite;
+}
+
+@keyframes logoFloat {
+
+    0% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-10px);
+    }
+
+    100% {
+        transform: translateY(0);
+    }
+}
+
+
+/*=========================================================
+                    SOMBRA PERSONAJES
+=========================================================*/
+
+.kids-image img:hover {
+    transform: scale(1.03);
+    transition: .5s;
+}
+
+
+/*=========================================================
+                    SCROLL
+=========================================================*/
+
+::-webkit-scrollbar {
+    width: 10px;
+}
+
+::-webkit-scrollbar-track {
+    background: #F3F1FD;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #B7A7FF;
+    border-radius: 20px;
+}
+
+    ::-webkit-scrollbar-thumb:hover {
+        background: #8F75FF;
+    }
+/*=========================================================
+                    RESPONSIVE
+=========================================================*/
+
+@media (max-width:1400px) {
+
+    .login-page {
+        grid-template-columns: 1fr 1fr;
+        gap: 40px;
+        padding: 60px 40px;
+    }
+
+    .logo-area h1 {
+        font-size: 56px;
+    }
+
+    .title-area h2 {
+        font-size: 36px;
+    }
+
+    .kids-image img {
+        max-width: 470px;
+    }
+}
+
+
+/*=========================================================
+                LAPTOP
+=========================================================*/
+
+@media (max-width:1200px) {
+
+    .login-page {
+        grid-template-columns: 1fr;
+        text-align: center;
+        gap: 50px;
+    }
+
+    .left-panel {
+        order: 2;
+    }
+
+    .login-card {
+        order: 1;
+        max-width: 700px;
+        width: 100%;
+        margin: auto;
+    }
+
+    .role-box {
+        justify-content: center;
+    }
+
+    .benefits {
+        grid-template-columns: repeat(2,1fr);
+    }
+
+    .kids-image img {
+        max-width: 420px;
+    }
+}
+
+
+/*=========================================================
+                    TABLET
+=========================================================*/
+
+@media (max-width:992px) {
+
+    .btn-volver {
+        top: 20px;
+        left: 20px;
+        padding: 14px 22px;
+        font-size: 14px;
+    }
+
+    .login-page {
+        padding: 90px 25px 30px;
+    }
+
+    .login-card {
+        padding: 40px 30px;
+        border-radius: 30px;
+    }
+
+    .title-area h2 {
+        font-size: 32px;
+    }
+
+    .title-area p {
+        font-size: 15px;
+    }
+
+    .logo-area h1 {
+        font-size: 48px;
+    }
+
+    .logo {
+        width: 90px;
+    }
+
+    .input-group input {
+        height: 60px;
+    }
+
+    .btn-login {
+        height: 60px;
+    }
+
+    .btn-google {
+        height: 58px;
+    }
+}
+
+
+/*=========================================================
+                    MÓVIL GRANDE
+=========================================================*/
+
+@media (max-width:768px) {
+
+    .login-page {
+        padding: 95px 18px 20px;
+    }
+
+    .kids-image {
+        margin-top: 10px;
+    }
+
+        .kids-image img {
+            max-width: 300px;
+        }
+
+    .floating-icons {
+        display: none;
+    }
+
+    .shape-1,
+    .shape-2,
+    .shape-3 {
+        display: none;
+    }
+
+    .logo-area h1 {
+        font-size: 42px;
+    }
+
+    .logo-area p {
+        font-size: 17px;
+    }
+
+    .login-card {
+        padding: 35px 25px;
+    }
+
+    .title-area h2 {
+        font-size: 28px;
+    }
+
+    .role-box {
+        flex-direction: column;
+        text-align: center;
+        gap: 12px;
+    }
+
+    .options-row {
+        flex-direction: column;
+        gap: 15px;
+        align-items: flex-start;
+    }
+
+    .benefits {
+        grid-template-columns: 1fr;
+        padding: 0 18px;
+        gap: 18px;
+    }
+}
+
+
+/*=========================================================
+                    MÓVIL
+=========================================================*/
+
+@media (max-width:576px) {
+
+    .btn-volver {
+        left: 15px;
+        top: 15px;
+        padding: 12px 18px;
+        border-radius: 40px;
+    }
+
+        .btn-volver span {
+            display: none;
+        }
+
+    .login-card {
+        border-radius: 25px;
+        padding: 28px 20px;
+    }
+
+    .title-area {
+        margin-bottom: 25px;
+    }
+
+        .title-area h2 {
+            font-size: 24px;
+            line-height: 32px;
+        }
+
+        .title-area p {
+            font-size: 14px;
+            line-height: 22px;
+        }
+
+    .input-group input {
+        height: 56px;
+        font-size: 15px;
+        padding-left: 55px;
+    }
+
+    .input-group i:first-child {
+        left: 18px;
+    }
+
+    .show-password {
+        width: 38px;
+        height: 38px;
+        right: 12px;
+    }
+
+    .btn-login {
+        height: 56px;
+        font-size: 16px;
+    }
+
+    .btn-google {
+        height: 56px;
+        font-size: 15px;
+    }
+
+        .btn-google img {
+            width: 22px;
+        }
+
+    .register {
+        font-size: 14px;
+    }
+
+        .register a {
+            display: block;
+            margin-top: 10px;
+            margin-left: 0;
+        }
+
+    .benefit {
+        padding: 20px;
+    }
+
+    .benefit-icon {
+        width: 58px;
+        height: 58px;
+        font-size: 22px;
+    }
+
+    .benefit h4 {
+        font-size: 16px;
+    }
+
+    .benefit p {
+        font-size: 13px;
+    }
+}
+
+
+/*=========================================================
+                MÓVILES PEQUEÑOS
+=========================================================*/
+
+@media (max-width:380px) {
+
+    .logo-area h1 {
+        font-size: 36px;
+    }
+
+    .logo {
+        width: 75px;
+    }
+
+    .kids-image img {
+        max-width: 250px;
+    }
+
+    .login-card {
+        padding: 24px 16px;
+    }
+
+    .title-area h2 {
+        font-size: 22px;
+    }
+
+    .role-icon {
+        width: 52px;
+        height: 52px;
+        font-size: 20px;
+    }
+
+    .input-group input {
+        height: 52px;
+    }
+
+    .btn-login {
+        height: 52px;
+    }
+
+    .btn-google {
+        height: 52px;
+    }
+}
+
+
+/*=========================================================
+                PANTALLAS MUY GRANDES
+=========================================================*/
+
+@media (min-width:1700px) {
+
+    .login-page {
+        max-width: 1650px;
+    }
+
+    .benefits {
+        max-width: 1650px;
+    }
+
+    .kids-image img {
+        max-width: 620px;
+    }
+
+    .login-card {
+        padding: 70px;
+    }
+
+    .title-area h2 {
+        font-size: 48px;
+    }
+}

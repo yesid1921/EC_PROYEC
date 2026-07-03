@@ -1,77 +1,525 @@
-﻿@using Microsoft.EntityFrameworkCore
-@inject EC.Data.ApplicationDbContext _db
-
-@{
-  
-    ViewData["Title"] = "admin";
+﻿@{
+    ViewData["Title"] = "Dashboard";
+    Layout = "_Layout";
 }
 
-<link rel="stylesheet" href="~/css/admin.css" asp-append-version="true">
+<link rel="stylesheet" href="~/css/Administrador.css" asp-append-version="true" />
 
-<div class="contenidoss">
+<link rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
 
-    <div class="header-admin">
-        <h1>👨‍💼 Panel Administrador</h1>
+<div class="dashboard">
 
-        <a asp-controller="Administrador" asp-action="Mensajes" class="btn-notificacion">
-            🔔
-            @if (ViewBag.NoLeidos > 0)
-            {
-                <span class="badge-rojo">@ViewBag.NoLeidos</span>
-            }
-        </a>
-    </div>
+    <!--=========================================================
+                        SIDEBAR
+    ==========================================================-->
 
-    <div class="cards1">
-        @* ... el resto igual ... *@
-    </div>
+    <aside class="sidebar">
 
-</div>
+        <div class="logo">
 
-    <h1>👨‍💼 Panel Administrador</h1>
+            <img src="~/img/logo.png" alt="EduClick">
 
-    <div class="cards1">
+            <div>
+                <h2>EduClick</h2>
+                <span>Panel Administrativo</span>
+            </div>
 
-        <div class="card">
-            <h2>
-                <a asp-controller="Registro" asp-action="Listar">
-                    👨‍👩‍👧 Total De Usuarios Registrados
-                </a>
-            </h2>
         </div>
 
-        <div class="card">
-            <h2>
-                <a asp-controller="Administrador" asp-action="Rectores">
-                    🏫 Rectores
-                </a>
-            </h2>
+        <nav class="menu">
+
+            <a href="#" class="active">
+
+                <div class="menu-icon">
+                    <i class="fa-solid fa-house"></i>
+                </div>
+
+                <span>Inicio</span>
+
+            </a>
+
+            <a href="#">
+
+                <div class="menu-icon">
+                    <i class="fa-solid fa-users"></i>
+                </div>
+
+                <span>Usuarios</span>
+
+            </a>
+
+            <a href="#">
+
+                <div class="menu-icon">
+                    <i class="fa-solid fa-school"></i>
+                </div>
+
+                <span>Rectores</span>
+
+            </a>
+
+            <a href="#">
+
+                <div class="menu-icon">
+                    <i class="fa-solid fa-chalkboard-user"></i>
+                </div>
+
+                <span>Docentes</span>
+
+            </a>
+
+            <a href="#">
+
+                <div class="menu-icon">
+                    <i class="fa-solid fa-user-graduate"></i>
+                </div>
+
+                <span>Estudiantes</span>
+
+            </a>
+
+            <a href="#">
+
+                <div class="menu-icon">
+                    <i class="fa-solid fa-people-roof"></i>
+                </div>
+
+                <span>Acudientes</span>
+
+            </a>
+
+            <div class="divider"></div>
+
+            <a href="#">
+
+                <div class="menu-icon">
+                    <i class="fa-solid fa-gear"></i>
+                </div>
+
+                <span>Configuración</span>
+
+            </a>
+
+            <a href="#">
+
+                <div class="menu-icon">
+                    <i class="fa-solid fa-right-from-bracket"></i>
+                </div>
+
+                <span>Cerrar sesión</span>
+
+            </a>
+
+        </nav>
+
+        <div class="sidebar-bottom">
+
+            <img src="~/img/sidebar-kids.png" alt="Decoración">
+
         </div>
 
-        <div class="card">
-            <h2>
-                <a asp-controller="Administrador" asp-action="Docentes">
-                    👨‍🏫 Docentes
-                </a>
-            </h2>
-        </div>
+    </aside>
 
-        <div class="card">
-            <h2>
-                <a asp-controller="Administrador" asp-action="Estudiantes">
-                    🎓 Estudiantes
-                </a>
-            </h2>
-        </div>
 
-        <div class="card">
-            <h2>
-                <a asp-controller="Administrador" asp-action="Acudientes">
-                    👨‍👩‍👧‍👦 Acudientes
-                </a>
-            </h2>
-        </div>
+    <!--=========================================================
+                        CONTENIDO
+    ==========================================================-->
 
-    </div>
+    <main class="content">
+
+        <!--=========================================================
+                            TOPBAR
+        ==========================================================-->
+
+        <header class="topbar">
+
+            <button class="menu-btn">
+
+                <i class="fa-solid fa-bars"></i>
+
+            </button>
+
+            <div class="top-user">
+
+                <div class="user-photo">
+
+                    <img src="~/img/admin.png">
+
+                </div>
+
+                <div class="user-info">
+
+                    <h4>Administrador</h4>
+
+                    <span>Panel de administración</span>
+
+                </div>
+
+                <i class="fa-solid fa-chevron-down"></i>
+
+                <button class="notification">
+
+                    <i class="fa-regular fa-bell"></i>
+
+                    <span></span>
+
+                </button>
+
+            </div>
+
+        </header>
+
+
+        <!--=========================================================
+                            HERO
+        ==========================================================-->
+
+        <section class="hero">
+
+            <div class="hero-text">
+
+                <h1>
+
+                    ¡Bienvenido, Administrador!
+                    <span>👋</span>
+
+                </h1>
+
+                <div class="line"></div>
+
+                <p>
+
+                    Desde aquí puedes gestionar la información de la institución
+                    de manera eficiente y segura.
+
+                </p>
+
+            </div>
+
+            <div class="hero-image">
+
+                <img src="~/img/admin-hero.png">
+
+            </div>
+
+        </section>
+
+
+
+        <!--=========================================================
+                            TARJETAS
+        ==========================================================-->
+
+        <section class="cards">
+
+            <!--===========================-->
+
+            <div class="card purple">
+
+                <div class="card-image">
+
+                    <img src="~/img/users-card.png">
+
+                </div>
+
+                <div class="card-info">
+
+                    <h3>Total de Usuarios Registrados</h3>
+
+                    <p>
+
+                        Visualiza todos los usuarios registrados
+                        en el sistema.
+
+                    </p>
+
+                </div>
+
+                <button>
+
+                    <i class="fa-solid fa-angle-right"></i>
+
+                </button>
+
+            </div>
+
+            <!--===========================-->
+
+            <div class="card green">
+
+                <div class="card-image">
+
+                    <img src="~/img/school-card.png">
+
+                </div>
+
+                <div class="card-info">
+
+                    <h3>Rectores</h3>
+
+                    <p>
+
+                        Gestiona la información
+                        de los rectores.
+
+                    </p>
+
+                </div>
+
+                <button>
+
+                    <i class="fa-solid fa-angle-right"></i>
+
+                </button>
+
+            </div>
+
+            <!--===========================-->
+
+            <div class="card orange">
+
+                <div class="card-image">
+
+                    <img src="~/img/teacher-card.png">
+
+                </div>
+
+                <div class="card-info">
+
+                    <h3>Docentes</h3>
+
+                    <p>
+
+                        Administra los datos
+                        de los docentes.
+
+                    </p>
+
+                </div>
+
+                <button>
+
+                    <i class="fa-solid fa-angle-right"></i>
+
+                </button>
+
+            </div>
+            <!--===========================-->
+
+            <div class="card blue">
+
+                <div class="card-image">
+
+                    <img src="~/img/student-card.png" alt="Estudiantes">
+
+                </div>
+
+                <div class="card-info">
+
+                    <h3>Estudiantes</h3>
+
+                    <p>
+
+                        Consulta y administra la información
+                        de los estudiantes.
+
+                    </p>
+
+                </div>
+
+                <button>
+
+                    <i class="fa-solid fa-angle-right"></i>
+
+                </button>
+
+            </div>
+
+            <!--===========================-->
+
+            <div class="card pink">
+
+                <div class="card-image">
+
+                    <img src="~/img/family-card.png" alt="Acudientes">
+
+                </div>
+
+                <div class="card-info">
+
+                    <h3>Acudientes</h3>
+
+                    <p>
+
+                        Administra la información
+                        de los acudientes.
+
+                    </p>
+
+                </div>
+
+                <button>
+
+                    <i class="fa-solid fa-angle-right"></i>
+
+                </button>
+
+            </div>
+
+            <!--===========================-->
+
+            <div class="card empty-card">
+
+                <div class="empty-content">
+
+                    <div class="floating-circle circle-1"></div>
+                    <div class="floating-circle circle-2"></div>
+                    <div class="floating-circle circle-3"></div>
+
+                    <img src="~/img/dashboard-decoration.png"
+                         alt="Decoración">
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!--=========================================================
+                        ACTIVIDAD RECIENTE
+        ==========================================================-->
+
+        <section class="activity">
+
+            <div class="section-title">
+
+                <h2>
+
+                    <i class="fa-solid fa-clock-rotate-left"></i>
+
+                    Actividad reciente
+
+                </h2>
+
+                <a href="#">
+
+                    Ver todo
+
+                </a>
+
+            </div>
+
+            <div class="activity-list">
+
+                <div class="activity-item">
+
+                    <div class="activity-icon purple">
+
+                        <i class="fa-solid fa-user-plus"></i>
+
+                    </div>
+
+                    <div class="activity-info">
+
+                        <h4>
+
+                            Nuevo estudiante registrado
+
+                        </h4>
+
+                        <span>
+
+                            Hace 5 minutos
+
+                        </span>
+
+                    </div>
+
+                </div>
+
+                <div class="activity-item">
+
+                    <div class="activity-icon green">
+
+                        <i class="fa-solid fa-school"></i>
+
+                    </div>
+
+                    <div class="activity-info">
+
+                        <h4>
+
+                            Rector actualizado
+
+                        </h4>
+
+                        <span>
+
+                            Hace 20 minutos
+
+                        </span>
+
+                    </div>
+
+                </div>
+
+                <div class="activity-item">
+
+                    <div class="activity-icon orange">
+
+                        <i class="fa-solid fa-book-open-reader"></i>
+
+                    </div>
+
+                    <div class="activity-info">
+
+                        <h4>
+
+                            Docente agregado
+
+                        </h4>
+
+                        <span>
+
+                            Hace 35 minutos
+
+                        </span>
+
+                    </div>
+
+                </div>
+
+                <div class="activity-item">
+
+                    <div class="activity-icon blue">
+
+                        <i class="fa-solid fa-graduation-cap"></i>
+
+                    </div>
+
+                    <div class="activity-info">
+
+                        <h4>
+
+                            Nuevo curso asignado
+
+                        </h4>
+
+                        <span>
+
+                            Hace 1 hora
+
+                        </span>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
 
 </div>

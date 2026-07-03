@@ -5,36 +5,388 @@
 
 <!DOCTYPE html>
 <html lang="es">
+
 <head>
+
     <meta charset="utf-8" />
-    <title>@ViewData["Title"]</title>
-    <link rel="stylesheet" href="~/css/registro.css" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>@ViewData["Title"] - EduClick</title>
+
+    <link rel="stylesheet"
+          href="~/css/registro.css"
+          asp-append-version="true" />
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" />
+
 </head>
+
 <body>
-    <a asp-action="Index" asp-controller="Home" class="btn-volver"> Volver al Inicio</a>
 
-    <div class="contenedor">
-        <div class="registro">
-            <h2>¡REGÍSTRATE!</h2>
-            <p>Crea tu cuenta y comienza esta gran aventura.</p>
+    <!--=========================================================
+                        FONDO
+    ==========================================================-->
 
-            <form asp-controller="Registro" asp-action="Registrar" method="post">
-                <input type="text" name="Nombres" placeholder="Nombres" required />
-                <input type="text" name="Apellidos" placeholder="Apellidos" required />
-                <input type="email" name="Correo" placeholder="Correo" required />
-                <input type="password" name="Contrasena" placeholder="Contraseña" required />
-                <input type="password" name="ConfirmarContrasena" placeholder="Confirmar Contraseña" required />
-                <select name="IdRol" required>
-                    <option value="">Seleccione un rol</option>
-                    <option value="4">Acudiente</option>
-                    <option value="5">Estudiante</option>
-                </select>
-                <div class="contenedor-botones">
-                    <button type="submit" class="btn-crear">Crear Cuenta</button>
-                    <a asp-controller="Home" asp-action="Index" class="btn-crear">Volver a Inicio</a>
+    <div class="bg-circle circle-1"></div>
+    <div class="bg-circle circle-2"></div>
+    <div class="bg-circle circle-3"></div>
+
+    <!--=========================================================
+                        BOTÓN VOLVER
+    ==========================================================-->
+
+    <a asp-controller="Home"
+       asp-action="Index"
+       class="btn-back">
+
+        <i class="fa-solid fa-arrow-left"></i>
+
+        <span>Volver al inicio</span>
+
+    </a>
+
+    <!--=========================================================
+                        CONTENEDOR
+    ==========================================================-->
+
+    <section class="register-page">
+
+        <!--=====================================================
+                        PANEL IZQUIERDO
+        ======================================================-->
+
+        <div class="left-panel">
+
+            <div class="logo-box">
+
+                <img src="~/REGISTRARSE/WhatsApp Image 2026-07-02 at 4.43.44 PM.png"
+                     class="logo"
+                     alt="EduClick" />
+
+                <h1>EduClick</h1>
+
+            </div>
+
+            <div class="text-box">
+
+                <h2>
+                    Comienza tu historia de aprendizaje
+                </h2>
+
+                <p>
+                    Únete a EduClick y descubre un mundo lleno de
+                    juegos, aventuras y mucho conocimiento.
+                </p>
+
+            </div>
+
+            <!--=========================================
+                    ICONOS FLOTANTES
+            ==========================================-->
+
+            <div class="floating-icons">
+
+                <div class="float-icon book">
+
+                    <i class="fa-solid fa-book-open"></i>
+
                 </div>
-            </form>
+
+                <div class="float-icon pencil">
+
+                    <i class="fa-solid fa-pencil"></i>
+
+                </div>
+
+                <div class="float-icon graduate">
+
+                    <i class="fa-solid fa-graduation-cap"></i>
+
+                </div>
+
+                <div class="float-icon star">
+
+                    ⭐
+
+                </div>
+
+                <div class="float-icon plane">
+
+                    <i class="fa-solid fa-paper-plane"></i>
+
+                </div>
+
+            </div>
+
+            <!--=========================================
+                    PERSONAJES
+            ==========================================-->
+
+            <div class="kids-image">
+
+                <img src="~/REGISTRARSE/WhatsApp Image 2026-07-02 at 1.51.05 PM.png"
+                     alt="EduClick" />
+
+            </div>
+
         </div>
-    </div>
+
+        <!--=====================================================
+                        PANEL DERECHO
+        ======================================================-->
+
+        <div class="register-card">
+
+            <div class="register-icon">
+
+                <i class="fa-solid fa-user-plus"></i>
+
+            </div>
+
+            <div class="title-box">
+
+                <h2>
+
+                    ¡REGÍSTRATE!
+
+                </h2>
+
+                <p>
+
+                    Crea tu cuenta y comienza esta gran aventura.
+
+                </p>
+
+            </div>
+
+            @if (ViewBag.Error != null)
+            {
+                <div class="alert-error">
+
+                    <i class="fa-solid fa-circle-exclamation"></i>
+
+                    <span>@ViewBag.Error</span>
+
+                </div>
+            }
+
+            @if (TempData["Mensaje"] != null)
+            {
+                <div class="alert-success @TempData["Tipo"]">
+
+                    <i class="fa-solid fa-circle-check"></i>
+
+                    <span>@TempData["Mensaje"]</span>
+
+                    <button type="button"
+                            onclick="this.parentElement.style.display='none'">
+
+                        <i class="fa-solid fa-xmark"></i>
+
+                    </button>
+
+                </div>
+            }
+
+            <form asp-controller="Usuario"
+                  asp-action="RegistrarPublico"
+                  method="post">
+
+                <div class="row">
+
+                    <div class="input-box">
+
+                        <i class="fa-solid fa-user"></i>
+
+                        <input type="text"
+                               name="Nombres"
+                               placeholder="Nombres"
+                               required />
+
+                    </div>
+
+                    <div class="input-box">
+
+                        <i class="fa-solid fa-user"></i>
+
+                        <input type="text"
+                               name="Apellidos"
+                               placeholder="Apellidos"
+                               required />
+
+                    </div>
+
+                </div>
+
+                <div class="input-box">
+
+                    <i class="fa-solid fa-envelope"></i>
+
+                    <input type="email"
+                           name="Email"
+                           placeholder="Correo electrónico"
+                           required />
+
+                </div>
+                <!--=========================================
+                        CONTRASEÑA
+                ==========================================-->
+
+                <div class="input-box password-box">
+
+                    <i class="fa-solid fa-lock"></i>
+
+                    <input type="password"
+                           name="Password"
+                           placeholder="Contraseña"
+                           required />
+
+                    <button type="button"
+                            class="toggle-password"
+                            data-target="password">
+
+                        <i class="fa-regular fa-eye"></i>
+
+                    </button>
+
+                </div>
+
+                <!--=========================================
+                    CONFIRMAR CONTRASEÑA
+                ==========================================-->
+
+                <div class="input-box password-box">
+
+                    <i class="fa-solid fa-lock"></i>
+
+                    <<input type="password"
+                            name="ConfirmarPassword"
+                            placeholder="Confirmar contraseña"
+                            required />
+
+                    <button type="button"
+                            class="toggle-password"
+                            data-target="confirmPassword">
+
+                        <i class="fa-regular fa-eye"></i>
+
+                    </button>
+
+                </div>
+
+                <!--=========================================
+                            ROL
+                ==========================================-->
+                <select name="Rol" required>
+                    <option value="">Seleccione un rol</option>
+                    <option value="Estudiante">👦 Estudiante</option>
+                    <option value="Acudiente">👨‍👩‍👧 Acudiente</option>
+                </select>
+
+                <!--=========================================
+                        BOTÓN CREAR
+                ==========================================-->
+
+                <button type="submit"
+                        class="btn-register">
+
+                    <i class="fa-solid fa-user-plus"></i>
+
+                    Crear Cuenta
+
+                </button>
+
+                <!--=========================================
+                        DIVISOR
+                ==========================================-->
+
+                <div class="divider">
+
+                    <span>o</span>
+
+                </div>
+
+                <!--=========================================
+                    VOLVER AL INICIO
+                ==========================================-->
+
+                <a asp-controller="Home"
+                   asp-action="Index"
+                   class="btn-home">
+
+                    <i class="fa-solid fa-arrow-left"></i>
+
+                    Volver al Inicio
+
+                </a>
+
+            </form>
+
+            <!--=========================================
+                    FOOTER
+            ==========================================-->
+
+            <div class="register-footer">
+
+                <i class="fa-solid fa-shield-heart"></i>
+
+                <span>
+
+                    Tus datos están protegidos con nosotros
+
+                </span>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!--=========================================================
+                        SCRIPT
+    ==========================================================-->
+
+    <script>
+
+        document.querySelectorAll(".toggle-password")
+            .forEach(button => {
+
+                button.addEventListener("click", function () {
+
+                    const input =
+                        document.getElementById(
+                            this.dataset.target
+                        );
+
+                    const icon =
+                        this.querySelector("i");
+
+                    if (input.type === "password") {
+
+                        input.type = "text";
+
+                        icon.classList.remove("fa-eye");
+
+                        icon.classList.add("fa-eye-slash");
+
+                    }
+                    else {
+
+                        input.type = "password";
+
+                        icon.classList.remove("fa-eye-slash");
+
+                        icon.classList.add("fa-eye");
+
+                    }
+
+                });
+
+            });
+
+    </script>
+
 </body>
+
 </html>

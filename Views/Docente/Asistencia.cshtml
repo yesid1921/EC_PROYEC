@@ -27,7 +27,9 @@
                             foreach (var registro in Model)
                             {
                                 <tr>
-                                    <td><strong>@registro.NombreEstudiante</strong></td>
+                                    <td><strong>@registro.Estudiantes?.Nombre</strong></td>
+
+
                                     <td>
                                         @if (registro.Estado == "Presente")
                                         {

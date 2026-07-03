@@ -1,0 +1,182 @@
+﻿@{
+    Layout = null;
+}
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Reconocer los números | EduClick</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&display=swap" rel="stylesheet" />
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet" />
+    <link href="~/css/Conteo.css" rel="stylesheet" />
+    <link href="~/css/NumerosConteo.css" rel="stylesheet" />
+</head>
+<body>
+
+    <div class="game-container">
+
+        <div class="game-header">
+            <div class="game-title">
+                <div class="icon">??</div>
+                <div>
+                    <h1>Reconocer los números</h1>
+                    <p>Encuentra el número que se muestra</p>
+                </div>
+            </div>
+            <div class="progress-bar">
+                <div class="progress-track">
+                    <div class="progress-fill" id="progressFill"></div>
+                </div>
+                <span class="progress-text" id="progressText">0 / 5</span>
+            </div>
+        </div>
+
+        <div class="game-card">
+            <div class="game-question">¿Qué número ves aquí?</div>
+
+            <div class="target-number" id="targetNumber"></div>
+
+            <div class="number-grid" id="numberGrid"></div>
+
+            <div class="actions-row">
+                <button class="btn btn-secondary" id="nextBtn" onclick="nextRound()" style="display:none;">
+                    <i class="bi bi-arrow-right"></i> Siguiente
+                </button>
+            </div>
+
+            <div class="feedback" id="feedback"></div>
+        </div>
+
+        <div style="text-align:center;margin-top:25px;">
+            <a href="@Url.Action("Index", "Conteo")" class="btn btn-back">
+                <i class="bi bi-arrow-left"></i> Volver a Números y Conteo
+            </a>
+        </div>
+    </div>
+
+    <div class="confetti-container" id="confettiContainer"></div>
+
+    <script>
+        let currentRound = 0;
+        let totalRounds = 5;
+        let correctCount = 0;
+        let targetNum = 0;
+        let answered = false;
+
+        function startGame() {
+            currentRound = 0;
+            correctCount = 0;
+            nextRound();
+        }
+
+        function nextRound() {
+            if (currentRound >= totalRounds) {
+                showFinalScore();
+                return;
+            }
+            answered = false;
+
+            document.getElementById('feedback').className = 'feedback';
+            document.getElementById('feedback').style.display = 'none';
+            document.getElementById('nextBtn').style.display = 'none';
+
+            targetNum = Math.floor(Math.random() * 20) + 1;
+            document.getElementById('targetNumber').textContent = targetNum;
+
+            const grid = document.getElementById('numberGrid');
+            grid.innerHTML = '';
+
+            let numbers = [targetNum];
+            while (numbers.length < 10) {
+                const n = Math.floor(Math.random() * 20) + 1;
+                if (!numbers.includes(n)) numbers.push(n);
+            }
+            numbers = numbers.sort(() => Math.random() - 0.5);
+
+            numbers.forEach(n => {
+                const cell = document.createElement('div');
+                cell.className = 'number-cell';
+                cell.textContent = n;
+                cell.onclick = function() { selectNumber(cell, n); };
+                grid.appendChild(cell);
+            });
+
+            updateProgress();
+        }
+
+        function selectNumber(cell, num) {
+            if (answered) return;
+            answered = true;
+
+            document.querySelectorAll('.number-cell').forEach(c => { c.onclick = null; });
+            const feedback = document.getElementById('feedback');
+
+            if (num === targetNum) {
+                correctCount++;
+                cell.classList.add('correct');
+                feedback.textContent = '?? ¡Correcto! El número es ' + targetNum;
+                feedback.className = 'feedback correct show';
+                launchConfetti();
+            } else {
+                cell.classList.add('incorrect');
+                document.querySelectorAll('.number-cell').forEach(c => {
+                    if (parseInt(c.textContent) === targetNum) c.classList.add('correct');
+                });
+                feedback.textContent = '? El número correcto es ' + targetNum;
+                feedback.className = 'feedback incorrect show';
+            }
+
+            document.getElementById('nextBtn').style.display = 'inline-flex';
+            currentRound++;
+        }
+
+        function showFinalScore() {
+            const card = document.querySelector('.game-card');
+            card.innerHTML = `
+                <div style="font-size:80px;margin-bottom:20px;">??</div>
+                <div class="game-question">¡Juego terminado!</div>
+                <p style="font-size:20px;color:#6B7280;margin-bottom:30px;">
+                    Reconociste <strong style="color:#6C63FF;">${correctCount}</strong> de <strong>${totalRounds}</strong> números correctamente
+                </p>
+                <div class="actions-row">
+                    <button class="btn btn-primary" onclick="restartGame()">
+                        <i class="bi bi-arrow-repeat"></i> Jugar de nuevo
+                    </button>
+                    <a href="@Url.Action("Index", "Conteo")" class="btn btn-secondary">
+                        <i class="bi bi-house"></i> Volver al menú
+                    </a>
+                </div>
+            `;
+            if (correctCount >= 3) launchConfetti();
+        }
+
+        function restartGame() { location.reload(); }
+
+        function updateProgress() {
+            const pct = (currentRound / totalRounds) * 100;
+            document.getElementById('progressFill').style.width = pct + '%';
+            document.getElementById('progressText').textContent = currentRound + ' / ' + totalRounds;
+        }
+
+        function launchConfetti() {
+            const container = document.getElementById('confettiContainer');
+            const colors = ['#6C63FF','#8B5CF6','#22C55E','#F59E0B','#EF4444','#EC4899'];
+            for (let i = 0; i < 50; i++) {
+                const c = document.createElement('div');
+                c.className = 'confetti';
+                c.style.left = Math.random() * 100 + '%';
+                c.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+                c.style.animationDuration = (Math.random() * 2 + 2) + 's';
+                c.style.animationDelay = Math.random() * 0.5 + 's';
+                container.appendChild(c);
+                setTimeout(() => c.remove(), 4000);
+            }
+        }
+
+        startGame();
+    </script>
+
+</body>
+</html>

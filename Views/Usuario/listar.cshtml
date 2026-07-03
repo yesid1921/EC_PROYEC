@@ -1,0 +1,165 @@
+﻿@model IEnumerable<EC.Models.Usuarios>
+@{
+    Layout = null;
+}
+
+<link rel="stylesheet" href="~/css/listar.css" />
+
+@if (TempData["Success"] != null)
+{
+    <div class="alert alert-success">@TempData["Success"]</div>
+}
+@if (TempData["Error"] != null)
+{
+    <div class="alert alert-danger">@TempData["Error"]</div>
+}
+
+<table>
+    <thead>
+        <tr>
+            <th>Id</th>
+            <th>Nombres</th>
+            <th>Apellidos</th>
+            <th>Correo</th>
+            <th>Rol</th>
+            <th>Fecha Registro</th>
+            <th>Acciones</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var u in Model)
+        {
+            <tr>
+                <form asp-action="Editar" asp-controller="Usuario" method="post">
+                <td>
+                        @u.IdUsuario
+                    <input type="hidden" name="IdUsuario" value="@u.IdUsuario" />
+                </td>
+                <td><input type="text" name="Nombres" value="@u.Nombres" /></td>
+                <td><input type="text" name="Apellidos" value="@u.Apellidos" /></td>
+                <td><input type="email" name="Correo" value="@u.Correo" /></td>
+                <td>
+                    <select name="Rol">
+                        <option value="Administrador" selected="@(u.Rol=="Administrador")">Administrador</option>
+                        <option value="Rector" selected="@(u.Rol=="Rector")">Rector</option>
+                        <option value="Docente" selected="@(u.Rol=="Docente")">Docente</option>
+                        <option value="Acudiente" selected="@(u.Rol=="Acudiente")">Acudiente</option>
+                        <option value="Estudiante" selected="@(u.Rol=="Estudiante")">Estudiante</option>
+
+                    </select>
+                </td>
+                <td>@u.FechaRegistro.ToString("dd/MM/yyyy")</td>
+                <td>
+                    <button type="submit">💾 Guardar</button>
+                </td>
+                </form>
+                <td>
+                    <form asp-action="Eliminar" asp-controller="Usuario" method="post">
+                        <input type="hidden" name="id" value="@u.IdUsuario" />
+                        <button type="submit">🗑️ Eliminar</button>
+                    </form>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+<form asp-action="RegistrarAdmin" asp-controller="Usuario" method="post" autocomplete="off">
+    <input type="text" name="Nombres" placeholder="Nombres" required autocomplete="off" />
+    <input type="text" name="Apellidos" placeholder="Apellidos" required autocomplete="off" />
+    <input type="email" name="Correo" placeholder="Correo" required autocomplete="off" />
+    <input type="password" name="Contrasena" placeholder="Contraseña" required autocomplete="new-password" />
+    <input type="password" name="ConfirmarContrasena" placeholder="Confirmar" required autocomplete="new-password" />
+    <select name="Rol" required>
+        <option value="">-- Seleccione Rol --</option>
+        <option value="Administrador">Administrador</option>
+        <option value="Rector">Rector</option>
+        <option value="Docente">Docente</option>
+        <option value="Secretaria">Secretaria</option>
+        <option value="Acudiente">Acudiente</option>
+        <option value="Estudiante">Estudiante</option>
+    </select>
+    <button type="submit">➕ Crear</button>
+</form>
+
+<form asp-controller="Usuario" asp-action="ListarFiltrado" method="get" class="mb-3 d-flex">
+    <input type="text" name="filtro" class="form-control me-2"
+           placeholder="🔍 Buscar usuario..." value="@ViewData["FiltroActual"]" />
+    <button type="submit" class="btn btn-primary">Buscar</button>
+</form>
+
+
+<script>
+    document.addEventListener("DOMContentLoaded", function() {
+        document.querySelectorAll("form[asp-action='RegistrarAdmin'] input").forEach(i => i.value = "");
+        document.querySelector("form[asp-action='RegistrarAdmin'] select").selectedIndex = 0;
+    });
+</script>
+
+
+
+<a asp-action="Index" asp-controller="Home" class="btn-volver">
+    Volver al Inicio
+</a>
+
+
+<form asp-controller="Usuario" asp-action="EliminarSeleccionados" method="post">
+    <table class="table table-hover">
+        <thead>
+            <tr>
+                <th>Id</th>
+                <th>Nombres</th>
+                <th>Apellidos</th>
+                <th>Correo</th>
+                <th>Rol</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var usuario in Model)
+            {
+                <tr data-id="@usuario.IdUsuario">
+                    <td>@usuario.IdUsuario</td>
+                    <td>@usuario.Nombres</td>
+                    <td>@usuario.Apellidos</td>
+                    <td>@usuario.Correo</td>
+                    <td>@usuario.Rol</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+
+    <!-- Campo oculto donde se guardan los IDs seleccionados -->
+    <input type="hidden" name="idsSeleccionados" id="idsSeleccionados" />
+    <button type="submit" class="btn btn-danger mt-2">🗑️ Eliminar seleccionados</button>
+</form>
+
+<style>
+    /* Color al pasar el mouse */
+    tr:hover {
+        background-color: #ffe6e6;
+        cursor: pointer;
+    }
+    /* Color cuando la fila está seleccionada */
+    tr.seleccionado {
+        background-color: #ffcccc;
+    }
+</style>
+
+<script>
+    const seleccionados = new Set();
+
+    document.querySelectorAll("tbody tr").forEach(fila => {
+        fila.addEventListener("click", () => {
+            const id = fila.getAttribute("data-id");
+            if (seleccionados.has(id)) {
+                seleccionados.delete(id);
+                fila.classList.remove("seleccionado");
+            } else {
+                seleccionados.add(id);
+                fila.classList.add("seleccionado");
+            }
+            // Actualiza el campo oculto con los IDs seleccionados
+            document.getElementById("idsSeleccionados").value = Array.from(seleccionados).join(",");
+        });
+    });
+</script>

@@ -7,9 +7,12 @@ using EC.Services;
 
 var builder = WebApplication.CreateBuilder(args);
 
+// ── Base de datos ──
 builder.Services.AddDbContext<ApplicationDbContext>(options =>
     options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection")));
 
+// ── Caché y Sesión ──
+builder.Services.AddDistributedMemoryCache();
 builder.Services.AddSession(options =>
 {
     options.IdleTimeout = TimeSpan.FromMinutes(30);
@@ -30,13 +33,13 @@ builder.Services.AddAuthentication(options =>
 })
 .AddCookie(options =>
 {
-    options.LoginPath = "/Usuario/Inicio";            // tu login
-    options.AccessDeniedPath = "/Account/AccessDenied"; // tu vista de acceso denegado
+    options.LoginPath = "/Account/LoginAcudiente";
+    options.AccessDeniedPath = "/Account/AccessDenied";
 })
 .AddGoogle(options =>
 {
-    options.ClientId = builder.Configuration["Authentication:Google:ClientId"];
-    options.ClientSecret = builder.Configuration["Authentication:Google:ClientSecret"];
+    options.ClientId = builder.Configuration["Authentication:Google:ClientId"] ?? string.Empty;
+    options.ClientSecret = builder.Configuration["Authentication:Google:ClientSecret"] ?? string.Empty;
     options.CallbackPath = "/signin-google";
 });
 
@@ -51,11 +54,19 @@ if (!app.Environment.IsDevelopment())
 
 app.UseHttpsRedirection();
 app.UseStaticFiles();
+
 app.UseRouting();
-app.UseSession();
+app.UseSession();        // <-- habilitar sesión ANTES de auth
 app.UseAuthentication();
 app.UseAuthorization();
 
+// ── Rutas personalizadas ──
+app.MapControllerRoute(
+    name: "registro",
+    pattern: "Registro",
+    defaults: new { controller = "Usuario", action = "Registrar" });
+
+// ── Ruta por defecto ──
 app.MapControllerRoute(
     name: "default",
     pattern: "{controller=Home}/{action=Index}/{id?}");

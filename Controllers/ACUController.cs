@@ -38,7 +38,7 @@ namespace EC.Controllers
                 item.Apellidos = acu.Apellidos;
                 item.Direccion = acu.Direccion;
                 item.Telefono = acu.Telefono;
-                item.NombreEstudiante = acu.NombreEstudiante;
+                item.NombreEstudiante = acu. NombreEstudiante;
                 item.Estado = acu.Estado;
             }
             return RedirectToAction("Index");

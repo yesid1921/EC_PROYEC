@@ -1,256 +1,966 @@
-﻿@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+﻿/*==================================================
+    GOOGLE FONT
+==================================================*/
+@import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800&display=swap');
+
+/*==================================================
+    RESET
+==================================================*/
 
 * {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
-    font-family: 'Poppins',sans-serif;
+}
+
+html {
+    scroll-behavior: smooth;
 }
 
 body {
-    background-image: url('../JUEGOS/fondo2.png');
+    font-family: 'Nunito',sans-serif;
+    background: #EEF3FF;
+    color: #24324B;
     min-height: 100vh;
-    padding: 25px;
+    overflow-x: hidden;
 }
 
-.container {
-    width: 100%;
+/*==================================================
+    VARIABLES
+==================================================*/
+
+:root {
+    --primary: #5B3DF5;
+    --secondary: #1678F2;
+    --green: #22C55E;
+    --orange: #FF8A00;
+    --purple: #7B4DFF;
+    --red: #FF4D6D;
+    --white: #FFFFFF;
+    --text: #24324B;
+    --gray: #7A8599;
+    --border: #E8EDF7;
+    --shadow: 0 15px 35px rgba(0,0,0,.08);
 }
 
-/* ===== TOPBAR ===== */
+/*==================================================
+    CONTENEDOR
+==================================================*/
 
-.topbar {
-    background: #fff;
+.juegos-container {
+    width: 95%;
+    max-width: 1550px;
+    margin: 20px auto;
+    background: #FFFFFF;
     border-radius: 30px;
-    padding: 25px 35px;
+    padding: 28px;
+    box-shadow: var(--shadow);
+}
+
+/*==================================================
+    HEADER
+==================================================*/
+
+.header-juegos {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    box-shadow: 0 8px 25px rgba(0,0,0,.08);
+    margin-bottom: 30px;
 }
 
-/* SALUDO */
+/*==================================================
+    LOGO
+==================================================*/
 
-.welcome-box h1 {
-    font-size: 38px;
-    color: #10b981;
-    margin-bottom: 8px;
-}
-
-.welcome-box p {
-    font-size: 18px;
-    color: #444;
-}
-
-/* ICONOS DERECHA */
-
-.top-icons {
+.logo {
     display: flex;
     align-items: center;
-    gap: 20px;
+    gap: 18px;
 }
 
-/* PUNTOS */
-
-.points-card {
-    background: #fff8e9;
-    border-radius: 24px;
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    padding: 14px 22px;
-}
-
-    .points-card img {
-        width: 55px;
-        height: 55px;
+    .logo img {
+        width: 70px;
+        height: 70px;
         object-fit: contain;
     }
 
-    .points-card h3 {
-        font-size: 28px;
+    .logo h1 {
+        font-size: 54px;
+        font-weight: 800;
+        color: var(--primary);
+        line-height: 1;
     }
 
-    .points-card span {
-        color: #666;
+    .logo p {
+        margin-top: 6px;
+        color: #5C6473;
+        font-size: 20px;
     }
 
-/* CAMPANA */
+/*==================================================
+    USUARIO
+==================================================*/
 
-.notification {
-    width: 70px;
-    height: 70px;
-    background: #fff;
-    border-radius: 50%;
+.usuario {
     display: flex;
-    justify-content: center;
     align-items: center;
-    position: relative;
-    box-shadow: 0 5px 15px rgba(0,0,0,.08);
+    gap: 25px;
 }
 
-    .notification i {
-        font-size: 28px;
-        color: #6b46ff;
-    }
+/*==================================================
+    PUNTOS
+==================================================*/
 
-.badge {
-    position: absolute;
-    top: 10px;
-    right: 10px;
-    width: 24px;
-    height: 24px;
-    background: red;
-    color: #fff;
-    border-radius: 50%;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    font-size: 12px;
-}
-
-/* PERFIL */
-
-.profile-box {
-    background: #fff;
+.puntos {
     display: flex;
     align-items: center;
     gap: 15px;
-    padding: 12px 18px;
-    border-radius: 25px;
-    box-shadow: 0 5px 15px rgba(0,0,0,.05);
+    background: #FFFFFF;
+    border: 2px solid #EDF1F9;
+    border-radius: 22px;
+    padding: 18px 22px;
+    box-shadow: 0 10px 25px rgba(0,0,0,.05);
 }
 
-    .profile-box img {
+    .puntos i {
+        font-size: 36px;
+        color: #FFC328;
+    }
+
+    .puntos h3 {
+        font-size: 34px;
+        color: var(--text);
+        font-weight: 800;
+    }
+
+    .puntos span {
+        color: var(--gray);
+        font-size: 15px;
+    }
+
+/*==================================================
+    PERFIL
+==================================================*/
+
+.perfil {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+    .perfil img {
         width: 65px;
         height: 65px;
         border-radius: 50%;
         object-fit: cover;
+        border: 4px solid #EEF3FF;
     }
 
-/* HEADER */
+    .perfil h3 {
+        font-size: 22px;
+        font-weight: 800;
+    }
 
-.games-header {
-    margin: 35px 0;
+    .perfil span {
+        color: var(--gray);
+    }
+
+/*==================================================
+    BANNER
+==================================================*/
+
+.banner {
+    background: linear-gradient(135deg,#5928F2,#0F8CFF);
+    border-radius: 32px;
+    padding: 45px;
     display: flex;
     justify-content: space-between;
     align-items: center;
-    padding: 25px 35px;
-    background: rgba(255,255,255,0.18);
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
-    border-radius: 30px;
-    border: 1px solid rgba(255,255,255,0.3);
+    margin-bottom: 35px;
+    overflow: hidden;
+    position: relative;
 }
 
-    .games-header h2 {
-        font-size: 42px;
-        color: #5b21b6;
+    .banner::before {
+        content: "";
+        position: absolute;
+        width: 280px;
+        height: 280px;
+        border-radius: 50%;
+        background: rgba(255,255,255,.08);
+        right: -90px;
+        top: -90px;
+    }
+
+    .banner::after {
+        content: "";
+        position: absolute;
+        width: 180px;
+        height: 180px;
+        border-radius: 50%;
+        background: rgba(255,255,255,.06);
+        left: 45%;
+        bottom: -90px;
+    }
+
+/*==================================================
+    TEXTO BANNER
+==================================================*/
+
+.banner-texto {
+    display: flex;
+    align-items: center;
+    gap: 28px;
+    position: relative;
+    z-index: 2;
+}
+
+.icono {
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    background: rgba(255,255,255,.15);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    backdrop-filter: blur(8px);
+}
+
+    .icono i {
+        font-size: 58px;
+        color: #FFFFFF;
+    }
+
+.banner-texto h2 {
+    color: #FFFFFF;
+    font-size: 58px;
+    line-height: 1.1;
+    font-weight: 800;
+    margin-bottom: 15px;
+}
+
+.banner-texto p {
+    color: #E9EEFF;
+    font-size: 24px;
+}
+
+/*==================================================
+    IMAGEN DEL BANNER
+==================================================*/
+
+.banner-imagen img {
+    width: 320px;
+    object-fit: contain;
+    position: relative;
+    z-index: 2;
+    filter: drop-shadow(0 20px 35px rgba(0,0,0,.25));
+}
+/*==================================================
+    GRID DE JUEGOS
+==================================================*/
+
+.juegos-grid {
+    display: grid;
+    grid-template-columns: repeat(3,1fr);
+    gap: 30px;
+    margin-bottom: 40px;
+}
+
+/*==================================================
+    TARJETA
+==================================================*/
+
+.card-juego {
+    background: #FFFFFF;
+    border-radius: 28px;
+    overflow: hidden;
+    box-shadow: 0 18px 40px rgba(0,0,0,.08);
+    transition: .35s;
+    border: 2px solid transparent;
+    position: relative;
+}
+
+    .card-juego:hover {
+        transform: translateY(-12px);
+        border-color: #6A5AF9;
+        box-shadow: 0 28px 55px rgba(91,61,245,.18);
+    }
+
+    /*==================================================
+    IMAGEN
+==================================================*/
+
+    .card-juego img {
+        width: 100%;
+        height: 240px;
+        object-fit: cover;
+        background: #F6F8FF;
+        transition: .35s;
+    }
+
+    .card-juego:hover img {
+        transform: scale(1.05);
+    }
+
+/*==================================================
+    CONTENIDO
+==================================================*/
+
+.contenido {
+    padding: 28px;
+}
+
+    .contenido h3 {
+        font-size: 28px;
         font-weight: 800;
-        text-shadow: 0 2px 4px rgba(255,255,255,0.8), 0 4px 12px rgba(0,0,0,0.15);
+        color: var(--text);
+        margin-bottom: 12px;
     }
 
-    .games-header p {
-        color: #2d3748;
-        font-size: 20px;
-        font-weight: 500;
-        text-shadow: 0 1px 3px rgba(255,255,255,0.7);
-    }
+    .contenido p {
+        color: var(--gray);
+        font-size: 17px;
+        line-height: 28px;
+        margin-bottom: 25px;
     }
 
-.filter-btn {
+/*==================================================
+    FOOTER CARD
+==================================================*/
+
+.footer-card {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+/*==================================================
+    ETIQUETA EDAD
+==================================================*/
+
+.edad {
+    background: #EEF3FF;
+    color: #5B3DF5;
+    font-size: 15px;
+    font-weight: 800;
+    padding: 10px 18px;
+    border-radius: 30px;
+}
+
+/*==================================================
+    BOTÓN
+==================================================*/
+
+.footer-card button {
     border: none;
-    background: #fff;
-    padding: 18px 28px;
-    border-radius: 20px;
+    background: linear-gradient(135deg,#5B3DF5,#1778F2);
+    color: #FFFFFF;
+    padding: 14px 28px;
+    border-radius: 18px;
     display: flex;
     align-items: center;
     gap: 10px;
-    font-size: 18px;
+    font-size: 16px;
+    font-weight: 800;
     cursor: pointer;
-    box-shadow: 0 4px 15px rgba(0,0,0,.08);
+    transition: .30s;
+    box-shadow: 0 10px 25px rgba(91,61,245,.25);
 }
 
-/* GRID */
+    .footer-card button:hover {
+        transform: scale(1.05);
+        box-shadow: 0 18px 35px rgba(91,61,245,.35);
+    }
 
-.games-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fill,minmax(260px,1fr));
-    gap: 25px;
+    .footer-card button i {
+        font-size: 15px;
+    }
+
+/*==================================================
+    EFECTOS
+==================================================*/
+
+.card-juego::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 6px;
+    background: linear-gradient(90deg,#5B3DF5,#00B8FF);
+    transform: scaleX(0);
+    transition: .35s;
 }
 
-/* CARD */
+.card-juego:hover::before {
+    transform: scaleX(1);
+}
+/*==================================================
+    INSIGNIA DE CATEGORÍA
+==================================================*/
 
-.card {
-    background: #fff;
-    border-radius: 28px;
-    overflow: hidden;
-    text-align: center;
-    padding-bottom: 25px;
-    box-shadow: 0 10px 25px rgba(0,0,0,.08);
-    transition: .3s;
+.card-juego {
+    position: relative;
 }
 
-    .card:hover {
-        transform: translateY(-8px);
+    .card-juego .categoria {
+        position: absolute;
+        top: 18px;
+        left: 18px;
+        background: rgba(255,255,255,.95);
+        color: var(--primary);
+        padding: 8px 16px;
+        border-radius: 30px;
+        font-size: 13px;
+        font-weight: 800;
+        box-shadow: 0 8px 18px rgba(0,0,0,.08);
+        z-index: 5;
     }
 
-    .card img {
-        width: 100%;
-        height: 220px;
-        object-fit: cover;
-    }
+    /*==================================================
+    FAVORITO
+==================================================*/
 
-    .card h3 {
-        margin-top: 18px;
-        font-size: 24px;
-    }
-
-    .card p {
-        padding: 10px 22px;
-        color: #666;
-        min-height: 70px;
-    }
-
-    .card button {
-        border: none;
-        background: linear-gradient( 135deg, #7c3aed, #4f46e5 );
-        color: white;
-        padding: 14px 35px;
-        border-radius: 16px;
-        font-size: 18px;
-        font-weight: 600;
+    .card-juego .favorito {
+        position: absolute;
+        top: 18px;
+        right: 18px;
+        width: 46px;
+        height: 46px;
+        border-radius: 50%;
+        background: #FFFFFF;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        color: #FF5C8A;
+        box-shadow: 0 10px 20px rgba(0,0,0,.10);
+        transition: .30s;
         cursor: pointer;
+        z-index: 5;
     }
 
-/* RESPONSIVE */
+        .card-juego .favorito:hover {
+            background: #FF5C8A;
+            color: #FFFFFF;
+            transform: scale(1.08);
+        }
 
-@media(max-width:900px) {
+/*==================================================
+    EFECTO SOBRE LA IMAGEN
+==================================================*/
 
-    .topbar {
-        flex-direction: column;
-        gap: 20px;
-        align-items: flex-start;
+.card-juego {
+    overflow: hidden;
+}
+
+    .card-juego img {
+        transition: .45s ease;
     }
 
-    .games-header {
-        flex-direction: column;
-        gap: 20px;
-        align-items: flex-start;
+    .card-juego:hover img {
+        transform: scale(1.08) rotate(1deg);
+    }
+
+    /*==================================================
+    EFECTO CONTENIDO
+==================================================*/
+
+    .card-juego:hover .contenido h3 {
+        color: var(--primary);
+        transition: .30s;
+    }
+
+    .card-juego:hover .contenido p {
+        color: #596579;
+    }
+
+/*==================================================
+    BOTÓN JUGAR
+==================================================*/
+
+.footer-card button {
+    position: relative;
+    overflow: hidden;
+}
+
+    .footer-card button::before {
+        content: "";
+        position: absolute;
+        width: 40px;
+        height: 220%;
+        background: rgba(255,255,255,.30);
+        left: -60px;
+        top: -60%;
+        transform: rotate(20deg);
+        transition: .6s;
+    }
+
+    .footer-card button:hover::before {
+        left: 160%;
+    }
+
+    .footer-card button:hover {
+        transform: translateY(-3px);
+    }
+
+/*==================================================
+    SOMBRA AL PASAR EL CURSOR
+==================================================*/
+
+.card-juego:hover {
+    box-shadow: 0 20px 45px rgba(91,61,245,.18), 0 8px 20px rgba(0,0,0,.08);
+}
+
+/*==================================================
+    ANIMACIÓN DE ENTRADA
+==================================================*/
+
+.card-juego {
+    animation: aparecer .7s ease;
+}
+
+    .card-juego:nth-child(2) {
+        animation-delay: .15s;
+    }
+
+    .card-juego:nth-child(3) {
+        animation-delay: .30s;
+    }
+
+@keyframes aparecer {
+
+    from {
+        opacity: 0;
+        transform: translateY(35px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
     }
 }
 
-@media(max-width:600px) {
+/*==================================================
+    ICONO PLAY
+==================================================*/
 
-    .welcome-box h1 {
-        font-size: 28px;
+.footer-card button i {
+    transition: .30s;
+}
+
+.footer-card button:hover i {
+    transform: translateX(4px);
+}
+
+/*==================================================
+    EFECTO DE BRILLO EN LA TARJETA
+==================================================*/
+
+.card-juego::after {
+    content: "";
+    position: absolute;
+    top: -100%;
+    left: -100%;
+    width: 80%;
+    height: 250%;
+    background: linear-gradient( 120deg, transparent, rgba(255,255,255,.30), transparent );
+    transform: rotate(25deg);
+    transition: .8s;
+}
+
+.card-juego:hover::after {
+    left: 160%;
+}
+
+/*==================================================
+    TRANSICIONES
+==================================================*/
+
+.card-juego,
+.card-juego img,
+.footer-card button,
+.favorito,
+.contenido h3 {
+    transition: all .35s ease;
+}
+/*==================================================
+    BENEFICIOS
+==================================================*/
+
+.beneficios {
+    display: grid;
+    grid-template-columns: repeat(4,1fr);
+    gap: 25px;
+    margin-top: 20px;
+    margin-bottom: 40px;
+}
+
+/*==================================================
+    TARJETA BENEFICIO
+==================================================*/
+
+.beneficio {
+    background: #FFFFFF;
+    border-radius: 25px;
+    padding: 25px;
+    display: flex;
+    align-items: flex-start;
+    gap: 18px;
+    border: 2px solid #EEF2FA;
+    box-shadow: 0 12px 30px rgba(0,0,0,.05);
+    transition: .35s;
+}
+
+    .beneficio:hover {
+        transform: translateY(-8px);
+        box-shadow: 0 20px 40px rgba(91,61,245,.12);
+        border-color: #DCD7FF;
     }
 
-    .games-header h2 {
-        font-size: 28px;
+/*==================================================
+    ICONOS BENEFICIOS
+==================================================*/
+
+.icono-beneficio {
+    width: 65px;
+    height: 65px;
+    border-radius: 20px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: #FFFFFF;
+    font-size: 26px;
+    flex-shrink: 0;
+}
+
+    .icono-beneficio.azul {
+        background: linear-gradient(135deg,#3B82F6,#2563EB);
     }
 
-    .top-icons {
-        flex-wrap: wrap;
+    .icono-beneficio.amarillo {
+        background: linear-gradient(135deg,#FBBF24,#F59E0B);
+    }
+
+    .icono-beneficio.verde {
+        background: linear-gradient(135deg,#22C55E,#16A34A);
+    }
+
+    .icono-beneficio.morado {
+        background: linear-gradient(135deg,#7C3AED,#5B21B6);
+    }
+
+/*==================================================
+    TEXTO BENEFICIOS
+==================================================*/
+
+.beneficio h3 {
+    font-size: 21px;
+    color: var(--text);
+    font-weight: 800;
+    margin-bottom: 8px;
+}
+
+.beneficio p {
+    color: var(--gray);
+    line-height: 26px;
+    font-size: 15px;
+}
+
+/*==================================================
+    EFECTOS
+==================================================*/
+
+.beneficio:hover .icono-beneficio {
+    transform: rotate(-8deg) scale(1.08);
+    transition: .35s;
+}
+
+.beneficio:hover h3 {
+    color: var(--primary);
+}
+
+/*==================================================
+    FOOTER
+==================================================*/
+
+.footer-juegos {
+    margin-top: 10px;
+    padding-top: 25px;
+    border-top: 2px solid #EEF2FA;
+    text-align: center;
+}
+
+    .footer-juegos p {
+        color: #8A94A8;
+        font-size: 15px;
+        font-weight: 600;
+    }
+
+/*==================================================
+    SEPARADORES
+==================================================*/
+
+.banner,
+.card-juego,
+.beneficio {
+    transition: all .35s ease;
+}
+
+    /*==================================================
+    EFECTO GENERAL
+==================================================*/
+
+    .banner:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 25px 55px rgba(91,61,245,.18);
+    }
+/*==================================================
+    RESPONSIVE - TABLETS
+==================================================*/
+
+@media (max-width:1200px) {
+
+    .juegos-grid {
+        grid-template-columns: repeat(2,1fr);
+    }
+
+    .beneficios {
+        grid-template-columns: repeat(2,1fr);
+    }
+
+    .banner-texto h2 {
+        font-size: 44px;
+    }
+
+    .banner-imagen img {
+        width: 250px;
     }
 }
+
+/*==================================================
+    RESPONSIVE - TABLETS PEQUEÑAS
+==================================================*/
+
+@media (max-width:992px) {
+
+    .header-juegos {
+        flex-direction: column;
+        gap: 25px;
+        align-items: flex-start;
+    }
+
+    .usuario {
+        width: 100%;
+        justify-content: space-between;
+    }
+
+    .banner {
+        flex-direction: column;
+        text-align: center;
+        gap: 30px;
+        padding: 35px;
+    }
+
+    .banner-texto {
+        flex-direction: column;
+    }
+
+        .banner-texto h2 {
+            font-size: 40px;
+        }
+
+        .banner-texto p {
+            font-size: 18px;
+        }
+
+    .icono {
+        width: 100px;
+        height: 100px;
+    }
+
+        .icono i {
+            font-size: 48px;
+        }
+}
+
+/*==================================================
+    RESPONSIVE - MÓVILES
+==================================================*/
+
+@media (max-width:768px) {
+
+    .juegos-container {
+        width: 100%;
+        margin: 0;
+        border-radius: 0;
+        padding: 20px;
+    }
+
+    .logo h1 {
+        font-size: 36px;
+    }
+
+    .logo p {
+        font-size: 15px;
+    }
+
+    .usuario {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 18px;
+    }
+
+    .puntos {
+        width: 100%;
+        justify-content: center;
+    }
+
+    .perfil {
+        width: 100%;
+        justify-content: center;
+    }
+
+    .juegos-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .beneficios {
+        grid-template-columns: 1fr;
+    }
+
+    .banner-imagen img {
+        width: 220px;
+    }
+
+    .banner-texto h2 {
+        font-size: 34px;
+    }
+}
+
+/*==================================================
+    MÓVILES PEQUEÑOS
+==================================================*/
+
+@media (max-width:480px) {
+
+    .header-juegos {
+        text-align: center;
+        align-items: center;
+    }
+
+    .logo {
+        flex-direction: column;
+    }
+
+        .logo img {
+            width: 55px;
+            height: 55px;
+        }
+
+    .banner {
+        padding: 25px;
+    }
+
+    .banner-texto h2 {
+        font-size: 28px;
+    }
+
+    .banner-texto p {
+        font-size: 15px;
+    }
+
+    .contenido {
+        padding: 20px;
+    }
+
+        .contenido h3 {
+            font-size: 22px;
+        }
+
+    .footer-card {
+        flex-direction: column;
+        gap: 15px;
+        align-items: flex-start;
+    }
+
+        .footer-card button {
+            width: 100%;
+            justify-content: center;
+        }
+}
+
+/*==================================================
+    ANIMACIONES
+==================================================*/
+
+@keyframes subir {
+
+    from {
+        opacity: 0;
+        transform: translateY(40px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.header-juegos {
+    animation: subir .7s ease;
+}
+
+.banner {
+    animation: subir .9s ease;
+}
+
+.card-juego {
+    animation: subir 1s ease;
+}
+
+.beneficio {
+    animation: subir 1.2s ease;
+}
+
+/*==================================================
+    SCROLL
+==================================================*/
+
+::-webkit-scrollbar {
+    width: 10px;
+}
+
+::-webkit-scrollbar-track {
+    background: #EEF3FF;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #B8C6E8;
+    border-radius: 20px;
+}
+
+    ::-webkit-scrollbar-thumb:hover {
+        background: #8DA6D8;
+    }
+
+/*==================================================
+    SELECCIÓN DE TEXTO
+==================================================*/
+
+::selection {
+    background: #5B3DF5;
+    color: #FFFFFF;
+}
+
+/*==================================================
+    TRANSICIONES GLOBALES
+==================================================*/
+
+* {
+    transition: background-color .25s ease, color .25s ease, transform .25s ease, box-shadow .25s ease;
+}
+
+/*==================================================
+    FIN DEL CSS
+==================================================*/
+    

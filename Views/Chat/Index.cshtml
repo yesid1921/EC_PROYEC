@@ -1,177 +1,432 @@
-﻿@{
-    ViewData["Title"] = "EduBot";
-    Layout = null;
-}
-
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="es">
+
 <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>EduBot</title>
-
-    <link rel="stylesheet" href="~/css/Chat.css" />
-
-    <link rel="stylesheet"
-          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EduClick ChatBot</title>
+    <link rel="stylesheet" href="~/css/Chat.css">
 </head>
+
 <body>
 
-    <div class="dashboard">
+    <div class="container">
 
-        <aside class="sidebar">
+        <!-- ==========================================
+                        NAVBAR
+        =========================================== -->
 
-            <div class="logo">
-                <img src="~/CHAT/Logo.png" alt="Logotipo EduClick">
-            </div>
+        <nav class="navbar">
 
-        </aside>
+            <div class="logo-section">
 
-        <main class="main">
+                <img src="img/logo.png" alt="Logo">
 
-            <div class="topbar">
-
-                <div class="saludo">
-                    <h2>¡Hola, Sofía! 👋</h2>
-                    <p>Estoy aquí para ayudarte a aprender y resolver tus dudas</p>
-                </div>
-
-                <div class="top-right">
-
-                    <div class="puntos">
-                        <img src="~/CHAT/puntos.png" alt="Icono de puntos estrella">
-                        <div>
-                            <h3>1200</h3>
-                            <span>Puntos</span>
-                        </div>
-                    </div>
-
-                    <div class="notificacion">
-                        <i class="fa-regular fa-bell"></i>
-                        <span>3</span>
-                    </div>
-
-                    <div class="perfil">
-                        <img src="~/CHAT/avatar.png" alt="Avatar del perfil de Sofía">
-                        <div>
-                            <h4>Sofía</h4>
-                            <span>Estudiante</span>
-                        </div>
-                    </div>
-
+                <div class="logo-text">
+                    <h1>EduClick</h1>
+                    <p>Aprender es una aventura</p>
                 </div>
 
             </div>
 
-            <div class="chat-card">
+
+            <div class="nav-links">
+
+                <a href="@Url.Action("Index","Home")">🏠 Inicio</a>
+                <div class="chat-button">
+                    🤖 ChatBot
+                </div>
+
+            </div>
+
+
+            <div class="user-panel">
+
+                <div class="points">
+
+                    <span>⭐</span>
+
+                    <div class="points-text">
+                        <h3>1200</h3>
+                        <p>Puntos</p>
+                    </div>
+
+                </div>
+
+
+                <div class="user-card">
+
+                    <img src="~/CHAT_BOT/avatar - copia.png" alt="Perfil">
+
+                    <div>
+                        <h4>Sofía</h4>
+                        <p>Estudiante</p>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </nav>
+
+
+
+        <!-- ==========================================
+                        BANNER
+        =========================================== -->
+
+        <section class="chat-banner">
+
+            <div class="banner-left">
+
+                <h1>Habla con Tigo AI ✨</h1>
+
+                <p>
+                    Tu compañero inteligente
+                    para aprender y descubrir.
+                </p>
+
+            </div>
+
+
+            <div class="banner-right">
+
+                <img src="~/CHAT_BOT/Gemini_Generated_Image_izlb46izlb46izlb.png"
+                     alt="Tigo AI">
+
+            </div>
+
+        </section>
+
+
+
+        <!-- ==========================================
+                        CONTENEDOR CHAT
+        =========================================== -->
+
+        <section class="chat-layout">
+
+
+            <!-- PANEL IZQUIERDO -->
+
+            <div class="chat-sidebar">
+
+                <h2>💬 Conversaciones</h2>
+
+
+                <div class="topic-card active">
+                    🧮 Matemáticas
+                </div>
+
+
+                <div class="topic-card">
+                    🧪 Ciencias
+                </div>
+
+
+                <div class="topic-card">
+                    🌍 Historia
+                </div>
+
+
+                <div class="topic-card">
+                    📘 Inglés
+                </div>
+
+
+                <div class="topic-card">
+                    🦖 Dinosaurios
+                </div>
+
+            </div>
+
+
+
+
+            <!-- ==========================================
+                            CHAT CENTRAL
+            ========================================== -->
+
+            <div class="chat-center">
+
+                <!-- HEADER -->
 
                 <div class="chat-header">
 
-                    <div class="chat-title">
-                        <img src="~/CHAT/icono robot.png" alt="Icono de EduBot">
+                    <div class="bot-profile">
+
+                        <img src="~/CHAT_BOT/iconotigre.png"
+                             alt="Tigo AI">
+
                         <div>
-                            <h2>EduBot</h2>
-                            <span>Tu asistente de aprendizaje inteligente</span>
+                            <h3>Tigo AI</h3>
+                            <p>🟢 En línea</p>
                         </div>
+
                     </div>
 
-                    <div class="estado">
-                        ● En línea
-                    </div>
+                    <button>
 
-                </div>
+                        <img src="~/CHAT_BOT/icononiña.png"
+                             class="header-icon">
 
-                <div class="chat-body">
+                        Nuevo chat
 
-                    <div class="mensaje bot">
-                        <img src="~/CHAT/icono robot.png" alt="EduBot">
-                        <div class="burbuja">
-                            <strong>¡Hola, Sofía! 😊</strong>
-                            <p>Soy EduBot, tu asistente inteligente.</p>
-                            <p>¿En qué puedo ayudarte hoy?</p>
-                        </div>
-                    </div>
-
-                    <div class="mensaje usuario">
-                        <div class="burbuja user">
-                            Hola EduBot 👋<br />
-                            ¿Puedes explicarme qué es el sistema solar?
-                        </div>
-                        <img src="~/CHAT/icono avatar.png" alt="Sofía">
-                    </div>
-
-                    <div class="mensaje bot">
-                        <img src="~/CHAT/robot.png" alt="EduBot respondiendo">
-
-                        <div class="respuesta">
-
-                            <div class="burbuja">
-                                <strong>¡Claro que sí! 🌎✨</strong>
-                                <p>
-                                    El sistema solar es un conjunto de planetas,
-                                    lunas, asteroides y otros cuerpos celestes que
-                                    giran alrededor del Sol.
-                                </p>
-                            </div>
-
-                            <div class="contenido-solar">
-                                <img src="~/CHAT/imagen.png" alt="Ilustración didáctica del sistema solar">
-
-                                <div class="info">
-                                    <h4>Nuestro sistema solar</h4>
-                                    <ul>
-                                        <li>8 planetas</li>
-                                        <li>El Sol es una estrella</li>
-                                        <li>Hay lunas y asteroides</li>
-                                        <li>Todos orbitan al Sol</li>
-                                    </ul>
-                                </div>
-                            </div>
-
-                        </div>
-                    </div>
-
-                </div>
-
-                <div class="preguntas">
-                    <button type="button">¿Cuántos planetas hay?</button>
-                    <button type="button">¿Qué es una estrella?</button>
-                    <button type="button">¿Qué es la gravedad?</button>
-                </div>
-
-                <div class="input-chat">
-                    <input type="text" placeholder="Escribe tu pregunta aquí...">
-                    <button type="button" aria-label="Enviar mensaje">
-                        <i class="fa-solid fa-paper-plane"></i>
                     </button>
+
+                </div>
+
+
+
+                <!-- MENSAJES -->
+
+                <div class="chat-messages">
+
+
+                    <!-- BOT -->
+
+                    <div class="message-row bot-row">
+
+                        <img src="~/CHAT_BOT/iconotigre.png"
+                             class="message-avatar"
+                             alt="Bot">
+
+                        <div class="bot-message">
+
+                            👋 Hola, soy Tigo AI <br><br>
+
+                            Tu asistente educativo.
+                            Estoy aquí para ayudarte
+                            a aprender.
+
+                        </div>
+
+                    </div>
+
+
+
+                    <!-- USER -->
+
+                    <div class="message-row user-row">
+
+                        <div class="user-message">
+
+                            ¿Cuánto es 12 + 8?
+
+                        </div>
+
+                        <img src="~/CHAT_BOT/icononiña.png"
+                             class="message-avatar"
+                             alt="Usuario">
+
+                    </div>
+
+
+
+                    <!-- BOT -->
+
+                    <div class="message-row bot-row">
+
+                        <img src="~/CHAT_BOT/iconotigre.png"
+                             class="message-avatar"
+                             alt="Bot">
+
+                        <div class="bot-message">
+
+                            😄 Muy buena pregunta <br><br>
+
+                            🧮 La respuesta es <strong>20</strong> ⭐
+
+                        </div>
+
+                    </div>
+
+
+
+                    <!-- USER -->
+
+                    <div class="message-row user-row">
+
+                        <div class="user-message">
+
+                            Gracias Tigo 😊
+
+                        </div>
+
+                        <img src="~/CHAT_BOT/icononiña.png
+                             class="message-avatar"
+                             alt="Usuario">
+
+                    </div>
+
+
+
+                    <!-- BOT -->
+
+                    <div class="message-row bot-row">
+
+                        <img src="~/CHAT_BOT/iconotigre.png"
+                             class="message-avatar"
+                             alt="Bot">
+
+                        <div class="bot-message">
+
+                            ⭐ De nada <br><br>
+
+                            Si quieres, puedo darte
+                            ejercicios para practicar.
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- INPUT -->
+
+                <div class="chat-input">
+
+                    <!-- icono escrito -->
+
+                    <div class="input-icon">🎤</div>
+
+
+                    <!-- input -->
+
+                    <input type="text"
+                           placeholder="Escribe tu pregunta aquí...">
+
+
+                    <!-- botón -->
+
+                    <button>
+
+                        <div class="send-icon">➤</div>
+
+                    </button>
+
                 </div>
 
             </div>
 
-        </main>
 
-        <aside class="right-panel">
 
-            <div class="panel">
-                <h3>⚡ Acciones rápidas</h3>
-                <button type="button">📖 Explicar un tema</button>
-                <button type="button">🧩 Resolver un problema</button>
-                <button type="button">💡 Darme un consejo</button>
-                <button type="button">🎮 Recomendar actividad</button>
+            <!-- PANEL DERECHO -->
+
+            <div class="chat-tools">
+
+                <h2>💡 Aprende más</h2>
+
+
+                <div class="tool-card">
+
+                    <div class="tool-icon">🎮</div>
+
+                    <div>
+
+                        <h3>Mini Juego</h3>
+
+                        <p>
+                            Juega y aprende
+                            divirtiéndote.
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+
+                <div class="tool-card">
+
+                    <div class="tool-icon">🎥</div>
+
+                    <div>
+
+                        <h3>Video recomendado</h3>
+
+                        <p>
+                            Videos educativos
+                            para ti.
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+
+                <div class="tool-card">
+
+                    <div class="tool-icon">🎯</div>
+
+                    <div>
+
+                        <h3>Reto diario</h3>
+
+                        <p>
+                            Completa retos
+                            y gana puntos.
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+
+                <div class="tool-card">
+
+                    <div class="tool-icon">⭐</div>
+
+                    <div>
+
+                        <h3>Gana puntos</h3>
+
+                        <p>
+                            Acumula puntos
+                            y desbloquea premios.
+                        </p>
+
+                    </div>
+
+                </div>
+
             </div>
 
-            <div class="panel">
-                <h3>⭐ Temas populares</h3>
-                <ul>
-                    <li>🌍 El sistema solar</li>
-                    <li>🦖 Los dinosaurios</li>
-                    <li>📊 Fracciones</li>
-                    <li>🌋 Los volcanes</li>
-                    <li>❤️ El cuerpo humano</li>
-                </ul>
+        </section>
+
+
+
+        <!-- ==========================================
+                        FOOTER
+        =========================================== -->
+
+        <footer class="footer">
+
+            <div class="footer-left">
+
+                <p>
+                    ❤️ © 2026 EduClick ·
+                    Aprender nunca fue tan divertido.
+                </p>
+
             </div>
 
-        </aside>
+
+            <div class="footer-right">
+
+                <p>
+
+                    Hecho con ❤️ para mentes curiosas
+
+                </p>
+
+            </div>
+
+        </footer>
 
     </div>
 

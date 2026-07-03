@@ -4,7 +4,6 @@ using EC.Data;
 using EC.Models;
 using System.Linq;
 
-
 namespace EC.Controllers
 {
     public class DocenteController : Controller
@@ -16,20 +15,25 @@ namespace EC.Controllers
             _context = context;
         }
 
-        // Panel principal del docente (menú)
         public IActionResult PanelDocente()
         {
+            var correo = User.Identity?.Name;
+
+            var docente = _context.Profesores.ToList(); // debug
+
             var modelo = new DocenteViewModel
             {
-                Nombre = "Profesor Juan"
+                Nombre = correo ?? "NO LLEGA CORREO"
             };
+
             return View(modelo);
         }
-
         // Acción para listar todas las evidencias subidas
         public IActionResult Tareas()
         {
-            var evidencias = _context.Evidencias.ToList();
+            var evidencias = _context.Evidencias
+                                     .Include(e => e.Estudiantes) // 🔑 carga estudiante
+                                     .ToList();
             return View(evidencias);
         }
 
@@ -56,9 +60,38 @@ namespace EC.Controllers
         // Acción para ver asistencia
         public IActionResult Asistencia()
         {
-            var asistencia = _context.Asistencias.ToList();
-            return View(asistencia);
+            // Traer todos los estudiantes
+            var estudiantes = _context.Estudiantes.ToList();
+
+            // Traer asistencias existentes
+            var asistencias = _context.Asistencias
+                                      .Include(a => a.Estudiantes)
+                                      .ToList();
+
+            // Si no hay asistencias para hoy, las generamos
+            if (!asistencias.Any(a => a.Fecha.Date == DateTime.Today))
+            {
+                foreach (var est in estudiantes)
+                {
+                    var nueva = new Asistencia
+                    {
+                        IdEstudiante = est.IdEstudiante,
+                        Estado = "Pendiente",   // por defecto
+                        Fecha = DateTime.Today
+                    };
+                    _context.Asistencias.Add(nueva);
+                }
+                _context.SaveChanges();
+
+                asistencias = _context.Asistencias
+                                      .Include(a => a.Estudiantes)
+                                      .Where(a => a.Fecha.Date == DateTime.Today)
+                                      .ToList();
+            }
+
+            return View(asistencias);
         }
+
 
         [HttpPost]
         public IActionResult GuardarCalificacion(int id, decimal nota, string? observacion)
@@ -80,7 +113,9 @@ namespace EC.Controllers
 
         public IActionResult Logros()
         {
-            var logros = _context.Logros.Include(l => l.Estudiante).ToList();
+            var logros = _context.Logros
+                                 .Include(l => l.Estudiante)
+                                 .ToList();
             return View(logros);
         }
 

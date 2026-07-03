@@ -2,7 +2,7 @@ using Microsoft.AspNetCore.Mvc;
 
 namespace EC.Controllers
 {
-    public class ActiMateController : Controller
+    public class ActividadMatematicasController : Controller
     {
         public IActionResult Index()
         {

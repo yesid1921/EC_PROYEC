@@ -2,79 +2,397 @@
     Layout = null;
     ViewData["Title"] = "Iniciar Sesión";
 }
+
 <!DOCTYPE html>
 <html lang="es">
 <head>
     <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
     <title>@ViewData["Title"] - EduClick</title>
-    <link rel="stylesheet" href="/css/Inicio.css" asp-append-version="true" />
+
+    <link rel="stylesheet" href="~/css/Inicio.css" asp-append-version="true" />
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.0/css/all.min.css" />
 </head>
+
 <body>
 
-    <video class="video-sesion" autoplay muted loop>
-        <source src="/imagenes/video_sesion.mp4" type="video/mp4" />
-        Tu navegador no soporta video.
-    </video>
-    <a asp-action="Index" asp-controller="Home" class="btn-volver"> Volver al Inicio</a>
+    <!--=========================================================
+                        FONDO DECORATIVO
+    ==========================================================-->
 
+    <div class="background-shape shape-1"></div>
+    <div class="background-shape shape-2"></div>
+    <div class="background-shape shape-3"></div>
 
-    <div class="login-container">
-        <div class="login-box">
-            <h2>INICIO DE SESIÓN</h2>
-            <p>Rol: <strong>@ViewBag.RolSeleccionado</strong></p>
+    <!--=========================================================
+                        BOTÓN VOLVER
+    ==========================================================-->
+
+    <a asp-controller="Home"
+       asp-action="Index"
+       class="btn-volver">
+
+        <i class="fa-solid fa-arrow-left"></i>
+        <span>Volver al Inicio</span>
+
+    </a>
+
+    <!--=========================================================
+                        CONTENEDOR PRINCIPAL
+    ==========================================================-->
+
+    <section class="login-page">
+
+        <!--=====================================================
+                    PANEL IZQUIERDO
+        ======================================================-->
+
+        <div class="left-panel">
+
+            <div class="logo-area">
+
+                <img src="~/BENEFICIOS/logo.jpeg"
+                     alt="EduClick"
+                     class="logo" />
+
+                <h1>EduClick</h1>
+
+                <p>
+                    Aprende, juega y crece cada día
+                </p>
+
+            </div>
+
+            <div class="floating-icons">
+
+                <div class="icon-card">
+                    <i class="fa-solid fa-envelope"></i>
+                </div>
+
+                <div class="icon-card">
+                    <i class="fa-solid fa-lock"></i>
+                </div>
+
+                <div class="icon-card">
+                    <i class="fa-solid fa-paper-plane"></i>
+                </div>
+
+                <div class="icon-card star">
+                    ⭐
+                </div>
+
+            </div>
+
+            <div class="kids-image">
+
+                <img src="~/INICIO/ninos.png"
+                     alt="Niños EduClick" />
+
+            </div>
+
+        </div>
+
+        <!--=====================================================
+                    PANEL DERECHO
+        ======================================================-->
+
+        <div class="login-card">
+
+            <div class="title-area">
+
+                <h2>
+                    ¡Bienvenido de nuevo!
+                </h2>
+
+                <p>
+                    Inicia sesión para continuar aprendiendo.
+                </p>
+
+            </div>
+
+            <div class="role-box">
+
+                <div class="role-icon">
+                    <i class="fa-solid fa-user"></i>
+                </div>
+
+                <div>
+
+                    <span>Rol seleccionado:</span>
+
+                    <strong>
+                        @ViewBag.RolSeleccionado
+                    </strong>
+
+                </div>
+
+            </div>
 
             @if (TempData["Error"] != null)
             {
-                <div style="background:#FFF5F5;color:#c53030;padding:10px;border-radius:8px;margin-bottom:12px;font-size:.85rem;text-align:center">
+                <div class="alert-error">
                     @TempData["Error"]
                 </div>
             }
 
-            <form asp-action="Inicio" asp-controller="Usuario" method="post">
-                <input type="hidden" name="rol" value="@ViewBag.RolSeleccionado" />
+            <form asp-action="Inicio"
+                  asp-controller="Usuario"
+                  method="post">
 
-                <div class="campo">
-                    <span class="icono">📧</span>
-                    <input type="email" id="email" name="Email" placeholder="Correo electrónico" required />
+                <input type="hidden"
+                       name="rol"
+                       value="@ViewBag.RolSeleccionado" />
+
+                <!--=========================================
+                            CORREO
+                ==========================================-->
+
+                <div class="input-group">
+
+                    <i class="fa-regular fa-envelope"></i>
+
+                    <input type="email"
+                           name="Email"
+                           placeholder="Correo electrónico"
+                           required />
+
                 </div>
 
-                <div class="campo">
-                    <span class="icono">🔒</span>
-                    <input type="password" id="password" name="Password" placeholder="Contraseña" required />
+                <!--=========================================
+                        CONTRASEÑA
+                ==========================================-->
+
+                <div class="input-group">
+
+                    <i class="fa-solid fa-lock"></i>
+
+                    <input type="password"
+                           name="Password"
+                           placeholder="Contraseña"
+                           required />
+
+                    <button type="button"
+                            class="show-password">
+
+                        <i class="fa-regular fa-eye"></i>
+
+                    </button>
+
                 </div>
 
-                <div class="remember">
-                    <input type="checkbox" id="remember" name="remember" value="true" />
-                    <label for="remember">Recordarme</label>
+                <!--=========================================
+                        OPCIONES
+                ==========================================-->
+
+                <div class="options-row">
+
+                    <label class="remember">
+
+                        <input type="checkbox"
+                               name="remember"
+                               value="true" />
+
+                        <span>Recordarme</span>
+
+                    </label>
+
+                    <a href="https://accounts.google.com/signin/recovery"
+                       target="_blank">
+
+                        ¿Olvidaste tu contraseña?
+
+                    </a>
+
                 </div>
-                
-                <button type="submit" class="btn-login">Iniciar sesión</button>
-            
+
+                <!--=========================================
+                        BOTÓN LOGIN
+                ==========================================-->
+
+                <button class="btn-login"
+                        type="submit">
+
+                    <i class="fa-solid fa-lock"></i>
+
+                    Iniciar sesión
+
+                </button>
+                <!--=========================================
+                        DIVISOR
+                ==========================================-->
+
+                <div class="divider">
+
+                    <span>o continúa con</span>
+
+                </div>
+
+                <!--=========================================
+                        GOOGLE
+                ==========================================-->
+
+                <a asp-controller="Usuario"
+                   asp-action="IniciarConGoogle"
+                   asp-route-rol="@ViewBag.RolSeleccionado"
+                   class="btn-google">
+
+                    <img src="~/IMG_yesid/imgGoogle.png"
+                         alt="Google" />
+
+                    <span>Iniciar sesión con Google</span>
+
+                </a>
+
+                <!--=========================================
+                        CREAR CUENTA
+                ==========================================-->
+
+                <div class="register">
+
+                    <span>
+                        ¿Aún no tienes cuenta?
+                    </span>
+
+                    <a asp-controller="Registro"
+                       asp-action="Index">
+
+                        <i class="fa-solid fa-user-plus"></i>
+
+                        Crear cuenta nueva
+
+                    </a>
+
+                </div>
+
             </form>
 
-            <!-- Botón Google -->
-            <a asp-controller="Usuario" asp-action="IniciarConGoogle" asp-route-rol="@ViewBag.RolSeleccionado" class="btn-google">
-                <img src="~/IMG_yesid/imgGoogle.png" alt="Google" />
-                Iniciar sesión con Google
-            </a>
-
-            <!-- Opciones extra -->
-            <div class="extra-options">
-                <a href="https://accounts.google.com/signin/recovery"
-                   target="_blank"
-                   style="font-size: 0.8rem; opacity: 0.8;">
-                    <i class="fa-solid fa-key"></i>
-                    ¿Olvidaste tu contraseña?
-                </a>
-                <span> | </span>
-                <a asp-controller="Registro"
-                   asp-action="Index"
-                   class="btn login">
-                    <i class="fa-solid fa-user"></i>
-                    Crear Cuenta Nueva
-                </a>
-            </div>
         </div>
-    </div>
+
+    </section>
+
+    <!--=========================================================
+                        BENEFICIOS
+    ==========================================================-->
+
+    <section class="benefits">
+
+        <div class="benefit">
+
+            <div class="benefit-icon purple">
+
+                <i class="fa-solid fa-shield-heart"></i>
+
+            </div>
+
+            <div>
+
+                <h4>Seguro y confiable</h4>
+
+                <p>
+                    Tus datos están protegidos.
+                </p>
+
+            </div>
+
+        </div>
+
+        <div class="benefit">
+
+            <div class="benefit-icon green">
+
+                <i class="fa-solid fa-face-smile"></i>
+
+            </div>
+
+            <div>
+
+                <h4>Para todas las edades</h4>
+
+                <p>
+                    Contenido educativo divertido.
+                </p>
+
+            </div>
+
+        </div>
+
+        <div class="benefit">
+
+            <div class="benefit-icon yellow">
+
+                <i class="fa-solid fa-trophy"></i>
+
+            </div>
+
+            <div>
+
+                <h4>Aprende jugando</h4>
+
+                <p>
+                    Experiencias interactivas.
+                </p>
+
+            </div>
+
+        </div>
+
+        <div class="benefit">
+
+            <div class="benefit-icon blue">
+
+                <i class="fa-solid fa-heart"></i>
+
+            </div>
+
+            <div>
+
+                <h4>Hecho con amor</h4>
+
+                <p>
+                    Para niños como tú.
+                </p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!--=========================================================
+                        SCRIPT
+    ==========================================================-->
+
+    <script>
+
+        const togglePassword = document.querySelector(".show-password");
+        const password = document.querySelector("input[name='Password']");
+
+        if (togglePassword) {
+
+            togglePassword.addEventListener("click", () => {
+
+                if (password.type === "password") {
+
+                    password.type = "text";
+                    togglePassword.innerHTML =
+                        '<i class="fa-regular fa-eye-slash"></i>';
+
+                } else {
+
+                    password.type = "password";
+                    togglePassword.innerHTML =
+                        '<i class="fa-regular fa-eye"></i>';
+
+                }
+
+            });
+
+        }
+
+    </script>
+
 </body>
 </html>

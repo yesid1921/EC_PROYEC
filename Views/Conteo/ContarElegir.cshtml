@@ -1,0 +1,200 @@
+﻿@{
+    Layout = null;
+}
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Contar del 1 al 20 | EduClick</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&display=swap" rel="stylesheet" />
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet" />
+    <link href="~/css/Conteo.css" rel="stylesheet" />
+    <link href="~/css/NumerosConteo.css" rel="stylesheet" />
+</head>
+<body>
+
+    <div class="game-container">
+
+        <div class="game-header">
+            <div class="game-title">
+                <div class="icon">??</div>
+                <div>
+                    <h1>Contar del 1 al 20</h1>
+                    <p>Cuenta todos los objetos que veas</p>
+                </div>
+            </div>
+            <div class="progress-bar">
+                <div class="progress-track">
+                    <div class="progress-fill" id="progressFill"></div>
+                </div>
+                <span class="progress-text" id="progressText">0 / 5</span>
+            </div>
+        </div>
+
+        <div class="game-card">
+            <div class="game-question" id="question">¿Cuántos objetos hay?</div>
+
+            <div class="objects-grid" id="objectsGrid" style="min-height:180px;"></div>
+
+            <div style="margin-bottom:20px;">
+                <span style="font-size:16px;color:#6B7280;">Escribe tu respuesta:</span><br />
+                <input type="number" class="answer-input" id="answerInput" min="0" max="20" placeholder="?" />
+            </div>
+
+            <div class="actions-row">
+                <button class="btn btn-primary" id="checkBtn" onclick="checkAnswer()">
+                    <i class="bi bi-check-circle"></i> Verificar
+                </button>
+                <button class="btn btn-secondary" id="nextBtn" onclick="nextRound()" style="display:none;">
+                    <i class="bi bi-arrow-right"></i> Siguiente
+                </button>
+            </div>
+
+            <div class="feedback" id="feedback"></div>
+        </div>
+
+        <div style="text-align:center;margin-top:25px;">
+            <a href="@Url.Action("Index", "Conteo")" class="btn btn-back">
+                <i class="bi bi-arrow-left"></i> Volver a Números y Conteo
+            </a>
+        </div>
+    </div>
+
+    <div class="confetti-container" id="confettiContainer"></div>
+
+    <script>
+        const emojisSets = [
+            ['??','??','??','??','??','??'],
+            ['?','??','??','??','??','??'],
+            ['??','??','??','??','??','?'],
+            ['??','??','??','??','??','??'],
+            ['??','??','??','??','??','??']
+        ];
+        let currentRound = 0;
+        let totalRounds = 5;
+        let correctCount = 0;
+        let targetCount = 0;
+        let answered = false;
+
+        function startGame() {
+            currentRound = 0;
+            correctCount = 0;
+            nextRound();
+        }
+
+        function nextRound() {
+            if (currentRound >= totalRounds) {
+                showFinalScore();
+                return;
+            }
+            answered = false;
+            targetCount = Math.floor(Math.random() * 15) + 6;
+
+            document.getElementById('feedback').className = 'feedback';
+            document.getElementById('feedback').style.display = 'none';
+            document.getElementById('nextBtn').style.display = 'none';
+            document.getElementById('checkBtn').style.display = 'inline-flex';
+            document.getElementById('checkBtn').disabled = false;
+            document.getElementById('answerInput').value = '';
+            document.getElementById('answerInput').disabled = false;
+            document.getElementById('question').textContent = '¿Cuántos objetos hay? Haz clic en cada uno para contarlos';
+
+            const grid = document.getElementById('objectsGrid');
+            grid.innerHTML = '';
+
+            const set = emojisSets[Math.floor(Math.random() * emojisSets.length)];
+            const emoji = set[Math.floor(Math.random() * set.length)];
+
+            for (let i = 0; i < targetCount; i++) {
+                const obj = document.createElement('div');
+                obj.className = 'object-item';
+                obj.textContent = emoji;
+                obj.style.animationDelay = (i * 0.05) + 's';
+                obj.onclick = function() {
+                    if (answered) return;
+                    obj.classList.toggle('counted');
+                    const counted = document.querySelectorAll('.object-item.counted').length;
+                    document.getElementById('answerInput').value = counted;
+                };
+                grid.appendChild(obj);
+            }
+
+            updateProgress();
+        }
+
+        function checkAnswer() {
+            if (answered) return;
+            const userAnswer = parseInt(document.getElementById('answerInput').value);
+            if (isNaN(userAnswer) || userAnswer < 1) return;
+
+            answered = true;
+            const feedback = document.getElementById('feedback');
+
+            document.getElementById('answerInput').disabled = true;
+            document.getElementById('checkBtn').style.display = 'none';
+            document.getElementById('nextBtn').style.display = 'inline-flex';
+
+            document.querySelectorAll('.object-item').forEach(o => { o.onclick = null; });
+
+            if (userAnswer === targetCount) {
+                correctCount++;
+                feedback.textContent = '?? ¡Excelente! Son ' + targetCount + ' objetos. ¡Correcto!';
+                feedback.className = 'feedback correct show';
+                launchConfetti();
+            } else {
+                feedback.textContent = '? La respuesta correcta es ' + targetCount + '. ¡No te rindas!';
+                feedback.className = 'feedback incorrect show';
+            }
+            currentRound++;
+        }
+
+        function showFinalScore() {
+            const card = document.querySelector('.game-card');
+            card.innerHTML = `
+                <div style="font-size:80px;margin-bottom:20px;">??</div>
+                <div class="game-question">¡Juego terminado!</div>
+                <p style="font-size:20px;color:#6B7280;margin-bottom:30px;">
+                    Respondiste correctamente <strong style="color:#6C63FF;">${correctCount}</strong> de <strong>${totalRounds}</strong> preguntas
+                </p>
+                <div class="actions-row">
+                    <button class="btn btn-primary" onclick="restartGame()">
+                        <i class="bi bi-arrow-repeat"></i> Jugar de nuevo
+                    </button>
+                    <a href="@Url.Action("Index", "Conteo")" class="btn btn-secondary">
+                        <i class="bi bi-house"></i> Volver al menú
+                    </a>
+                </div>
+            `;
+            if (correctCount >= 3) launchConfetti();
+        }
+
+        function restartGame() { location.reload(); }
+
+        function updateProgress() {
+            const pct = (currentRound / totalRounds) * 100;
+            document.getElementById('progressFill').style.width = pct + '%';
+            document.getElementById('progressText').textContent = currentRound + ' / ' + totalRounds;
+        }
+
+        function launchConfetti() {
+            const container = document.getElementById('confettiContainer');
+            const colors = ['#6C63FF','#8B5CF6','#22C55E','#F59E0B','#EF4444','#EC4899'];
+            for (let i = 0; i < 50; i++) {
+                const c = document.createElement('div');
+                c.className = 'confetti';
+                c.style.left = Math.random() * 100 + '%';
+                c.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+                c.style.animationDuration = (Math.random() * 2 + 2) + 's';
+                c.style.animationDelay = Math.random() * 0.5 + 's';
+                container.appendChild(c);
+                setTimeout(() => c.remove(), 4000);
+            }
+        }
+
+        startGame();
+    </script>
+
+</body>
+</html>

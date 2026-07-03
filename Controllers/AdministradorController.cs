@@ -2,28 +2,27 @@
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 
-namespace WebApplication1.Controllers
+namespace EC.Controllers
 {
     public class AdministradorController : Controller
     {
-        private readonly ApplicationDbContext _context; 
+        private readonly ApplicationDbContext _context;
 
         public AdministradorController(ApplicationDbContext context)
         {
             _context = context;
         }
 
-        public async Task<IActionResult> Admin()
+        public IActionResult Admin()
         {
-            var noLeidos = await _context.Mensajes.CountAsync(m => !m.Leido);
-            ViewBag.NoLeidos = noLeidos;
             return View();
         }
 
         public async Task<IActionResult> Estudiantes()
         {
             var estudiantes = await _context.Usuarios
-                .Where(u => u.IdRol == 5)
+                .Where(u => u.Rol == "Estudiante")
+
                 .ToListAsync();
 
             return View(estudiantes);
@@ -32,7 +31,7 @@ namespace WebApplication1.Controllers
         public async Task<IActionResult> Docentes()
         {
             var docentes = await _context.Usuarios
-                .Where(u => u.IdRol == 3)
+                .Where(u => u.Rol == "Docente")
                 .ToListAsync();
 
             return View(docentes);
@@ -41,7 +40,7 @@ namespace WebApplication1.Controllers
         public async Task<IActionResult> Acudientes()
         {
             var acudientes = await _context.Usuarios
-                .Where(u => u.IdRol == 4)
+                .Where(u => u.Rol == "Acudiente")
                 .ToListAsync();
 
             return View(acudientes);
@@ -50,7 +49,7 @@ namespace WebApplication1.Controllers
         public async Task<IActionResult> Rectores()
         {
             var rectores = await _context.Usuarios
-                .Where(u => u.IdRol == 2)
+                .Where(u => u.Rol == "Rector")
                 .ToListAsync();
 
             return View(rectores);

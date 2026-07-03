@@ -1,0 +1,36 @@
+﻿@model IEnumerable<EC.Models.Evidencia>  
+
+@{
+    ViewBag.Title = "Notas de mi hijo";
+}
+
+<h2>Notas de mi hijo</h2>
+
+@if (Model != null && Model.Any())
+{
+    <table class="table table-striped">
+        <thead>
+            <tr>
+                <th>Trabajo</th>
+                <th>Nota</th>
+                <th>Observación</th>
+                <th>Fecha</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var nota in Model)
+            {
+                <tr>
+                    <td>@nota.NombreArchivo</td>
+                    <td>@nota.Nota</td>
+                    <td>@nota.Observacion</td>
+                    <td>@nota.FechaEntrega.ToShortDateString()</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}
+else
+{
+    <p>No hay notas registradas para este estudiante.</p>
+}

@@ -11,6 +11,9 @@
         public string Apellidos { get; set; } = string.Empty;
         public int Grado { get; set; }   // 1 al 5
         public string Estado { get; set; } = string.Empty;
+
+        public int IdAcudiente { get; set; }
+        public Acudiente Acudiente { get; set; } = null!;
     }
 }
 

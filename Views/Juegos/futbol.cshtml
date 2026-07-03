@@ -1,0 +1,179 @@
+﻿@{
+    ViewBag.Title = "Juego de Balones";
+}
+
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <title>Juego de Balones</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            min-height: 100vh;
+            background-image: url('/JuegosCREADOS/fondo_balones.jpeg');
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        .contenedor {
+            background: linear-gradient(135deg, rgba(255,255,255,0.95), rgba(240,240,240,0.85));
+            padding: 30px;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+            .contenedor:hover {
+                transform: scale(1.03);
+                box-shadow: 0 12px 25px rgba(0,0,0,0.4);
+            }
+
+        h2 {
+            color: #333;
+            margin-bottom: 20px;
+            font-size: 28px;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.2);
+        }
+
+        .balones img {
+            width: 90px;
+            margin: 10px;
+            transition: transform 0.3s ease;
+        }
+
+            .balones img:hover {
+                transform: rotate(10deg) scale(1.1);
+            }
+
+        .opciones button {
+            margin: 10px;
+            padding: 12px 25px;
+            font-size: 18px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            background: linear-gradient(135deg, #2196f3, #21cbf3);
+            color: white;
+            transition: background 0.3s ease, transform 0.2s ease;
+        }
+
+            .opciones button:hover {
+                background: linear-gradient(135deg, #1976d2, #00bcd4);
+                transform: scale(1.05);
+            }
+
+        #resultado {
+            font-size: 20px;
+            font-weight: bold;
+            margin-top: 15px;
+        }
+
+        #puntaje {
+            font-size: 22px;
+            color: #ff9800;
+            font-weight: bold;
+            margin-top: 25px;
+            display: block;
+        }
+
+        .extras img {
+            width: 100px;
+            margin: 15px;
+            transition: transform 0.3s ease;
+        }
+
+            .extras img:hover {
+                transform: scale(1.1);
+            }
+    </style>
+</head>
+<body>
+    <!-- 🎵 Audio FIFA -->
+    <audio id="fifaSound" src="~/sonidos/audiofut.mp3" preload="auto"></audio>
+
+
+    <div class="contenedor">
+        <h2>¡Cuenta los balones!</h2>
+
+        <!-- Balones -->
+        <div class="balones">
+            <img src="~/JuegosCREADOS/Balon.jpeg" />
+            <img src="~/JuegosCREADOS/Balon.jpeg" />
+            <img src="~/JuegosCREADOS/Balon.jpeg" />
+            <img src="~/JuegosCREADOS/Balon.jpeg" />
+        </div>
+
+        <p>¿Cuántos balones hay?</p>
+
+        <!-- Opciones -->
+        <div class="opciones">
+            <button onclick="verificar(3)">3</button>
+            <button onclick="verificar(4)">4</button>
+            <button onclick="verificar(5)">5</button>
+        </div>
+
+        <p id="resultado"></p>
+
+        <!-- Puntaje más abajo -->
+        <p><strong>Puntaje total:</strong> <span id="puntaje">0</span></p>
+
+        <!-- Extras decorativos -->
+        <div class="extras">
+            <img src="~/JuegosCREADOS/Arco.png" alt="Arco" />
+            <img src="~/JuegosCREADOS/Guallos.png alt="Guayos" />
+            <img src="~/JuegosCREADOS/Trofeo.jpeg" alt="Trofeo" />
+        </div>
+    </div>
+
+    <script>
+        let puntaje = 0;
+        let intentos = 0;
+        let respondido = false;
+
+        // 🔊 Reproduce sonido apenas cargue la página
+        window.onload = function() {
+            let sonido = document.getElementById("fifaSound");
+            sonido.play();
+        };
+
+        function verificar(respuesta) {
+            if (respondido) return; // evita seguir sumando después de acertar
+
+            intentos++;
+            let cantidad = document.querySelectorAll('.balones img').length;
+            let resultado = document.getElementById('resultado');
+            let marcador = document.getElementById('puntaje');
+            let sonido = document.getElementById("fifaSound");
+
+            if (respuesta === cantidad) {
+                resultado.textContent = "¡Correcto! 🎉";
+                resultado.style.color = "green";
+
+                // Puntaje depende de intentos
+                if (intentos === 1) {
+                    puntaje += 10; // acertó a la primera
+                } else if (intentos === 2) {
+                    puntaje += 5; // acertó al segundo intento
+                } else {
+                    puntaje += 2; // acertó al tercer intento
+                }
+
+                respondido = true; // ya respondió correctamente
+            } else {
+                resultado.textContent = "Intenta de nuevo ❌";
+                resultado.style.color = "red";
+            }
+
+            marcador.textContent = puntaje;
+        }
+    </script>
+</body>
+</html>

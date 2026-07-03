@@ -1,38 +1,230 @@
-﻿@model EC.Models.Acudiente
+﻿@using Microsoft.AspNetCore.Http
+
 @{
-    
-  
+    var nombre = Context.Session.GetString("Nombre");
+    var apellido = Context.Session.GetString("Apellido");
 }
+<link rel="stylesheet" href="~/css/Padress.css" asp-append-version="true" />
 
-<link rel="stylesheet" href="~/css/acudiente.css" asp-append-version="true" />
+<div class="dashboard">
 
-<div class="sidebar">
-    <h2>EduClick</h2>
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
 
-    <a href="#">Inicio</a>
-    <a href="#">Notas</a>
-    <a href="#">Asistencia</a>
-    <a href="#">Mensajes</a>
-    <a asp-controller="Acudiente" asp-action="Perfil">Perfil</a>
-</div>
-
-<div class="contenido">
-    <h1>Bienvenido Acudiente ✨</h1>
-</div>
-   
-<div class="cards">
-    <div class="card" onclick="location.href='@Url.Action("Notas","Acudiente")'">
-        Notas
+        <div class="logo-section">
+            <img src="~/BENEFICIOS/Logo.png" alt="EduClick">
+            <h2>EduClick</h2>
         </div>
-    <div class="card" onclick="location.href='@Url.Action("Asistencia","Acudiente")'">
-        Asistencia
-    </div>
 
-    <div class="card" onclick="location.href='@Url.Action("Estudiante","Acudiente")'">
-        Información del estudiante
-    </div>
+        <nav class="menu">
 
-    <div class="card" onclick="location.href='@Url.Action("Rendimiento","Acudiente")'">
-        Rendimiento académico
-    </div>
+            <a href="#" class="active">
+                <span>🏠</span>
+                Inicio
+            </a>
+
+
+            <a href="#" class="active">
+                <span>🔐</span>
+                Mensajes
+            </a>
+
+
+            <a asp-controller="Acudiente" asp-action="Perfil">
+                <span>👤</span>
+                Perfil
+            </a>
+
+
+
+
+            <a href="#" class="active">
+                <span>📩</span>
+                cerrar sesión
+            </a>
+
+
+
+
+
+
+
+        </nav>
+
+        <div class="sidebar-image">
+            <img src="~/PADRES/maleta.png" alt="">
+        </div>
+
+    </aside>
+
+
+    <!-- CONTENIDO -->
+    <main class="main-content">
+
+
+        <!-- TOPBAR -->
+        <header class="topbar">
+
+            <div></div>
+
+            <div class="profile-box">
+
+                <img src="~/PADRES/avatar.png" alt="">
+
+                <span>@nombre @apellido</span>
+
+            </div>
+
+
+        </header>
+
+
+        <!-- HERO -->
+        <section class="hero">
+
+            <div class="hero-text">
+
+                <h1>¡Bienvenido Acudiente! 💜</h1>
+
+                <div class="linea"></div>
+
+                <p>
+                    Desde aquí podrás realizar seguimiento al progreso académico,
+                    asistencia y bienestar del estudiante.
+                </p>
+
+            </div>
+
+
+            <div class="hero-image">
+
+                <img src="~/PADRES/imagenP.png" alt="">
+
+            </div>
+
+        </section>
+        <!-- TARJETAS PRINCIPALES -->
+        <section class="cards-container">
+
+
+            <!-- CARD NOTAS -->
+            <div class="card card-notas"
+                 onclick="location.href='@Url.Action("Notas","Acudiente")'">
+
+                <div class="card-icon">
+
+                    <img src="~/PADRES/Notas.png" alt="">
+
+                </div>
+
+                <div class="card-info">
+
+                    <h3>Notas</h3>
+
+                    <p>
+                        Consulta las calificaciones y el desempeño
+                        académico del estudiante.
+                    </p>
+
+                </div>
+
+                <div class="card-arrow">
+                    →
+                </div>
+
+            </div>
+
+
+
+            <!-- CARD ASISTENCIA -->
+            <div class="card card-asistencia"
+                 onclick="location.href='@Url.Action("Asistencia","Acudiente")'">
+
+                <div class="card-icon">
+
+                    <img src="~/PADRES/Asistencias.png" alt="">
+
+                </div>
+
+                <div class="card-info">
+
+                    <h3>Asistencia</h3>
+
+                    <p>
+                        Revisa el registro de asistencia
+                        y jornadas del estudiante.
+                    </p>
+
+                </div>
+
+                <div class="card-arrow">
+                    →
+                </div>
+
+            </div>
+
+
+
+            <!-- CARD ESTUDIANTE -->
+            <div class="card card-estudiante"
+                 onclick="location.href='@Url.Action("Estudiante","Acudiente")'">
+
+                <div class="card-icon">
+
+                    <img src="~/PADRES/Informacion.png" alt="">
+
+                </div>
+
+                <div class="card-info">
+
+                    <h3>Información del estudiante</h3>
+
+                    <p>
+                        Consulta datos personales,
+                        información académica y contacto.
+                    </p>
+
+                </div>
+
+                <div class="card-arrow">
+                    →
+                </div>
+
+            </div>
+
+
+
+
+            <!-- CARD RENDIMIENTO -->
+            <div class="card card-rendimiento"
+                 onclick="location.href='@Url.Action("Rendimiento","Acudiente")'">
+
+                <div class="card-icon">
+
+                    <img src="~/PADRES/rendimiento.png" alt="">
+
+                </div>
+
+                <div class="card-info">
+
+                    <h3>Rendimiento académico</h3>
+
+                    <p>
+                        Visualiza el progreso general
+                        y estadísticas del rendimiento académico.
+                    </p>
+
+                </div>
+
+                <div class="card-arrow">
+                    →
+                </div>
+
+            </div>
+
+
+        </section>
+
+    </main>
+
 </div>

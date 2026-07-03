@@ -1,9 +1,8 @@
 ﻿using Microsoft.AspNetCore.Authentication.Cookies;
-using Microsoft.AspNetCore.Authentication.Google;
 using Microsoft.AspNetCore.Authentication;
 using Microsoft.AspNetCore.Mvc;
-using System.Security.Claims;
 using EC.Data;
+using EC.Models;
 using Microsoft.EntityFrameworkCore;
 
 namespace EC.Controllers
@@ -17,86 +16,64 @@ namespace EC.Controllers
             _context = context;
         }
 
-        public IActionResult AccesoDenegado()
+        // =========================
+        // LOGIN
+        // =========================
+        [HttpGet]
+        public IActionResult Login()
         {
             return View();
         }
 
-        // Inicia el flujo de autenticación con Googlecls
-        
-        public IActionResult LoginWithGoogle()
+        [HttpPost]
+        public async Task<IActionResult> Login(string correo, string contrasena)
         {
-            var redirectUrl = Url.Action("GoogleCallback", "Account");
-            var properties = new AuthenticationProperties { RedirectUri = redirectUrl };
-            return Challenge(properties, GoogleDefaults.AuthenticationScheme);
-        }
-
-        // Google redirige aquí después de autenticar
-        public async Task<IActionResult> GoogleCallback()
-        {
-            // ✅ Autenticar contra Google
-            var result = await HttpContext.AuthenticateAsync(GoogleDefaults.AuthenticationScheme);
-
-
-            if (!result.Succeeded)
-                return RedirectToAction("Login");
-
-            var claims = result.Principal.Claims.ToList();
-            var email = claims.FirstOrDefault(c => c.Type == ClaimTypes.Email)?.Value;
-            var name = claims.FirstOrDefault(c => c.Type == ClaimTypes.Name)?.Value;
-
-            if (string.IsNullOrEmpty(email))
-                return RedirectToAction("Login");
-
-            // Buscar el usuario en la BD por su correo
             var usuario = await _context.Usuarios
-                .FirstOrDefaultAsync(u => u.Correo == email);
+                .FirstOrDefaultAsync(u => u.Correo == correo && u.Contrasena == contrasena);
 
             if (usuario == null)
             {
-                TempData["Error"] = "Tu correo no está registrado en EduClick.";
+                TempData["Error"] = "⚠️ Credenciales inválidas.";
                 return RedirectToAction("Login");
             }
 
-            // Mapear IdRol → nombre de rol para [Authorize(Roles = "...")]
-            string nombreRol = usuario.IdRol switch
+            // Si es estudiante
+            if (usuario.Rol == "Estudiante")
             {
-                2 => "Rector",
-                3 => "Docente",
-                4 => "Acudiente",
-                5 => "Estudiante",
-                _ => "Desconocido"
-            };
+                var estudiante = await _context.Estudiantes
+                    .FirstOrDefaultAsync(e => e.IdUsuario == usuario.IdUsuario);
 
-            // Crear los claims con el rol incluido
-            var nuevosClaims = new List<Claim>
-            {
-                new Claim(ClaimTypes.Email, email),
-                new Claim(ClaimTypes.Name, name ?? ""),
-                new Claim(ClaimTypes.Role, nombreRol)
-            };
+                if (estudiante != null)
+                {
+                    HttpContext.Session.SetInt32("IdEstudiante", estudiante.IdEstudiante);
+                }
+                else
+                {
+                    TempData["Error"] = "⚠️ No se encontró el estudiante asociado a este usuario.";
+                    return RedirectToAction("Login");
+                }
+            }
 
-            var identity = new ClaimsIdentity(nuevosClaims, CookieAuthenticationDefaults.AuthenticationScheme);
-            var principal = new ClaimsPrincipal(identity);
-
-            // ✅ Guardar la cookie con los claims (correo + rol)
-            await HttpContext.SignInAsync(CookieAuthenticationDefaults.AuthenticationScheme, principal);
-
-            // Redirigir según el rol
-            return nombreRol switch
+            // Redirigir según rol
+            return usuario.Rol switch
             {
                 "Rector" => RedirectToAction("RolRector", "Rector"),
                 "Docente" => RedirectToAction("Index", "Docente"),
                 "Acudiente" => RedirectToAction("Padres", "Acudiente"),
-                "Estudiante" => RedirectToAction("Index", "Estudiantes"),
+                "Estudiante" => RedirectToAction("Index", "Evidencias"),
                 _ => RedirectToAction("Index", "Home")
             };
         }
 
+
+        // =========================
+        // LOGOUT
+        // =========================
         public async Task<IActionResult> Logout()
         {
             await HttpContext.SignOutAsync(CookieAuthenticationDefaults.AuthenticationScheme);
-            return RedirectToAction("Index", "Home");
+            HttpContext.Session.Clear();
+            return RedirectToAction("Login");
         }
     }
 }
